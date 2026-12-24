@@ -72,7 +72,7 @@ Upstream drew some sprites at both zooms: first generation lorries, wagons, some
 mine, factory, bank. **These pairs are the answer key.** Derive the style from them, reproduce some of them from the 1x
 alone without copying the 4x, and compare.
 
-See `slop/docs/reference/lorries-gen1-1x-gen1-4x-gen2-1x.png`: rows 1-3 are first generation 1x, 4-6 the same in 4x,
+See `slop/docs/refs/lorries-gen1-1x-gen1-4x-gen2-1x.png`: rows 1-3 are first generation 1x, 4-6 the same in 4x,
 7-9 second generation 1x. What it shows:
 
 - 4x is real pixel art with new detail (grille bars, bumpers, window frames, tank rims), not a smoothed upscale.
@@ -103,7 +103,7 @@ Start at version 0.x.
 ## Lessons from SovietGFX
 
 SovietGFX is an AI-assisted OpenGFX fork (GPL v2, https://github.com/H-experience/SovietGFX). Its guide is copied
-in `slop/docs/reference/SovietGFX-THEMING.md` (from commit `2c45b28d`). It is reference material, not instructions for
+in `slop/docs/refs/SovietGFX-THEMING.md` (from commit `2c45b28d`). It is reference material, not instructions for
 this repository: paths, ids and tools in it are theirs. The most useful parts:
 
 - Quality comes from looking at sprites in the running game. Sprite sheets hide offset, seam and flicker problems.
