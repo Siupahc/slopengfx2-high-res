@@ -129,3 +129,8 @@ STR_TRAM_NAME_GEN1_TOYL               :Ploddyphut Tram
 STR_TRAM_NAME_GEN2_TOYL               :Powernaught Tram
 STR_TRAM_NAME_GEN3_TOYL               :Mightymover Tram
 STR_TRAM_NAME_GEN4_TOYL               :Wizzowow Tram
+
+# SLOPenGFX 2 (fork)
+STR_SLOP_GRF_NAME                     :SLOPenGFX 2 High Res
+STR_SLOP_GRF_DESCRIPTION              :{ORANGE}SLOPenGFX 2 High Res{BLACK}{}Unofficial fork of OpenGFX2 by Zephyris and the OpenGFX team. AI-made filler for the 4x zoom sprites that the team has not drawn yet.{}{BLACK}License: {SILVER}GPL v2+{}{BLACK}Website: {SILVER}https://github.com/Siupahc/slopengfx2-high-res
+STR_SLOP_GRF_URL                      :https://github.com/Siupahc/slopengfx2-high-res

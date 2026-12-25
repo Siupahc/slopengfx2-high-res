@@ -1,9 +1,9 @@
 grf {
 	//grfid: "OGZ\0";
-	grfid: "\FFOT2"; //Adheres to "\FFOT" base set GRF ID range
-	name: string(STR_GRF_NAME);
-	desc: string(STR_GRF_DESCRIPTION);
-	url: string(STR_GRF_URL);
+	grfid: "\FFSLP"; //SLOPenGFX 2: own ID, upstream has "\FFOT2"
+	name: string(STR_SLOP_GRF_NAME);
+	desc: string(STR_SLOP_GRF_DESCRIPTION);
+	url: string(STR_SLOP_GRF_URL);
 	# version_line_marker #
 	min_compatible_version: 0;
 	param 1 {
