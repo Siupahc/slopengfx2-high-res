@@ -157,6 +157,15 @@ they are at the very same place). What it took:
 - Leave out lamps that 1x does not show from that side (`lamp_sides`).
 - (68, 0, 0) is not in the palette; `render` writes (64, 20, 8) instead.
 
+Trains: **trial only, nothing in the set**. `slop/tools/trial_trains.py OUT.png` draws SH/Hendry 25, UU/37 and the
+Manley-Morel railcar next to upstream's own 4x Dash (`slop/docs/results/trains-trial.png`). Shapes in `slop/models/trains.py`.
+
+- Upstream's 4x SH 125 and Dash are the yardstick. Their roofs and bogies are reused pixel by pixel; the rest is drawn.
+- `graphics/vehicles/256/rail_engines_temperate_32bpp.png` is upstream's and holds enlarged 1x sprites in its unfinished
+  rows. Do not write into it: our engines need a sheet of their own.
+- Trains use the whole orange range, so the trial swaps the `yellow` ramp for a longer one.
+- Details that 1x cannot show (headcode box, louvres, handrails, nameplate) are guesses from the real British engines.
+
 ## Before any release
 
 Give the set its own identity, or it collides with upstream's: name, `shortname` (upstream High Def is `ogFX`; idea:
