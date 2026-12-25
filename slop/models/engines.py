@@ -470,7 +470,7 @@ def asia_star(view):
 
 def tim(view):
     """T.I.M.: grey roof, ribbed grey panel, light blue nose."""
-    nose = [(19.2, 11), (19.5, 9.0), (21.0, 8.5), (22.3, 7.7), (23.4, 6.6), (24.9, 5.7), (26.2, 4.8), (27.0, 3.8), (27.2, 2.8), (26.9, 1.5), (26.0, .3)]
+    nose = [(19.3, 11), (19.6, 9.0), (21.0, 8.5), (22.4, 7.6), (26.3, 4.3), (27.1, 3.3), (27.2, 2.6), (26.8, 1.5), (25.8, .3)]  # one slope
     shape, along = swept_hull(nose, view, 1.15 if view % 2 else 1.0)
     p = Pen([shape], view)
     u = along(p)
