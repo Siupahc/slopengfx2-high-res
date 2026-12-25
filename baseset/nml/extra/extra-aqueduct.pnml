@@ -1,3 +1,5 @@
 // AQUEDUCTS
 replacenew aqueducts_spr0(AQUEDUCTS, "../graphics/bridges/64/aqueduct_8bpp.png") { template_aqueducts(0, 0, 1) }
+#ez alternative_sprites(aqueducts_spr0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/bridges/256/aqueduct_slop_8bpp.png") { template_aqueducts(0, 0, 4) }
+#32 #ez alternative_sprites(aqueducts_spr0, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/bridges/256/aqueduct_slop_rm32bpp.png", "../graphics/bridges/256/aqueduct_slop_8bpp.png") { template_aqueducts(0, 0, 4) }
 #32 alternative_sprites(aqueducts_spr0, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/bridges/64/aqueduct_rm32bpp.png", "../graphics/bridges/64/aqueduct_8bpp.png") { template_aqueducts(0, 0, 1) }

@@ -48,6 +48,8 @@ base_graphics spr1119(1119, "../graphics/infrastructure/64/pygen/monorail_arctic
 
 //1145-1150 monorail depots
 base_graphics spr1145(1145, "../graphics/stations/general/64/pygen/monoraildepots_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#ez alternative_sprites(spr1145, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/monoraildepots_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
+#32 #ez alternative_sprites (spr1145, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/monoraildepots_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/monoraildepots_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
 #32 alternative_sprites (spr1145, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/monoraildepots_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/monoraildepots_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
 
 //1151-1168 monorail station
@@ -76,6 +78,8 @@ base_graphics spr1201(1201, "../graphics/infrastructure/64/pygen/maglev_arctic_s
 
 //1227-1232 maglev depot
 base_graphics spr1227(1227, "../graphics/stations/general/64/pygen/maglevdepots_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#ez alternative_sprites(spr1227, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/maglevdepots_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
+#32 #ez alternative_sprites (spr1227, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/maglevdepots_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/maglevdepots_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
 #32 alternative_sprites (spr1227, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/maglevdepots_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/maglevdepots_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
 
 //1233-1250 maglev station

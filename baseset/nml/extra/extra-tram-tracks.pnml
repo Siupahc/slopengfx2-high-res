@@ -115,4 +115,6 @@ replacenew tramway_spr107(TRAMWAY, "../graphics/infrastructure/64/tram_bridge_8b
 #32 #ez alternative_sprites(tramway_spr107, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/tram_bridge_bt32bpp.png") { template_trambridgetiles(0, 0, 4) }
 // TRAMWAY 113-118 depots, with no tram track on ground
 replacenew tramway_spr113(TRAMWAY, "../graphics/stations/general/64/pygen/tramdepots_regions_8bpp.png", 113) { template_road_depot(0, 0, 1) }
+#ez alternative_sprites(tramway_spr113, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/tramdepots_regions_8bpp.png") { template_road_depot(0, 0, 4) }
+#32 #ez alternative_sprites(tramway_spr113, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/tramdepots_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/tramdepots_regions_8bpp.png") {  template_road_depot(0, 0, 4) }
 #32 alternative_sprites(tramway_spr113, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/tramdepots_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/tramdepots_regions_8bpp.png") {  template_road_depot(0, 0, 1) }

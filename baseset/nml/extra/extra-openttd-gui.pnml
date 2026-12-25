@@ -20,6 +20,12 @@ replacenew ottd_gui14(OTTD_GUI, "../graphics/bridges/64/extra_legs_8bpp.png", 14
 	template_bridge_extralegs(0, 258, 1) // copper
 	template_bridge_extralegs(0, 387, 1) // silver square
 }
+#ez alternative_sprites(ottd_gui14, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/bridges/256/extra_legs_slop_8bpp.png") {
+#ez 	template_bridge_extralegs(0, 0, 4) // copper square
+#ez 	template_bridge_extralegs(0, 129, 4) // wood
+#ez 	template_bridge_extralegs(0, 258, 4) // copper
+#ez 	template_bridge_extralegs(0, 387, 4) // silver square
+#ez }
 
 // OTTD_GUI 38-43
 template template_ottd_gui38(z) {
@@ -145,6 +151,8 @@ replacenew ottd_gui77(OTTD_GUI, "../graphics/cursors/1/pygen/default_8bpp.png", 
 
 // OTTD_GUI 78-81 rail waypoint (real, not GUI!)
 replacenew ottd_gui78(OTTD_GUI, "../graphics/stations/general/64/pygen/railwaypoint_8bpp.png", 78) { template_rail_waypoint(0, 0, 1) }
+#ez alternative_sprites(ottd_gui78, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/railwaypoint_8bpp.png") { template_rail_waypoint(0, 0, 4) }
+#32 #ez alternative_sprites(ottd_gui78, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/railwaypoint_rm32bpp.png", "../graphics/stations/general/256/pygen/railwaypoint_8bpp.png") { template_rail_waypoint(0, 0, 4) }
 #32 alternative_sprites(ottd_gui78, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/railwaypoint_rm32bpp.png", "../graphics/stations/general/64/pygen/railwaypoint_8bpp.png") { template_rail_waypoint(0, 0, 1) }
 
 // OTTD_GUI 82-83 road autoroad icon and cursor

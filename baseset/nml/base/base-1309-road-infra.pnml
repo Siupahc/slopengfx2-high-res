@@ -90,4 +90,6 @@ base_graphics spr1408(1408, "../graphics/stations/general/64/pygen/roaddepots_re
 
 //1414-1419 road reconstruction
 base_graphics spr1414(1414, "../graphics/infrastructure/64/road_reconstruction_8bpp.png") { template_road_reconstruction(0, 0, 1) }
+#ez alternative_sprites(spr1414, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/road_reconstruction_8bpp.png") { template_road_reconstruction(0, 0, 4) }
+#32 #ez alternative_sprites(spr1414, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/road_reconstruction_bt32bpp.png") { template_road_reconstruction(0, 0, 4) }
 #32 alternative_sprites(spr1414, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/road_reconstruction_bt32bpp.png") { template_road_reconstruction(0, 0, 1) }
