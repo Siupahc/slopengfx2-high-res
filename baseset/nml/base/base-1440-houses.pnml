@@ -7,6 +7,8 @@ template template_spr1440(z) {
 	template_general(66, 84, 4, 14, 1, 0, z) // Elevator
 }
 base_graphics spr1440(1440, "../graphics/towns/arctic/64/pygen/largeofficeblock_8bpp.png") { template_spr1440(1) }
+#ez alternative_sprites(spr1440, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largeofficeblock_8bpp.png") { template_spr1440(4) }
+#32 #ez alternative_sprites(spr1440, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largeofficeblock_bt32bpp.png") { template_spr1440(4) }
 #32 alternative_sprites(spr1440, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largeofficeblock_bt32bpp.png") { template_spr1440(1) }
 
 //1444-1447 town houses
@@ -48,6 +50,8 @@ template template_spr1454(z) {
 	template_house_1x1_addoffs(65, 0, z, 47, 1, -5) // ANIM
 }
 base_graphics spr1454(1454, "../graphics/towns/temperate/64/pygen/statues_8bpp.png") { template_spr1454(1) }
+#ez alternative_sprites(spr1454, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/statues_8bpp.png") { template_spr1454(4) }
+#32 #ez alternative_sprites(spr1454, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/statues_rm32bpp.png", "../graphics/towns/temperate/256/pygen/statues_8bpp.png") { template_spr1454(4) }
 #32 alternative_sprites(spr1454, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/statues_rm32bpp.png", "../graphics/towns/temperate/64/pygen/statues_8bpp.png") { template_spr1454(1) }
 
 //1456-1457 parks
@@ -65,6 +69,8 @@ template template_spr1458(z) {
 	template_house_1x1(65,  0, z, 74) // Recolour: STRUCT_RED, STRUCT_WHITE, STRUCT_BROWN
 }
 base_graphics spr1458(1458, "../graphics/towns/temperate/64/pygen/officeblocks_8bpp.png") { template_spr1458(1) }
+#ez alternative_sprites(spr1458, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/officeblocks_8bpp.png") { template_spr1458(4) }
+#32 #ez alternative_sprites(spr1458, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/officeblocks_rm32bpp.png", "../graphics/towns/temperate/256/pygen/officeblocks_8bpp.png") { template_spr1458(4) }
 #32 alternative_sprites(spr1458, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/officeblocks_rm32bpp.png", "../graphics/towns/temperate/64/pygen/officeblocks_8bpp.png") { template_spr1458(1) }
 
 // 1461-1463 old offices
@@ -107,6 +113,8 @@ template template_spr1470(z) {
 	template_house_1x1(0,  0, z, 148) // Recolour: BLUE, GREEN, ORANGE, RED
 }
 base_graphics spr1470(1470, "../graphics/towns/temperate/64/pygen/modernoffice_8bpp.png") { template_spr1470(1) }
+#ez alternative_sprites(spr1470, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/modernoffice_8bpp.png") { template_spr1470(4) }
+#32 #ez alternative_sprites(spr1470, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/modernoffice_rm32bpp.png", "../graphics/towns/temperate/256/pygen/modernoffice_8bpp.png") { template_spr1470(4) }
 #32 alternative_sprites(spr1470, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/modernoffice_rm32bpp.png", "../graphics/towns/temperate/64/pygen/modernoffice_8bpp.png") { template_spr1470(1) }
 
 // 1473-1475 warehouse
@@ -116,6 +124,8 @@ template template_spr1473(z) {
 	template_house_1x1(130,  0, z, 74)
 }
 base_graphics spr1473(1473, "../graphics/towns/temperate/64/pygen/officeblocks_8bpp.png") { template_spr1473(1) }
+#ez alternative_sprites(spr1473, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/officeblocks_8bpp.png") { template_spr1473(4) }
+#32 #ez alternative_sprites(spr1473, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/officeblocks_bt32bpp.png") { template_spr1473(4) }
 #32 alternative_sprites(spr1473, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/officeblocks_bt32bpp.png") { template_spr1473(1) }
 
 // 1476-1478 modern warehouse
@@ -125,12 +135,18 @@ template template_spr1476(z) {
 	template_house_1x1(195,  0, z, 74)
 }
 base_graphics spr1476(1476, "../graphics/towns/temperate/64/pygen/officeblocks_8bpp.png") { template_spr1476(1) }
+#ez alternative_sprites(spr1476, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/officeblocks_8bpp.png") { template_spr1476(4) }
+#32 #ez alternative_sprites(spr1476, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/officeblocks_bt32bpp.png") { template_spr1476(4) }
 #32 alternative_sprites(spr1476, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/officeblocks_bt32bpp.png") { template_spr1476(1) }
 
 // 1479-1486 football stadium
 base_graphics spr1479(1479, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_base_tiles_8bpp.png") { template_house_2x2_4sprite(260, 0, 1, 88) }
+#ez alternative_sprites(spr1479, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_base_tiles_8bpp.png") { template_house_2x2_4sprite(260, 0, 4, 88) }
+#32 #ez alternative_sprites(spr1479, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_base_tiles_bt32bpp.png") { template_house_2x2_4sprite(260, 0, 4, 88) }
 #32 alternative_sprites(spr1479, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_base_tiles_bt32bpp.png") { template_house_2x2_4sprite(260, 0, 1, 88) }
 base_graphics spr1483(1483, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(260, 0, 1, 88) }
+#ez alternative_sprites(spr1483, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(260, 0, 4, 88) }
+#32 #ez alternative_sprites(spr1483, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_tiles_rm32bpp.png", "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(260, 0, 4, 88) }
 #32 alternative_sprites(spr1483, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_rm32bpp.png", "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(260, 0, 1, 88) }
 
 //1487-1488 old house
@@ -329,16 +345,28 @@ base_graphics spr1529(1529, "../graphics/towns/temperate/64/pygen/flats_8bpp.png
 
 // 1530-1535 office block
 base_graphics spr1530(1530, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,248, 1,123) }
+#ez alternative_sprites(spr1530, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,248, 4,123) }
+#32 #ez alternative_sprites(spr1530, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,248, 4,123) }
 #32 alternative_sprites(spr1530, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,248, 1,123) }
 base_graphics spr1531(1531, "../graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,248, 1,123) }
+#ez alternative_sprites(spr1531, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,248, 4,123) }
+#32 #ez alternative_sprites(spr1531, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,248, 4,123) }
 #32 alternative_sprites(spr1531, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,248, 1,123) }
 base_graphics spr1532(1532, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,124, 1,123) }
+#ez alternative_sprites(spr1532, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,124, 4,123) }
+#32 #ez alternative_sprites(spr1532, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,124, 4,123) }
 #32 alternative_sprites(spr1532, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,124, 1,123) }
 base_graphics spr1533(1533, "../graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,124, 1,123) }
+#ez alternative_sprites(spr1533, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,124, 4,123) }
+#32 #ez alternative_sprites(spr1533, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,124, 4,123) }
 #32 alternative_sprites(spr1533, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,124, 1,123) }
 base_graphics spr1534(1534, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,  0, 1,123) }
+#ez alternative_sprites(spr1534, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,  0, 4,123) }
+#32 #ez alternative_sprites(spr1534, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,  0, 4,123) }
 #32 alternative_sprites(spr1534, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,  0, 1,123) }
 base_graphics spr1535(1535, "../graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,  0, 1,123) }
+#ez alternative_sprites(spr1535, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,  0, 4,123) }
+#32 #ez alternative_sprites(spr1535, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,  0, 4,123) }
 #32 alternative_sprites(spr1535, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,  0, 1,123) }
 
 //1536-1537 old flats
@@ -389,16 +417,28 @@ base_graphics spr1545(1545, "../graphics/towns/temperate/64/pygen/shopsandoffice
 
 //1546-1551 office tower
 base_graphics spr1546(1546, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,248, 1,123) }
+#ez alternative_sprites(spr1546, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,248, 4,123) }
+#32 #ez alternative_sprites(spr1546, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,248, 4,123) }
 #32 alternative_sprites(spr1546, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,248, 1,123) }
 base_graphics spr1547(1547, "../graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(130,248, 1,123) }
+#ez alternative_sprites(spr1547, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(130,248, 4,123) }
+#32 #ez alternative_sprites(spr1547, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(130,248, 4,123) }
 #32 alternative_sprites(spr1547, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(130,248, 1,123) }
 base_graphics spr1548(1548, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,124, 1,123) }
+#ez alternative_sprites(spr1548, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,124, 4,123) }
+#32 #ez alternative_sprites(spr1548, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,124, 4,123) }
 #32 alternative_sprites(spr1548, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,124, 1,123) }
 base_graphics spr1549(1549, "../graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(130,124, 1,123) }
+#ez alternative_sprites(spr1549, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(130,124, 4,123) }
+#32 #ez alternative_sprites(spr1549, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(130,124, 4,123) }
 #32 alternative_sprites(spr1549, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(130,124, 1,123) }
 base_graphics spr1550(1550, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,  0, 1,123) }
+#ez alternative_sprites(spr1550, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,  0, 4,123) }
+#32 #ez alternative_sprites(spr1550, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,  0, 4,123) }
 #32 alternative_sprites(spr1550, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,  0, 1,123) }
 base_graphics spr1551(1551, "../graphics/towns/temperate/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(130,  0, 1,123) }
+#ez alternative_sprites(spr1551, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(130,  0, 4,123) }
+#32 #ez alternative_sprites(spr1551, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(130,  0, 4,123) }
 #32 alternative_sprites(spr1551, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(130,  0, 1,123) }
 
 //1552-1553 theatre
@@ -413,30 +453,50 @@ base_graphics spr1553(1553, "../graphics/towns/temperate/64/pygen/theatreandcine
 
 // 1554-1561 football stadium
 base_graphics spr1554(1554, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_base_tiles_8bpp.png") { template_house_2x2_4sprite(0, 0, 1, 88) }
+#ez alternative_sprites(spr1554, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_base_tiles_8bpp.png") { template_house_2x2_4sprite(0, 0, 4, 88) }
+#32 #ez alternative_sprites(spr1554, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_base_tiles_bt32bpp.png") { template_house_2x2_4sprite(0, 0, 4, 88) }
 #32 alternative_sprites(spr1554, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_base_tiles_bt32bpp.png") { template_house_2x2_4sprite(0, 0, 1, 88) }
 base_graphics spr1558(1558, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(0, 0, 1, 88) }
+#ez alternative_sprites(spr1558, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(0, 0, 4, 88) }
+#32 #ez alternative_sprites(spr1558, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_tiles_rm32bpp.png", "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(0, 0, 4, 88) }
 #32 alternative_sprites(spr1558, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_rm32bpp.png", "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_tiles_8bpp.png") { template_house_2x2_4sprite(0, 0, 1, 88) }
 
 //modern office building
 base_graphics spr1562(1562, "../graphics/towns/temperate/64/pygen/modernoffice_base_8bpp.png") { template_house_1x1(65, 149, 1, 148) }
+#ez alternative_sprites(spr1562, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/modernoffice_base_8bpp.png") { template_house_1x1(65, 149, 4, 148) }
+#32 #ez alternative_sprites(spr1562, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/modernoffice_base_bt32bpp.png") { template_house_1x1(65, 149, 4, 148) }
 #32 alternative_sprites(spr1562, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/modernoffice_base_bt32bpp.png") { template_house_1x1(65, 149, 1, 148) }
 base_graphics spr1563(1563, "../graphics/towns/temperate/64/pygen/modernoffice_8bpp.png") { template_house_1x1(65, 149, 1, 148) }
+#ez alternative_sprites(spr1563, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/modernoffice_8bpp.png") { template_house_1x1(65, 149, 4, 148) }
+#32 #ez alternative_sprites(spr1563, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/modernoffice_bt32bpp.png") { template_house_1x1(65, 149, 4, 148) }
 #32 alternative_sprites(spr1563, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/modernoffice_bt32bpp.png") { template_house_1x1(65, 149, 1, 148) }
 base_graphics spr1564(1564, "../graphics/towns/temperate/64/pygen/modernoffice_base_8bpp.png") { template_house_1x1(65, 0, 1, 148) }
+#ez alternative_sprites(spr1564, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/modernoffice_base_8bpp.png") { template_house_1x1(65, 0, 4, 148) }
+#32 #ez alternative_sprites(spr1564, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/modernoffice_base_bt32bpp.png") { template_house_1x1(65, 0, 4, 148) }
 #32 alternative_sprites(spr1564, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/modernoffice_base_bt32bpp.png") { template_house_1x1(65, 0, 1, 148) }
 base_graphics spr1565(1565, "../graphics/towns/temperate/64/pygen/modernoffice_8bpp.png") { template_house_1x1(65, 0, 1, 148) }
+#ez alternative_sprites(spr1565, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/modernoffice_8bpp.png") { template_house_1x1(65, 0, 4, 148) }
+#32 #ez alternative_sprites(spr1565, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/modernoffice_bt32bpp.png") { template_house_1x1(65, 0, 4, 148) }
 #32 alternative_sprites(spr1565, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/modernoffice_bt32bpp.png") { template_house_1x1(65, 0, 1, 148) }
 
 //house
 base_graphics spr1566(1566, "../graphics/towns/arctic/64/pygen/houses_base_8bpp.png") { template_house_short(260,  0, 1) }
+#ez alternative_sprites(spr1566, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_base_8bpp.png") { template_house_short(260,  0, 4) }
+#32 #ez alternative_sprites(spr1566, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_base_bt32bpp.png") { template_house_short(260,  0, 4) }
 #32 alternative_sprites(spr1566, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_base_bt32bpp.png") { template_house_short(260,  0, 1) }
 base_graphics spr1567(1567, "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_house_short(260,  0, 1) } // Recolour: STRUCT_WHITE
+#ez alternative_sprites(spr1567, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_house_short(260,  0, 4) }
+#32 #ez alternative_sprites(spr1567, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_house_short(260,  0, 4) }
 #32 alternative_sprites(spr1567, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_house_short(260,  0, 1) }
 
 //house
 base_graphics spr1568(1568, "../graphics/towns/arctic/64/pygen/houses_base_8bpp.png") { template_house_short(325,  0, 1) }
+#ez alternative_sprites(spr1568, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_base_8bpp.png") { template_house_short(325,  0, 4) }
+#32 #ez alternative_sprites(spr1568, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_base_bt32bpp.png") { template_house_short(325,  0, 4) }
 #32 alternative_sprites(spr1568, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_base_bt32bpp.png") { template_house_short(325,  0, 1) }
 base_graphics spr1569(1569, "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_house_short(325,  0, 1) } // Recolour: CREAM
+#ez alternative_sprites(spr1569, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_house_short(325,  0, 4) }
+#32 #ez alternative_sprites(spr1569, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_house_short(325,  0, 4) }
 #32 alternative_sprites(spr1569, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_house_short(325,  0, 1) }
 
 //1570-1575 house

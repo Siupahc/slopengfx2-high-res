@@ -17,7 +17,7 @@ for argument in sys.argv[1:]:
     name, _, big = argument.partition("=")
     NAMES[name], ONLY[name] = big or name, set(only.split(",")) - {""}
 HEAD = re.compile(r'\s*(?:base_graphics|replacenew|replace)\s+(\w+)\(\s*\w+\s*,\s*"([^"]*/)64/((?:\w+/)?)(\w+)_8bpp\.png"\s*(?:,\s*\d+\s*)?\)'
-                  r'\s*\{\s*(\w+)\(((?:[^)]*,)?)\s*1\s*\)\s*\}')
+                  r'\s*\{\s*(\w+)\(((?:[^)]*,)?)\s*1\s*(,\s*\d+\s*)?\)\s*\}')  # template_house_1x1 has the height after the zoom
 for path in sorted((ROOT / "baseset/nml").rglob("*.pnml")):
     if "toyland" in path.parent.name:
         continue  # Toyland stays as upstream left it
@@ -33,12 +33,12 @@ for path in sorted((ROOT / "baseset/nml").rglob("*.pnml")):
         if any(s.startswith("#ez ") and f"({m[1]}," in s for s in after):
             continue
         indent, name = text[:len(text) - len(text.lstrip())], NAMES[m[4]]
-        out.append(f'{indent}#ez alternative_sprites({m[1]}, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "{m[2]}256/{m[3]}{name}_8bpp.png") {{ {m[5]}({m[6]}{" " if m[6] else ""}4) }}')
+        out.append(f'{indent}#ez alternative_sprites({m[1]}, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "{m[2]}256/{m[3]}{name}_8bpp.png") {{ {m[5]}({m[6]}{" " if m[6] else ""}4{(m[7] or "").rstrip()}) }}')
         added += 1
         deep = after[0] if after else ""
         if deep.startswith("#32 ") and "ZOOM_LEVEL_NORMAL" in deep and "/64/" in deep:
             deep = deep.replace("#32 ", "#32 #ez ", 1).replace("ZOOM_LEVEL_NORMAL", "ZOOM_LEVEL_IN_4X").replace("/64/", "/256/").replace(m[4] + "_", name + "_")
-            out.append(indent + re.sub(r"\b1\s*\)\s*\}", "4) }", deep))
+            out.append(indent + re.sub(r"\b1(\s*,\s*\d+)?\s*\)\s*\}" if m[7] else r"\b1()\s*\)\s*\}", r"4\1) }", deep))
             added += 1
     if added:
         path.write_bytes(end.join(out).encode("utf-8"))

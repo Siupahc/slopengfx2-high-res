@@ -42,6 +42,37 @@ def score(small, big):
     return (solid & want).sum() / max((solid | want).sum(), 1), np.abs(blocks.mean(2) - small)[solid & want].mean()
 
 
+def enlarge_shading(a, glass):
+    """Light and shade are areas with straight borders. So every 4x pixel takes the mean along that direction (2:1, 1:1 or
+    upright) in which the picture agrees most: the steps of the 1x sprite become clean lines, gradients stay soft.
+    glass: the windows at 1x; upstream leaves them out, but ours are not at the very same place, so these holes are filled."""
+    a, holes = a.astype(float), np.zeros(glass.shape, bool)
+    for _ in range(4):
+        near = [np.roll(a, d, (0, 1)) for d in ((0, 1), (0, -1), (1, 0), (-1, 0))]
+        count = sum(n[..., 3] > 0 for n in near)
+        fill = glass & (a[..., 3] == 0) & (count >= 2)
+        a[fill] = (sum(n * (n[..., 3:] > 0) for n in near) / np.maximum(count, 1)[..., None])[fill]
+        holes |= fill
+    a = np.kron(a, np.ones((4, 4, 1)))
+    a[..., :3] *= a[..., 3:] / 255
+    best, sure = None, None
+    for dx, dy in ((2, 1), (2, -1), (1, 1), (1, -1), (0, 1), (1, 0)):
+        mean = np.zeros(a.shape)
+        for t in np.arange(-7.5, 8):
+            mean += np.roll(a, (int(np.floor(t * dy / max(dx, 1) + .5)), int(np.floor(t * (dx > 0) + .5))), (0, 1)) / 16
+        spread = np.minimum(mean[..., 3], 255 - mean[..., 3]) + np.abs(mean - a).sum(2) * .05
+        if best is None:
+            best, sure = mean, spread
+        else:
+            take = spread < sure
+            best[take], sure[take] = mean[take], spread[take]
+    alpha = best[..., 3]
+    rgb = best[..., :3] * 255 / np.maximum(alpha, 1)[..., None]
+    if not ((a[..., 3] > 0) & (a[..., 3] < 255)).any():
+        alpha = np.where(alpha > 100, 255, 0)
+    return np.dstack([np.clip(rgb, 0, 255), alpha]).astype(np.uint8), np.kron(holes, np.ones((4, 4), bool))
+
+
 def overlays(source, target, cells, size, plants):
     """Final colours that a model has painted itself, and upstream's own light and shade, enlarged."""
     if plants is not None or any(c.over.any() for c in cells.values()):
@@ -55,18 +86,15 @@ def overlays(source, target, cells, size, plants):
         Image.fromarray(out).save(str(target).replace("_shape.png", "_overlaynormal.png"))
     shading = Path(str(source).replace("_shape.png", "_overlayshading.png"))
     if shading.exists():
-        a = Image.open(shading).convert("RGBA")
-        # Smooth the colours without the empty pixels round them.
-        v = np.asarray(a).astype(float)
-        solid = v[..., 3:] / 255
-
-        def up(m):
-            return np.asarray(Image.fromarray(m.astype(np.float32)).resize((a.width * 4, a.height * 4), Image.BICUBIC))
-        w = np.maximum(up(solid[..., 0]), 1e-3)
-        rgb = np.dstack([np.clip(up(v[..., k] * solid[..., 0]) / w, 0, 255) for k in range(3)])
-        out = np.dstack([rgb, np.where(w > .5, 255, 0)]).astype(np.uint8)
+        def glazed(file):
+            return np.isin(np.asarray(Image.open(file).convert("RGB")).astype(int) @ (65536, 256, 1), [(shapekit.RGB[k] * np.array((65536, 256, 1))).sum() for k in shapekit.MATS["glass"]])
+        a = np.asarray(Image.open(shading).convert("RGBA"))
+        glass = glazed(source)[:a.shape[0], :a.shape[1]]
+        out, holes = enlarge_shading(a, np.pad(glass, [(0, m - n) for m, n in zip(a.shape, glass.shape)]))
         full = np.zeros((size[1], size[0], 4), np.uint8)
         full[:out.shape[0], :out.shape[1]] = out[:size[1], :size[0]]
+        h, w = min(size[1], len(holes)), min(size[0], holes.shape[1])
+        full[:h, :w][holes[:h, :w] & glazed(target)[:h, :w]] = 0
         Image.fromarray(full).save(str(target).replace("_shape.png", "_overlayshading.png"))
 
 

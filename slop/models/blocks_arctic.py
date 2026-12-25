@@ -510,7 +510,8 @@ def tea_house(stage):
         return Wall("alt").r(0, 99, 45, 49, "main").e(2, 24, 8, 5, 34, 41, None).e(2, 24, 8, 5, 24, 31, None)
     c.body(0, 24, 0, 23.5, 1, 49, left, right, rim=.75, mat="main", inner=(far(), far()), floor=False)
     if stage:
-        c.floor(0, 24, 0, 23.5, 1)
+        for z in (1, 14, 26):
+            c.floor(.5, 23.5, .5, 23, z)
 
     def board(q, points, low, windows=(), clock=None, u1=24.5):
         """A carved board in front of the wall: outline points (u, z), a dark inlay along its upper edge."""

@@ -3,6 +3,7 @@
 # Usage: shots.sh OUTDIR [COUNT] [YEAR] [COLOUR]   (BASESET=file.tar for another set than our last build)
 # FLEET=1..3 shows one lorry of every kind of that generation, FLEET=4 the buses; CLIMATE=arctic or tropic.
 # FLEET=5 trains (the 7 newest), 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 modern, 11 old, 12 helicopter airports. Years that work: 2010 for trains, 2060 for 6 to 9.
+# TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOWLINE=2 puts it in the snow of the arctic climate.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
@@ -16,7 +17,10 @@ RUN=$(mktemp -d); trap 'rm -rf "$RUN"' EXIT
 cp -r "$GAME/." "$RUN/"
 cp "$TAR" "$RUN/baseset/"
 mkdir -p "$RUN/ai" "$RUN/scripts" "$RUN/screenshot"
-for d in "$HERE"/ai/*/; do mkdir -p "$RUN/ai/$(basename "$d")"; for f in "$d"*.nut; do tr -d '\r' < "$f" > "$RUN/ai/$(basename "$d")/$(basename "$f")"; done; done
+for d in "$HERE"/ai/*/ "$HERE"/game/*/; do
+	to="$RUN/$(basename "$(dirname "$d")")/$(basename "$d")"; mkdir -p "$to"
+	for f in "$d"*.nut; do tr -d '\r' < "$f" > "$to/$(basename "$f")"; done
+done
 SET=$(tar xOf "$TAR" --wildcards '*.obg' | tr -d '\r' | sed -n 's/^name *= *//p' | head -1)
 "$PY" -c "from PIL import Image; import sys; Image.new('L', (64, 64), 60).save(sys.argv[1])" "$RUN/flat.png"
 cat > "$RUN/openttd.cfg" <<C
@@ -47,13 +51,16 @@ map_y = 6
 landscape = ${CLIMATE:-temperate}
 starting_year = $YEAR
 tree_placer = 0
-snow_line_height = 15
+snow_line_height = ${SNOWLINE:-15}
 [economy]
 inflation = false
 [vehicle]
 never_expire_vehicles = true
 [station]
 never_expire_airports = true
+found_town = 1
+[game_scripts]
+SlopTown = houses=${TOWN:-0}
 [ai]
 ai_in_multiplayer = true
 [ai_players]

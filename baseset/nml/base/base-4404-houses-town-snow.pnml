@@ -11,14 +11,22 @@ base_graphics spr4405(4405, "../graphics/towns/temperate/64/pygen/theatreandcine
 
 //4406-4417 shopping centre/mall
 base_graphics spr4406(4406, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_combo_tiles_8bpp.png") { template_house_2x2_7m2sprite(0, 89, 1, 88) }
+#ez alternative_sprites(spr4406, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_combo_tiles_8bpp.png") { template_house_2x2_7m2sprite(0, 89, 4, 88) }
+#32 #ez alternative_sprites(spr4406, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_combo_tiles_bt32bpp.png") { template_house_2x2_7m2sprite(0, 89, 4, 88) }
 #32 alternative_sprites(spr4406, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_combo_tiles_bt32bpp.png") { template_house_2x2_7m2sprite(0, 89, 1, 88) }
 base_graphics spr4411(4411, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_combo_tiles_8bpp.png") { template_house_2x2_7sprite(0, 0, 1, 88) }
+#ez alternative_sprites(spr4411, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_combo_tiles_8bpp.png") { template_house_2x2_7sprite(0, 0, 4, 88) }
+#32 #ez alternative_sprites(spr4411, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/temperate/256/pygen/2x2_mallandstadia_combo_tiles_bt32bpp.png") { template_house_2x2_7sprite(0, 0, 4, 88) }
 #32 alternative_sprites(spr4411, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/temperate/64/pygen/2x2_mallandstadia_combo_tiles_bt32bpp.png") { template_house_2x2_7sprite(0, 0, 1, 88) }
 
 //4418-4427 double house
 base_graphics spr4418(4418, "../graphics/towns/arctic/64/pygen/largehouses_base_8bpp.png") { template_house_short(  0,  0, 1) }
+#ez alternative_sprites(spr4418, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largehouses_base_8bpp.png") { template_house_short(  0,  0, 4) }
+#32 #ez alternative_sprites(spr4418, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largehouses_base_bt32bpp.png") {  template_house_short(  0,  0, 4) }
 #32 alternative_sprites(spr4418, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largehouses_base_bt32bpp.png") {  template_house_short(  0,  0, 1) }
 base_graphics spr4419(4419, "../graphics/towns/arctic/64/pygen/largehouses_snow_base_8bpp.png") { template_house_short(  0,  0, 1) }
+#ez alternative_sprites(spr4419, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largehouses_snow_base_8bpp.png") { template_house_short(  0,  0, 4) }
+#32 #ez alternative_sprites(spr4419, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largehouses_snow_base_bt32bpp.png") { template_house_short(  0,  0, 4) }
 #32 alternative_sprites(spr4419, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largehouses_snow_base_bt32bpp.png") { template_house_short(  0,  0, 1) }
 template template_spr4420(z) {
 	template_house_short(  0, 96, z)
@@ -26,8 +34,12 @@ template template_spr4420(z) {
 	template_house_short(  0,  0, z)
 }
 base_graphics spr4420(4420, "../graphics/towns/arctic/64/pygen/largehouses_8bpp.png") { template_spr4420(1) }
+#ez alternative_sprites(spr4420, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largehouses_8bpp.png") { template_spr4420(4) }
+#32 #ez alternative_sprites(spr4420, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largehouses_bt32bpp.png") { template_spr4420(4) }
 #32 alternative_sprites(spr4420, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largehouses_bt32bpp.png") { template_spr4420(1) }
 base_graphics spr4423(4423, "../graphics/towns/arctic/64/pygen/largehouses_snow_8bpp.png") { template_house_short(  0,  0, 1) }
+#ez alternative_sprites(spr4423, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largehouses_snow_8bpp.png") { template_house_short(  0,  0, 4) }
+#32 #ez alternative_sprites(spr4423, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largehouses_snow_bt32bpp.png") { template_house_short(  0,  0, 4) }
 #32 alternative_sprites(spr4423, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largehouses_snow_bt32bpp.png") { template_house_short(  0,  0, 1) }
 template template_spr4424(z) {
 	template_house_short( 65, 96, z)
@@ -35,14 +47,22 @@ template template_spr4424(z) {
 	template_house_short( 65,  0, z)
 }
 base_graphics spr4424(4424, "../graphics/towns/arctic/64/pygen/largehouses_8bpp.png") { template_spr4424(1) }
+#ez alternative_sprites(spr4424, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largehouses_8bpp.png") { template_spr4424(4) }
+#32 #ez alternative_sprites(spr4424, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largehouses_bt32bpp.png") { template_spr4424(4) }
 #32 alternative_sprites(spr4424, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largehouses_bt32bpp.png") { template_spr4424(1) }
 base_graphics spr4427(4427, "../graphics/towns/arctic/64/pygen/largehouses_snow_8bpp.png") { template_house_short( 65,  0, 1) }
+#ez alternative_sprites(spr4427, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largehouses_snow_8bpp.png") { template_house_short( 65,  0, 4) }
+#32 #ez alternative_sprites(spr4427, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largehouses_snow_bt32bpp.png") { template_house_short( 65,  0, 4) }
 #32 alternative_sprites(spr4427, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largehouses_snow_bt32bpp.png") { template_house_short( 65,  0, 1) }
 
 //4428-4433 house
 base_graphics spr4428(4428, "../graphics/towns/arctic/64/pygen/houses_base_8bpp.png") { template_house_short( 65,  0, 1) }
+#ez alternative_sprites(spr4428, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_base_8bpp.png") { template_house_short( 65,  0, 4) }
+#32 #ez alternative_sprites(spr4428, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_base_bt32bpp.png") { template_house_short( 65,  0, 4) }
 #32 alternative_sprites(spr4428, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_base_bt32bpp.png") { template_house_short( 65,  0, 1) }
 base_graphics spr4429(4429, "../graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png") { template_house_short( 65,  0, 1) }
+#ez alternative_sprites(spr4429, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_8bpp.png") { template_house_short( 65,  0, 4) }
+#32 #ez alternative_sprites(spr4429, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_bt32bpp.png") { template_house_short( 65,  0, 4) }
 #32 alternative_sprites(spr4429, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_base_bt32bpp.png") { template_house_short( 65,  0, 1) }
 template template_spr4430(z) {
 	template_house_short( 65, 96, z)
@@ -50,12 +70,18 @@ template template_spr4430(z) {
 	template_house_short( 65,  0, z)
 }
 base_graphics spr4430(4430, "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_spr4430(1) }
+#ez alternative_sprites(spr4430, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_spr4430(4) }
+#32 #ez alternative_sprites(spr4430, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_spr4430(4) }
 #32 alternative_sprites(spr4430, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_spr4430(1) }
 base_graphics spr4433(4433, "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short( 65,  0, 1) }
+#ez alternative_sprites(spr4433, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short( 65,  0, 4) }
+#32 #ez alternative_sprites(spr4433, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_rm32bpp.png", "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short( 65,  0, 4) }
 #32 alternative_sprites(spr4433, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_rm32bpp.png", "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short( 65,  0, 1) }
 
 //4434-4437 office block
 base_graphics spr4434(4434, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(  0,  0, 1, 123) }
+#ez alternative_sprites(spr4434, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(  0,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4434, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(  0,  0, 4, 123) }
 #32 alternative_sprites(spr4434, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(  0,  0, 1, 123) }
 template template_spr4435(z) {
 	template_house_1x1(  0,248, z, 123)
@@ -63,10 +89,14 @@ template template_spr4435(z) {
 	template_house_1x1(  0,  0, z, 123)
 }
 base_graphics spr4435(4435, "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_spr4435(1) }
+#ez alternative_sprites(spr4435, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_spr4435(4) }
+#32 #ez alternative_sprites(spr4435, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_rm32bpp.png", "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_spr4435(4) }
 #32 alternative_sprites(spr4435, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_rm32bpp.png", "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_spr4435(1) }
 
 //4438-4441 office block
 base_graphics spr4438(4438, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1( 65,  0, 1, 123) }
+#ez alternative_sprites(spr4438, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1( 65,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4438, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1( 65,  0, 4, 123) }
 #32 alternative_sprites(spr4438, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1( 65,  0, 1, 123) }
 template template_spr4439(z) {
 	template_house_1x1( 65,248, z, 123)
@@ -74,10 +104,14 @@ template template_spr4439(z) {
 	template_house_1x1( 65,  0, z, 123)
 }
 base_graphics spr4439(4439, "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_spr4439(1) }
+#ez alternative_sprites(spr4439, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_spr4439(4) }
+#32 #ez alternative_sprites(spr4439, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_rm32bpp.png", "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") {template_spr4439(4) }
 #32 alternative_sprites(spr4439, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_rm32bpp.png", "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") {template_spr4439(1) }
 
 //4442-4445 office block
 base_graphics spr4442(4442, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,  0, 1, 123) }
+#ez alternative_sprites(spr4442, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(130,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4442, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,  0, 4, 123) }
 #32 alternative_sprites(spr4442, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(130,  0, 1, 123) }
 template template_spr4443(z) {
 	template_house_1x1(130,248, z, 123)
@@ -85,12 +119,18 @@ template template_spr4443(z) {
 	template_house_1x1(130,  0, z, 123)
 }
 base_graphics spr4443(4443, "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_spr4443(1) }
+#ez alternative_sprites(spr4443, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_spr4443(4) }
+#32 #ez alternative_sprites(spr4443, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_rm32bpp.png", "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_spr4443(4) }
 #32 alternative_sprites(spr4443, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_rm32bpp.png", "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_spr4443(1) }
 
 //4446-4451 house
 base_graphics spr4446(4446, "../graphics/towns/arctic/64/pygen/houses_base_8bpp.png") { template_house_short(130,  0, 1) }
+#ez alternative_sprites(spr4446, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_base_8bpp.png") { template_house_short(130,  0, 4) }
+#32 #ez alternative_sprites(spr4446, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_base_bt32bpp.png") { template_house_short(130,  0, 4) }
 #32 alternative_sprites(spr4446, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_base_bt32bpp.png") { template_house_short(130,  0, 1) }
 base_graphics spr4447(4447, "../graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png") { template_house_short(130,  0, 1) }
+#ez alternative_sprites(spr4447, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_8bpp.png") { template_house_short(130,  0, 4) }
+#32 #ez alternative_sprites(spr4447, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_bt32bpp.png") { template_house_short(130,  0, 4) }
 #32 alternative_sprites(spr4447, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_base_bt32bpp.png") { template_house_short(130,  0, 1) }
 template template_spr4448(z) {
 	template_house_short(130, 96, z)
@@ -98,14 +138,22 @@ template template_spr4448(z) {
 	template_house_short(130,  0, z)
 }
 base_graphics spr4448(4448, "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_spr4448(1) }
+#ez alternative_sprites(spr4448, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_spr4448(4) }
+#32 #ez alternative_sprites(spr4448, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_bt32bpp.png") { template_spr4448(4) }
 #32 alternative_sprites(spr4448, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_bt32bpp.png") { template_spr4448(1) }
 base_graphics spr4451(4451, "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short(130,  0, 1) }
+#ez alternative_sprites(spr4451, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short(130,  0, 4) }
+#32 #ez alternative_sprites(spr4451, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_bt32bpp.png") { template_house_short(130,  0, 4) }
 #32 alternative_sprites(spr4451, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_bt32bpp.png") { template_house_short(130,  0, 1) }
 
 //4452-4457 house
 base_graphics spr4452(4452, "../graphics/towns/arctic/64/pygen/houses_base_8bpp.png") { template_house_short(195,  0, 1) }
+#ez alternative_sprites(spr4452, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_base_8bpp.png") { template_house_short(195,  0, 4) }
+#32 #ez alternative_sprites(spr4452, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_base_bt32bpp.png") { template_house_short(195,  0, 4) }
 #32 alternative_sprites(spr4452, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_base_bt32bpp.png") { template_house_short(195,  0, 1) }
 base_graphics spr4453(4453, "../graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png") { template_house_short(195,  0, 1) }
+#ez alternative_sprites(spr4453, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_8bpp.png") { template_house_short(195,  0, 4) }
+#32 #ez alternative_sprites(spr4453, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_bt32bpp.png") {  template_house_short(195,  0, 4) }
 #32 alternative_sprites(spr4453, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_base_bt32bpp.png") {  template_house_short(195,  0, 1) }
 template template_spr4454(z) {
 	template_house_short(195, 96, z)
@@ -113,36 +161,54 @@ template template_spr4454(z) {
 	template_house_short(195,  0, z)
 }
 base_graphics spr4454(4454, "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_spr4454(1) }
+#ez alternative_sprites(spr4454, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_spr4454(4) }
+#32 #ez alternative_sprites(spr4454, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_bt32bpp.png") { template_spr4454(4) }
 #32 alternative_sprites(spr4454, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_bt32bpp.png") { template_spr4454(1) }
 base_graphics spr4457(4457, "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short(195,  0, 1) }
+#ez alternative_sprites(spr4457, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short(195,  0, 4) }
+#32 #ez alternative_sprites(spr4457, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_bt32bpp.png") { template_house_short(195,  0, 4) }
 #32 alternative_sprites(spr4457, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_bt32bpp.png") { template_house_short(195,  0, 1) }
 
 //4458-4461 shops and offices
 base_graphics spr4458(4458, "../graphics/towns/arctic/64/pygen/shopsandoffices_base_8bpp.png") { template_house_1x1( 65,  0, 1, 95) }
+#ez alternative_sprites(spr4458, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_base_8bpp.png") { template_house_1x1( 65,  0, 4, 95) }
+#32 #ez alternative_sprites(spr4458, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_base_bt32bpp.png") { template_house_1x1( 65,  0, 4, 95) }
 #32 alternative_sprites(spr4458, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_base_bt32bpp.png") { template_house_1x1( 65,  0, 1, 95) }
 base_graphics spr4459(4459, "../graphics/towns/arctic/64/pygen/shopsandoffices_combo_8bpp.png") { template_house_1x1( 65,192, 1, 95) }
+#ez alternative_sprites(spr4459, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_combo_8bpp.png") { template_house_1x1( 65,192, 4, 95) }
+#32 #ez alternative_sprites(spr4459, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_combo_bt32bpp.png") { template_house_1x1( 65,192, 4, 95) }
 #32 alternative_sprites(spr4459, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_combo_bt32bpp.png") { template_house_1x1( 65,192, 1, 95) }
 template template_spr4460(z) {
 	template_house_1x1( 65, 96, z, 95)
 	template_house_1x1( 65,  0, z, 95)
 }
 base_graphics spr4460(4460, "../graphics/towns/arctic/64/pygen/shopsandoffices_8bpp.png") { template_spr4460(1) }
+#ez alternative_sprites(spr4460, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_8bpp.png") { template_spr4460(4) }
+#32 #ez alternative_sprites(spr4460, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_bt32bpp.png") { template_spr4460(4) }
 #32 alternative_sprites(spr4460, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_bt32bpp.png") { template_spr4460(1) }
 
 //4462-4465 arctic church
 base_graphics spr4462(4462, "../graphics/towns/arctic/64/pygen/church_base_8bpp.png") { template_house_1x1(  0, 0, 1, 50) }
+#ez alternative_sprites(spr4462, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/church_base_8bpp.png") { template_house_1x1(  0, 0, 4, 50) }
+#32 #ez alternative_sprites(spr4462, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/church_base_bt32bpp.png") { template_house_1x1(  0, 0, 4, 50) }
 #32 alternative_sprites(spr4462, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/church_base_bt32bpp.png") { template_house_1x1(  0, 0, 1, 50) }
 base_graphics spr4463(4463, "../graphics/towns/arctic/64/pygen/church_combo_8bpp.png") { template_house_1x1(  0,102, 1, 50) }
+#ez alternative_sprites(spr4463, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/church_combo_8bpp.png") { template_house_1x1(  0,102, 4, 50) }
+#32 #ez alternative_sprites(spr4463, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/church_combo_bt32bpp.png") { template_house_1x1(  0,102, 4, 50) }
 #32 alternative_sprites(spr4463, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/church_combo_bt32bpp.png") { template_house_1x1(  0,102, 1, 50) }
 template template_spr4464(z) {
 	template_house_1x1(  0, 51, z, 50)
 	template_house_1x1(  0,  0, z, 50)
 }
 base_graphics spr4464(4464, "../graphics/towns/arctic/64/pygen/church_8bpp.png") { template_spr4464(1) }
+#ez alternative_sprites(spr4464, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/church_8bpp.png") { template_spr4464(4) }
+#32 #ez alternative_sprites(spr4464, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/church_bt32bpp.png") { template_spr4464(4) }
 #32 alternative_sprites(spr4464, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/church_bt32bpp.png") { template_spr4464(1) }
 
 //4466-4467 houses
 base_graphics spr4466(4466, "../graphics/towns/arctic/64/pygen/houses_base_8bpp.png") { template_house_short(  0,  0, 1) }
+#ez alternative_sprites(spr4466, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_base_8bpp.png") { template_house_short(  0,  0, 4) }
+#32 #ez alternative_sprites(spr4466, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_base_bt32bpp.png") { template_house_short(  0,  0, 4) }
 #32 alternative_sprites(spr4466, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_base_bt32bpp.png") { template_house_short(  0,  0, 1) }
 template template_spr4467(z) {
 	template_house_short(  0, 96, z)
@@ -150,10 +216,14 @@ template template_spr4467(z) {
 	template_house_short(  0,  0, z)
 }
 base_graphics spr4467(4467, "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_spr4467(1) }
+#ez alternative_sprites(spr4467, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_spr4467(4) }
+#32 #ez alternative_sprites(spr4467, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/256/pygen/houses_8bpp.png") { template_spr4467(4) }
 #32 alternative_sprites(spr4467, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_rm32bpp.png", "../graphics/towns/arctic/64/pygen/houses_8bpp.png") { template_spr4467(1) }
 
 //4470 shops and offices
 base_graphics spr4470(4470, "../graphics/towns/arctic/64/pygen/shopsandoffices_8bpp.png") { template_house_1x1(  0,  0, 1, 95) }
+#ez alternative_sprites(spr4470, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_8bpp.png") { template_house_1x1(  0,  0, 4, 95) }
+#32 #ez alternative_sprites(spr4470, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_bt32bpp.png") { template_house_1x1(  0,  0, 4, 95) }
 #32 alternative_sprites(spr4470, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_bt32bpp.png") { template_house_1x1(  0,  0, 1, 95) }
 
 //4471-4476 hotel
@@ -166,6 +236,8 @@ template template_spr4471(z) {
 	template_house_1x1( 65,  0, z, 75)
 }
 base_graphics spr4471(4471, "../graphics/towns/arctic/64/pygen/2x1_hotel_combo_tiles_8bpp.png") { template_spr4471(1) }
+#ez alternative_sprites(spr4471, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/2x1_hotel_combo_tiles_8bpp.png") { template_spr4471(4) }
+#32 #ez alternative_sprites(spr4471, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/2x1_hotel_combo_tiles_bt32bpp.png") { template_spr4471(4) }
 #32 alternative_sprites(spr4471, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/2x1_hotel_combo_tiles_bt32bpp.png") { template_spr4471(1) }
 
 //4477-4479 shops and offices
@@ -175,20 +247,30 @@ template template_spr4477(z) {
 	template_house_1x1(130,  0, z, 95)
 }
 base_graphics spr4477(4477, "../graphics/towns/arctic/64/pygen/shopsandoffices_8bpp.png") { template_spr4477(1) }
+#ez alternative_sprites(spr4477, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_8bpp.png") { template_spr4477(4) }
+#32 #ez alternative_sprites(spr4477, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_rm32bpp.png", "../graphics/towns/arctic/256/pygen/shopsandoffices_8bpp.png") { template_spr4477(4) }
 #32 alternative_sprites(spr4477, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_rm32bpp.png", "../graphics/towns/arctic/64/pygen/shopsandoffices_8bpp.png") { template_spr4477(1) }
 
 //4480-4484 tall office block
 base_graphics spr4480(4480, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,124, 1, 123) }
+#ez alternative_sprites(spr4480, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,124, 4, 123) }
+#32 #ez alternative_sprites(spr4480, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,124, 4, 123) }
 #32 alternative_sprites(spr4480, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,124, 1, 123) }
 template template_spr4481(z) {
 	template_house_1x1(195,248, z, 123)
 	template_house_1x1(195,124, z, 123)
 }
 base_graphics spr4481(4481, "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_spr4481(1) }
+#ez alternative_sprites(spr4481, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_spr4481(4) }
+#32 #ez alternative_sprites(spr4481, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_bt32bpp.png") { template_spr4481(4) }
 #32 alternative_sprites(spr4481, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_bt32bpp.png") { template_spr4481(1) }
 base_graphics spr4483(4483, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,  0, 1, 123) }
+#ez alternative_sprites(spr4483, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_8bpp.png") { template_house_1x1(195,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4483, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,  0, 4, 123) }
 #32 alternative_sprites(spr4483, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_base_bt32bpp.png") { template_house_1x1(195,  0, 1, 123) }
 base_graphics spr4484(4484, "../graphics/towns/arctic/64/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,  0, 1, 123) }
+#ez alternative_sprites(spr4484, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_8bpp.png") { template_house_1x1(195,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4484, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,  0, 4, 123) }
 #32 alternative_sprites(spr4484, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_bt32bpp.png") { template_house_1x1(195,  0, 1, 123) }
 
 //4485-4492 tall 1x2 office block
@@ -197,6 +279,8 @@ template template_spr4485(z) {
 	template_house_1x1( 65,  0, z, 115)
 }
 base_graphics spr4485(4485, "../graphics/towns/arctic/64/pygen/1x2_tallofficeblock_base_tiles_8bpp.png") { template_spr4485(1) }
+#ez alternative_sprites(spr4485, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/1x2_tallofficeblock_base_tiles_8bpp.png") { template_spr4485(4) }
+#32 #ez alternative_sprites(spr4485, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/1x2_tallofficeblock_base_tiles_bt32bpp.png") { template_spr4485(4) }
 #32 alternative_sprites(spr4485, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/1x2_tallofficeblock_base_tiles_bt32bpp.png") { template_spr4485(1) }
 template template_spr4487(z) {
 	template_house_1x1(  0,232, z, 115)
@@ -207,6 +291,8 @@ template template_spr4487(z) {
 	template_house_1x1( 65,  0, z, 115)
 }
 base_graphics spr4487(4487, "../graphics/towns/arctic/64/pygen/1x2_tallofficeblock_tiles_8bpp.png") { template_spr4487(1) }
+#ez alternative_sprites(spr4487, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/1x2_tallofficeblock_tiles_8bpp.png") { template_spr4487(4) }
+#32 #ez alternative_sprites(spr4487, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/1x2_tallofficeblock_tiles_bt32bpp.png") { template_spr4487(4) }
 #32 alternative_sprites(spr4487, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/1x2_tallofficeblock_tiles_bt32bpp.png") { template_spr4487(1) }
 
 //Arctic snow terrain
@@ -234,56 +320,84 @@ base_graphics spr4550(4550, "../graphics/terrain/64/pygen/arctic_groundtiles_sno
 //Snowy houses
 //4569 snow version of 1442
 base_graphics spr4569(4569, "../graphics/towns/arctic/64/pygen/largeofficeblock_snow_8bpp.png") { template_house_1x1(0,  0, 1, 97) }
+#ez alternative_sprites(spr4569, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/largeofficeblock_snow_8bpp.png") { template_house_1x1(0,  0, 4, 97) }
+#32 #ez alternative_sprites(spr4569, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/largeofficeblock_snow_bt32bpp.png") { template_house_1x1(0,  0, 4, 97) }
 #32 alternative_sprites(spr4569, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/largeofficeblock_snow_bt32bpp.png") { template_house_1x1(0,  0, 1, 97) }
 
 //4570-4571 snow version of 1566
 base_graphics spr4570(4570, "../graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png") { template_house_short(260,  0, 1) }
+#ez alternative_sprites(spr4570, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_8bpp.png") { template_house_short(260,  0, 4) }
+#32 #ez alternative_sprites(spr4570, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_bt32bpp.png") { template_house_short(260,  0, 4) }
 #32 alternative_sprites(spr4570, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_base_bt32bpp.png") { template_house_short(260,  0, 1) }
 
 base_graphics spr4571(4571, "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short(260,  0, 1) }
+#ez alternative_sprites(spr4571, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short(260,  0, 4) }
+#32 #ez alternative_sprites(spr4571, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_bt32bpp.png") { template_house_short(260,  0, 4) }
 #32 alternative_sprites(spr4571, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_bt32bpp.png") { template_house_short(260,  0, 1) }
 
 //4572-4573 snow version of 1568
 base_graphics spr4572(4572, "../graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png") { template_house_short(325,  0, 1) }
+#ez alternative_sprites(spr4572, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_8bpp.png") { template_house_short(325,  0, 4) }
+#32 #ez alternative_sprites(spr4572, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_bt32bpp.png") { template_house_short(325,  0, 4) }
 #32 alternative_sprites(spr4572, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_base_bt32bpp.png") { template_house_short(325,  0, 1) }
 
 base_graphics spr4573(4573, "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short(325,  0, 1) }
+#ez alternative_sprites(spr4573, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short(325,  0, 4) }
+#32 #ez alternative_sprites(spr4573, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_bt32bpp.png") { template_house_short(325,  0, 4) }
 #32 alternative_sprites(spr4573, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_bt32bpp.png") { template_house_short(325,  0, 1) }
 
 //4574 snow version of 4437
 base_graphics spr4574(4574, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(  0,  0, 1, 123) }
+#ez alternative_sprites(spr4574, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(  0,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4574, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_rm32bpp.png", "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(  0,  0, 4, 123) }
 #32 alternative_sprites(spr4574, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_rm32bpp.png", "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(  0,  0, 1, 123) }
 
 //4575 snow version of 4442
 base_graphics spr4575(4575, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1( 65,  0, 1, 123) }
+#ez alternative_sprites(spr4575, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1( 65,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4575, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_rm32bpp.png", "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1( 65,  0, 4, 123) }
 #32 alternative_sprites(spr4575, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_rm32bpp.png", "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1( 65,  0, 1, 123) }
 
 //4576 snow version of 4445
 base_graphics spr4576(4576, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(130,  0, 1, 123) }
+#ez alternative_sprites(spr4576, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(130,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4576, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_rm32bpp.png", "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(130,  0, 4, 123) }
 #32 alternative_sprites(spr4576, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_rm32bpp.png", "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(130,  0, 1, 123) }
 
 //4577 snow version of 4479
 base_graphics spr4577(4577, "../graphics/towns/arctic/64/pygen/shopsandoffices_snow_8bpp.png") { template_house_1x1(130,  0, 1, 95) }
+#ez alternative_sprites(spr4577, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_snow_8bpp.png") { template_house_1x1(130,  0, 4, 95) }
+#32 #ez alternative_sprites(spr4577, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_snow_bt32bpp.png") { template_house_1x1(130,  0, 4, 95) }
 #32 alternative_sprites(spr4577, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_snow_bt32bpp.png") { template_house_1x1(130,  0, 1, 95) }
 
 //4480 snow version of 4461
 base_graphics spr4578(4578, "../graphics/towns/arctic/64/pygen/shopsandoffices_snow_8bpp.png") { template_house_1x1( 65,  0, 1, 95) }
+#ez alternative_sprites(spr4578, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_snow_8bpp.png") { template_house_1x1( 65,  0, 4, 95) }
+#32 #ez alternative_sprites(spr4578, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_snow_bt32bpp.png") { template_house_1x1( 65,  0, 4, 95) }
 #32 alternative_sprites(spr4578, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_snow_bt32bpp.png") { template_house_1x1( 65,  0, 1, 95) }
 
 //4579 snow version of 4465
 base_graphics spr4579(4579, "../graphics/towns/arctic/64/pygen/church_snow_8bpp.png") { template_house_1x1(  0, 0, 1, 50) }
+#ez alternative_sprites(spr4579, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/church_snow_8bpp.png") { template_house_1x1(  0, 0, 4, 50) }
+#32 #ez alternative_sprites(spr4579, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/church_snow_bt32bpp.png") { template_house_1x1(  0, 0, 4, 50) }
 #32 alternative_sprites(spr4579, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/church_snow_bt32bpp.png") { template_house_1x1(  0, 0, 1, 50) }
 
 //4580 snow version of 4466
 base_graphics spr4580(4580, "../graphics/towns/arctic/64/pygen/houses_snow_base_8bpp.png") { template_house_short(  0,  0, 1) }
+#ez alternative_sprites(spr4580, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_8bpp.png") { template_house_short(  0,  0, 4) }
+#32 #ez alternative_sprites(spr4580, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_base_bt32bpp.png") { template_house_short(  0,  0, 4) }
 #32 alternative_sprites(spr4580, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_base_bt32bpp.png") { template_house_short(  0,  0, 1) }
 
 //4581 snow version of 4469
 base_graphics spr4581(4581, "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short(  0,  0, 1) }
+#ez alternative_sprites(spr4581, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short(  0,  0, 4) }
+#32 #ez alternative_sprites(spr4581, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/houses_snow_rm32bpp.png", "../graphics/towns/arctic/256/pygen/houses_snow_8bpp.png") { template_house_short(  0,  0, 4) }
 #32 alternative_sprites(spr4581, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/houses_snow_rm32bpp.png", "../graphics/towns/arctic/64/pygen/houses_snow_8bpp.png") { template_house_short(  0,  0, 1) }
 
 //4582 snow version of 4470
 base_graphics spr4582(4582, "../graphics/towns/arctic/64/pygen/shopsandoffices_snow_8bpp.png") { template_house_1x1(  0,  0, 1, 95) }
+#ez alternative_sprites(spr4582, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_snow_8bpp.png") { template_house_1x1(  0,  0, 4, 95) }
+#32 #ez alternative_sprites(spr4582, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/shopsandoffices_snow_bt32bpp.png") { template_house_1x1(  0,  0, 4, 95) }
 #32 alternative_sprites(spr4582, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/shopsandoffices_snow_bt32bpp.png") { template_house_1x1(  0,  0, 1, 95) }
 
 //4583-4584 snow version of 4475-4476
@@ -292,10 +406,14 @@ template template_spr4583(z) {
 	template_house_1x1( 65,  0, z, 75)
 }
 base_graphics spr4583(4583, "../graphics/towns/arctic/64/pygen/2x1_hotel_snow_combo_tiles_8bpp.png") { template_spr4583(1) }
+#ez alternative_sprites(spr4583, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/2x1_hotel_snow_combo_tiles_8bpp.png") { template_spr4583(4) }
+#32 #ez alternative_sprites(spr4583, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/2x1_hotel_snow_combo_tiles_bt32bpp.png") { template_spr4583(4) }
 #32 alternative_sprites(spr4583, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/2x1_hotel_snow_combo_tiles_bt32bpp.png") { template_spr4583(1) }
 
 //4585 snow version of 4484
 base_graphics spr4585(4585, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(195,  0, 1, 123) }
+#ez alternative_sprites(spr4585, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_8bpp.png") { template_house_1x1(195,  0, 4, 123) }
+#32 #ez alternative_sprites(spr4585, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/tallofficeblock_snow_bt32bpp.png") { template_house_1x1(195,  0, 4, 123) }
 #32 alternative_sprites(spr4585, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/tallofficeblock_snow_bt32bpp.png") { template_house_1x1(195,  0, 1, 123) }
 
 //4586-4587 snow version of 4491-4492
@@ -304,4 +422,6 @@ template template_spr4589(z) {
 	template_house_1x1( 65,  0, z, 115)
 }
 base_graphics spr4586(4586, "../graphics/towns/arctic/64/pygen/1x2_tallofficeblock_snow_tiles_8bpp.png") { template_spr4589(1) }
+#ez alternative_sprites(spr4586, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/towns/arctic/256/pygen/1x2_tallofficeblock_snow_tiles_8bpp.png") { template_spr4589(4) }
+#32 #ez alternative_sprites(spr4586, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/towns/arctic/256/pygen/1x2_tallofficeblock_snow_tiles_bt32bpp.png") { template_spr4589(4) }
 #32 alternative_sprites(spr4586, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/towns/arctic/64/pygen/1x2_tallofficeblock_snow_tiles_bt32bpp.png") { template_spr4589(1) }

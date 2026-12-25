@@ -52,7 +52,7 @@ def rafters(c, lines, places, along="q"):
     c.layer()
     for v in places:
         for (a, za), (b, zb) in zip(lines, lines[1:]):
-            c.beam(*(((a, v, za), (b, v, zb)) if along == "q" else ((v, a, za), (v, b, zb))), "wood", (T, R, L))
+            c.beam(*(((a, v, za), (b, v, zb)) if along == "q" else ((v, a, za), (v, b, zb))), "wood", (T, T, R, R, L))
 
 
 def garage_house(stage):

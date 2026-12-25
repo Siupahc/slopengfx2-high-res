@@ -156,6 +156,7 @@ function SlopYard::Start()
 	local at = function (x, y) : (ox, oy) { return AIMap.GetTileIndex(ox + x, oy + y); };
 	local road = function (a, b) { if (!AIRoad.BuildRoad(a, b)) AILog.Info("road: " + AIError.GetLastErrorString()); };
 
+	if (this.GetSetting("fleet") == 13) while (true) this.Sleep(1000);  // the city is made by the game script
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
 	if (this.GetSetting("fleet") == 8) this.Ships(at);
 	if (this.GetSetting("fleet") == 9) this.Planes(at);
