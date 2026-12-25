@@ -14,6 +14,7 @@ NAMES = {(0, 0, 0): 1, (16, 16, 16): 1, (32, 80, 4): 82, (88, 52, 12): 107, (132
          (108, 44, 28): 108, **{RGB[k]: k for k in (41, 42, 43, 90, 91, 92, 108, 109, 110)}}
 GROUND = (82, 107, 8, 3, 1)
 GREEN = MATS["hedge"]
+NONE = 255  # no ground at all, where a sheet leaves out a part of its lot
 
 
 def codes(rgb):
@@ -52,16 +53,27 @@ def outline(x, y, fx, bottom, deep, wide, zoom):
     return (k >= 0) & (k < n) & (u > -left) & (u < right)
 
 
+def smooth(a, s):
+    k = np.exp(-np.arange(-int(3 * s), int(3 * s) + 1) ** 2 / 2 / s ** 2)
+    k /= k.sum()
+    for axis in (0, 1):
+        a = np.apply_along_axis(lambda v: np.convolve(np.pad(v, len(k) // 2, "edge"), k, "valid"), axis, a)
+    return a
+
+
 class Ground:
     """One cell. `flat`: ground codes at 1x without anything on it; `house`: a House to draw the objects on."""
 
-    def __init__(self, part, corner, deep, wide):
+    def __init__(self, part, corner, deep, wide, partial=False):
         self.small = codes(part)
         h, w = self.small.shape
         self.h, self.w, self.corner = h, w, corner
         inside = lot(w, h, corner, deep, wide)
         self.agree = ((self.small != 0) == inside).mean()
         thing = ~np.isin(self.small, GROUND) & (self.small != 0)
+        if partial:
+            self.small[inside & (self.small == 0)] = NONE
+            thing &= self.small != NONE
         self.flat = spread(np.where(inside, np.where(thing, 0, self.small), 0), inside & (thing | (self.small == 0)))
         self.house = House(0, corner[0], h, h + .75, w)
         self.house.code = self.enlarge(deep, wide)
@@ -115,6 +127,33 @@ class Ground:
             c.code = spread(np.where(c.code == 1, 0, c.code), c.code == 1) * black + c.code * ~black
         return int(black.sum())
 
+    def rough(self, kinds, box=None, boost=1.5, seed=3):
+        """Grass, soil and wheel tracks have soft, wavy borders where they meet. kinds: what is loose like that, box: a part of
+        the cell (1x) where the loose kinds may also lie on other ground. Thin tracks need some boost."""
+        c = self.house
+        loose = [k for k in kinds if (self.small == k).any()]
+        if not loose:
+            return self
+        rng = np.random.default_rng(seed)
+        every = [k for k in np.unique(self.flat) if k]
+        yy, xx = np.mgrid[:c.h, :c.w]
+
+        def wave(s, size):
+            a = smooth(rng.normal(size=(c.h, c.w)), s)
+            return a / a.std() * size
+        yy = np.clip(np.round(yy + wave(5, 1.2) + wave(1.3, .5)), 0, self.h * 4 - 1).astype(int)
+        xx = np.clip(np.round(xx + wave(5, 1.6) + wave(1.3, .7)), 0, c.w - 1).astype(int)
+        levels = np.stack([smooth(np.kron(self.flat == k, np.ones((4, 4))).astype(float), 1.7)[yy, xx] * (boost if k == 3 else 1) for k in every])
+        best = np.array(every)[levels.argmax(0)]
+        where = np.isin(best, loose) & np.isin(c.code, loose)
+        if box:
+            x0, y0, x1, y1 = [v * 4 for v in box]
+            within = np.zeros(where.shape, bool)
+            within[y0:y1, x0:x1] = True
+            where |= within & np.isin(best, (*loose, 8)) & np.isin(c.code, (*loose, 8))
+        c.code[where] = best[where]
+        return self
+
     # --- things on the ground ---
     def pickets(self, skip=()):
         """Every upright line of wood pixels becomes a post."""
@@ -142,13 +181,6 @@ class Ground:
             return self
         rng = np.random.default_rng(seed)
         c = self.house
-
-        def smooth(a, s):
-            k = np.exp(-np.arange(-int(3 * s), int(3 * s) + 1) ** 2 / 2 / s ** 2)
-            k /= k.sum()
-            for axis in (0, 1):
-                a = np.apply_along_axis(lambda v: np.convolve(np.pad(v, len(k) // 2, "edge"), k, "valid"), axis, a)
-            return a
 
         def wave(s, size):
             a = smooth(rng.normal(size=(c.h, c.w)), s)

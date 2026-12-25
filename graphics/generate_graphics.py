@@ -353,15 +353,20 @@ scale = 4
 if scale <= max_scale:
     current_path = os.path.join(base_path, "industries", "temperate", str(scale * 64))
     #### flatten
-    flatten_list = ["factory"]
+    flatten_list = ["steelmill", "factory", "ironoremine"]
     for name in flatten_list:
         buildings_base_flatten(os.path.join(current_path, name), scale)
     #### tile mask
     mask_list = {
+        "steelmill_combo": "steelmill_tilemask.png",
         "factory_combo": "factory_tilemask.png",
         "coalmine_base": "coalmine_base_tilemask.png",
+        "farm": "farm_tilemask.png",
+        "farm_base": "farm_tilemask.png",
         "bank": "bank_tilemask.png",
         "bank_base": "bank_tilemask.png",
+        "ironoremine_combo": "ironoremine_tilemask.png",
+        "oilrig": "oilrig_tilemask.png"
     }
     for name, mask in mask_list.items():
         mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
@@ -385,9 +390,43 @@ if scale <= max_scale:
     }
     for name, mask in mask_list.items():
         mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
+### scale 4
+scale = 4
+if scale <= max_scale:
+    current_path = os.path.join(base_path, "industries", "arctic", str(scale * 64))
+    #### flatten
+    flatten_list = ["foodprocessingplant", "papermill", "printingworks", "goldmine"]
+    for name in flatten_list:
+        buildings_base_flatten(os.path.join(current_path, name), scale)
+    #### tile mask
+    mask_list = {
+        "bank": "bank_tilemask.png",
+        "bank_base": "bank_tilemask.png",
+        "farm": "farm_tilemask.png",
+        "farm_base": "farm_tilemask.png",
+        "printingworks_combo": "printingworks_tilemask.png",
+        "goldmine_combo": "goldmine_tilemask.png"
+    }
+    for name, mask in mask_list.items():
+        mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
 ## tropical
 ### scale 1
 scale = 1
+if scale <= max_scale:
+    current_path = os.path.join(base_path, "industries", "tropical", str(scale * 64))
+    #### flatten
+    flatten_list = ["diamondmine", "lumbermill"]
+    for name in flatten_list:
+        buildings_base_flatten(os.path.join(current_path, name), scale)
+    #### tile mask
+    mask_list = {
+        "diamondmine_combo": "diamondmine_tilemask.png",
+        "lumbermill_combo": "lumbermill_tilemask.png"
+    }
+    for name, mask in mask_list.items():
+        mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
+### scale 4
+scale = 4
 if scale <= max_scale:
     current_path = os.path.join(base_path, "industries", "tropical", str(scale * 64))
     #### flatten

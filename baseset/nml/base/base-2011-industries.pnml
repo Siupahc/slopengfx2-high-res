@@ -46,6 +46,8 @@ template template_spr2026(z) {
 	template_house_1x1(325,  0, z, 74)
 }
 base_graphics spr2026(2026, "../graphics/industries/tropical/64/pygen/copperoremine_idmap_8bpp.png") { template_spr2026(1) }
+#ez alternative_sprites(spr2026, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/tropical/256/pygen/copperoremine_idmap_8bpp.png") { template_spr2026(4) }
+#32 #ez alternative_sprites(spr2026, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/tropical/256/pygen/copperoremine_idmap_bt32bpp.png") { template_spr2026(4) }
 #32 alternative_sprites(spr2026, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/tropical/64/pygen/copperoremine_idmap_bt32bpp.png") { template_spr2026(1) }
 //2040-2044 grey smoke effect
 template template_spr2040(z) {
@@ -72,6 +74,8 @@ template template_spr2045(z) {
 	template_house_1x1_nocrop(195,   0, z, 74)
 }
 base_graphics spr2045(2045, "../graphics/industries/temperate/64/pygen/powerstation_8bpp.png") { template_spr2045(1) }
+#ez alternative_sprites(spr2045, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/powerstation_8bpp.png") { template_spr2045(4) }
+#32 #ez alternative_sprites(spr2045, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/powerstation_bt32bpp.png") { template_spr2045(4) }
 #32 alternative_sprites(spr2045, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/powerstation_bt32bpp.png") { template_spr2045(1) }
 //2055-2060 power plant spark effect
 template template_spr2055(z) {
@@ -100,6 +104,8 @@ template template_spr2061(z) {
 	template_house_1x1(260,   0, z, 74)
 }
 base_graphics spr2061(2061, "../graphics/industries/temperate/64/pygen/sawmill_8bpp.png") { template_spr2061(1) }
+#ez alternative_sprites(spr2061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/sawmill_8bpp.png") { template_spr2061(4) }
+#32 #ez alternative_sprites(spr2061, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/sawmill_rm32bpp.png", "../graphics/industries/temperate/256/pygen/sawmill_8bpp.png") { template_spr2061(4) }
 #32 alternative_sprites(spr2061, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/sawmill_rm32bpp.png", "../graphics/industries/temperate/64/pygen/sawmill_8bpp.png") { template_spr2061(1) }
 
 //2072-2077 forest
@@ -135,6 +141,8 @@ template template_spr2078(z) {
 	template_house_1x1(260,   0, z, 128)
 }
 base_graphics spr2078(2078, "../graphics/industries/temperate/64/pygen/oil_refinery_8bpp.png") { template_spr2078(1) }
+#ez alternative_sprites(spr2078, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/oil_refinery_8bpp.png") { template_spr2078(4) }
+#32 #ez alternative_sprites(spr2078, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/oil_refinery_rm32bpp.png", "../graphics/industries/temperate/256/pygen/oil_refinery_8bpp.png") { template_spr2078(4) }
 #32 alternative_sprites(spr2078, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/oil_refinery_rm32bpp.png", "../graphics/industries/temperate/64/pygen/oil_refinery_8bpp.png") { template_spr2078(1) }
 //2093-2094 construction stages of building...
 template template_spr2093(z) {
@@ -163,28 +171,48 @@ template template_spr2096(z) {
 	template_house_1x1(130,346, z, 172)
 }
 base_graphics spr2096(2096, "../graphics/industries/temperate/64/pygen/oilrig_tiles_8bpp.png") { template_spr2096(1) }
+#ez alternative_sprites(spr2096, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/oilrig_tiles_8bpp.png") { template_spr2096(4) }
+#32 #ez alternative_sprites(spr2096, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/oilrig_tiles_rm32bpp.png", "../graphics/industries/temperate/256/pygen/oilrig_tiles_8bpp.png") { template_spr2096(4) }
 #32 alternative_sprites(spr2096, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/oilrig_tiles_rm32bpp.png", "../graphics/industries/temperate/64/pygen/oilrig_tiles_8bpp.png") { template_spr2096(1) }
 
 //2106-2117 farm_temperate
 base_graphics spr2106(2106, "../graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
+#ez alternative_sprites(spr2106, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(  0, 0, 4, 80) template_house_1x1( 65, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2106, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 4, 80) template_house_1x1( 65, 0, 4, 80) }
 #32 alternative_sprites(spr2106, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
 base_graphics spr2108(2108, "../graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
 #32 alternative_sprites(spr2108, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
 base_graphics spr2110(2110, "../graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(130, 0, 1, 80) }
+#ez alternative_sprites(spr2110, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(130, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2110, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(130, 0, 4, 80) }
 #32 alternative_sprites(spr2110, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(130, 0, 1, 80) }
 base_graphics spr2111(2111, "../graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png") { template_house_1x1(130, 0, 1, 80) }
+#ez alternative_sprites(spr2111, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_8bpp.png") { template_house_1x1(130, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2111, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(130, 0, 4, 80) }
 #32 alternative_sprites(spr2111, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(130, 0, 1, 80) }
 base_graphics spr2112(2112, "../graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(195, 0, 1, 80) }
+#ez alternative_sprites(spr2112, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(195, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2112, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(195, 0, 4, 80) }
 #32 alternative_sprites(spr2112, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(195, 0, 1, 80) }
 base_graphics spr2113(2113, "../graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png") { template_house_1x1(195, 0, 1, 80) }
+#ez alternative_sprites(spr2113, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_8bpp.png") { template_house_1x1(195, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2113, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(195, 0, 4, 80) }
 #32 alternative_sprites(spr2113, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(195, 0, 1, 80) }
 base_graphics spr2114(2114, "../graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(260, 0, 1, 80) }
+#ez alternative_sprites(spr2114, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(260, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2114, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(260, 0, 4, 80) }
 #32 alternative_sprites(spr2114, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(260, 0, 1, 80) }
 base_graphics spr2115(2115, "../graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png") { template_house_1x1(260, 0, 1, 80) }
+#ez alternative_sprites(spr2115, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_8bpp.png") { template_house_1x1(260, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2115, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(260, 0, 4, 80) }
 #32 alternative_sprites(spr2115, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(260, 0, 1, 80) }
 base_graphics spr2116(2116, "../graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(325, 0, 1, 80) }
+#ez alternative_sprites(spr2116, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(325, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2116, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(325, 0, 4, 80) }
 #32 alternative_sprites(spr2116, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(325, 0, 1, 80) }
 base_graphics spr2117(2117, "../graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png") { template_house_1x1(325, 0, 1, 80) }
+#ez alternative_sprites(spr2117, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_8bpp.png") { template_house_1x1(325, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2117, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(325, 0, 4, 80) }
 #32 alternative_sprites(spr2117, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(325, 0, 1, 80) }
 
 //2118-2145 steel mill
@@ -202,6 +230,8 @@ template template_spr2118(z) {
 	template_house_1x1(585, 162, z, 80)
 }
 base_graphics spr2118(2118, "../graphics/industries/temperate/64/pygen/steelmill_combo_tiles_8bpp.png") { template_spr2118(1) }
+#ez alternative_sprites(spr2118, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/steelmill_combo_tiles_8bpp.png") { template_spr2118(4) }
+#32 #ez alternative_sprites(spr2118, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/steelmill_combo_tiles_rm32bpp.png", "../graphics/industries/temperate/256/pygen/steelmill_combo_tiles_8bpp.png") { template_spr2118(4) }
 #32 alternative_sprites(spr2118, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/steelmill_combo_tiles_rm32bpp.png", "../graphics/industries/temperate/64/pygen/steelmill_combo_tiles_8bpp.png") { template_spr2118(1) }
 
 //2146-2160 factory // Recolour: RANDOM
@@ -244,10 +274,14 @@ template template_spr2161(z) {
 	template_house_1x1(195,  0, z, 100)
 }
 base_graphics spr2161(2161, "../graphics/industries/arctic/64/pygen/printingworks_combo_tiles_8bpp.png") { template_spr2161(1) }
+#ez alternative_sprites(spr2161, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/printingworks_combo_tiles_8bpp.png") { template_spr2161(4) }
+#32 #ez alternative_sprites(spr2161, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/printingworks_combo_tiles_rm32bpp.png", "../graphics/industries/arctic/256/pygen/printingworks_combo_tiles_8bpp.png") { template_spr2161(4) }
 #32 alternative_sprites(spr2161, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/printingworks_combo_tiles_rm32bpp.png", "../graphics/industries/arctic/64/pygen/printingworks_combo_tiles_8bpp.png") { template_spr2161(1) }
 
 //2173-2179 oil wells
 base_graphics spr2173(2173, "../graphics/industries/temperate/64/pygen/oilwells_base_8bpp.png") { template_house_1x1(  0, 0, 1, 64) }
+#ez alternative_sprites(spr2173, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/oilwells_base_8bpp.png") { template_house_1x1(  0, 0, 4, 64) }
+#32 #ez alternative_sprites(spr2173, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/oilwells_base_bt32bpp.png") { template_house_1x1(  0, 0, 4, 64) }
 #32 alternative_sprites(spr2173, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/oilwells_base_bt32bpp.png") { template_house_1x1(  0, 0, 1, 64) }
 template template_spr2174(z) {
 	template_house_1x1(  0, 0, z, 64)
@@ -258,6 +292,8 @@ template template_spr2174(z) {
 	template_house_1x1(325, 0, z, 64)
 }
 base_graphics spr2174(2174, "../graphics/industries/temperate/64/pygen/oilwells_8bpp.png") { template_spr2174(1) }
+#ez alternative_sprites(spr2174, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/oilwells_8bpp.png") { template_spr2174(4) }
+#32 #ez alternative_sprites(spr2174, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/oilwells_bt32bpp.png") { template_spr2174(4) }
 #32 alternative_sprites(spr2174, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/oilwells_bt32bpp.png") { template_spr2174(1) }
 
 //2180-2183 temperate bank
@@ -285,12 +321,16 @@ template template_spr2184(z) {
 	template_house_1x1( 65, 0, z, 80)
 }
 base_graphics spr2184(2184, "../graphics/industries/arctic/64/pygen/bank_base_tiles_8bpp.png") { template_spr2184(1) }
+#ez alternative_sprites(spr2184, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/bank_base_tiles_8bpp.png") { template_spr2184(4) }
+#32 #ez alternative_sprites(spr2184, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/bank_base_tiles_bt32bpp.png") { template_spr2184(4) }
 #32 alternative_sprites(spr2184, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/bank_base_tiles_bt32bpp.png") { template_spr2184(1) }
 template template_spr2186(z) {
 	template_house_1x1(  0, 0, z, 80)
 	template_house_1x1( 65, 0, z, 80)
 }
 base_graphics spr2186(2186, "../graphics/industries/arctic/64/pygen/bank_tiles_8bpp.png") { template_spr2186(1) }
+#ez alternative_sprites(spr2186, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/bank_tiles_8bpp.png") { template_spr2186(4) }
+#32 #ez alternative_sprites(spr2186, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/bank_tiles_bt32bpp.png") { template_spr2186(4) }
 #32 alternative_sprites(spr2186, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/bank_tiles_bt32bpp.png") { template_spr2186(1) }
 
 //2188-2199 food processing plant
@@ -309,6 +349,8 @@ template template_spr2188(z) {
 	template_house_1x1(195,   0, z, 74)
 }
 base_graphics spr2188(2188, "../graphics/industries/arctic/64/pygen/foodprocessingplant_combo_8bpp.png") { template_spr2188(1) }
+#ez alternative_sprites(spr2188, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/foodprocessingplant_combo_8bpp.png") { template_spr2188(4) }
+#32 #ez alternative_sprites(spr2188, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/foodprocessingplant_combo_rm32bpp.png", "../graphics/industries/arctic/256/pygen/foodprocessingplant_combo_8bpp.png") { template_spr2188(4) }
 #32 alternative_sprites(spr2188, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/foodprocessingplant_combo_rm32bpp.png", "../graphics/industries/arctic/64/pygen/foodprocessingplant_combo_8bpp.png") { template_spr2188(1) }
 
 //2200-2214 paper mill
@@ -322,6 +364,8 @@ template template_spr2200(z) {
 	template_house_1x1(130,  0, z, 83)
 }
 base_graphics spr2200(2200, "../graphics/industries/arctic/64/pygen/papermill_8bpp.png") { template_spr2200(1) }
+#ez alternative_sprites(spr2200, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/papermill_8bpp.png") { template_spr2200(4) }
+#32 #ez alternative_sprites(spr2200, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/papermill_rm32bpp.png", "../graphics/industries/arctic/256/pygen/papermill_8bpp.png") { template_spr2200(4) }
 #32 alternative_sprites(spr2200, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/papermill_rm32bpp.png", "../graphics/industries/arctic/64/pygen/papermill_8bpp.png") { template_spr2200(1) }
 template template_spr2207(z) {
 	template_house_1x1(195, 84, z, 83)
@@ -333,8 +377,12 @@ template template_spr2207(z) {
 	template_house_1x1(390,  0, z, 83)
 }
 base_graphics spr2207(2207, "../graphics/industries/arctic/64/pygen/papermill_combo_8bpp.png") { template_spr2207(1) }
+#ez alternative_sprites(spr2207, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/papermill_combo_8bpp.png") { template_spr2207(4) }
+#32 #ez alternative_sprites(spr2207, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/papermill_combo_bt32bpp.png") { template_spr2207(4) }
 #32 alternative_sprites(spr2207, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/papermill_combo_bt32bpp.png") { template_spr2207(1) }
 base_graphics spr2214(2214, "../graphics/industries/arctic/64/pygen/papermill_8bpp.png") { template_house_1x1(455,  0, 1, 83) }
+#ez alternative_sprites(spr2214, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/papermill_8bpp.png") { template_house_1x1(455,  0, 4, 83) }
+#32 #ez alternative_sprites(spr2214, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/papermill_bt32bpp.png") { template_house_1x1(455,  0, 4, 83) }
 #32 alternative_sprites(spr2214, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/papermill_bt32bpp.png") { template_house_1x1(455,  0, 1, 83) }
 
 //2215-2265 gold mine
@@ -389,6 +437,8 @@ template template_spr2215(z) {
 	template_house_1x1(975,  0, z, 147)
 }
 base_graphics spr2215(2215, "../graphics/industries/arctic/64/pygen/goldmine_combo_tiles_8bpp.png") { template_spr2215(1) }
+#ez alternative_sprites(spr2215, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/goldmine_combo_tiles_8bpp.png") { template_spr2215(4) }
+#32 #ez alternative_sprites(spr2215, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/goldmine_combo_tiles_rm32bpp.png", "../graphics/industries/arctic/256/pygen/goldmine_combo_tiles_8bpp.png") { template_spr2215(4) }
 #32 alternative_sprites(spr2215, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/goldmine_combo_tiles_rm32bpp.png", "../graphics/industries/arctic/64/pygen/goldmine_combo_tiles_8bpp.png") { template_spr2215(1) }
 template template_spr2263(z) {
 	template_house_1x1_addoffs(  0,  0, z, 74, -11, 12)
@@ -396,6 +446,8 @@ template template_spr2263(z) {
 	template_house_1x1_addoffs(130,  0, z, 74, -11, 12)
 }
 base_graphics spr2263(2263, "../graphics/industries/arctic/64/pygen/goldminewinch_8bpp.png") { template_spr2263(1) }
+#ez alternative_sprites(spr2263, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/goldminewinch_8bpp.png") { template_spr2263(4) }
+#32 #ez alternative_sprites(spr2263, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/goldminewinch_bt32bpp.png") { template_spr2263(4) }
 #32 alternative_sprites(spr2263, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/goldminewinch_bt32bpp.png") { template_spr2263(1) }
 
 //2266-2292 diamond mine
@@ -429,6 +481,8 @@ template template_spr2266(z) {
 	template_house_1x1(520,  0, z, 95)
 }
 base_graphics spr2266(2266, "../graphics/industries/tropical/64/pygen/diamondmine_combo_tiles_8bpp.png") { template_spr2266(1) }
+#ez alternative_sprites(spr2266, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/tropical/256/pygen/diamondmine_combo_tiles_8bpp.png") { template_spr2266(4) }
+#32 #ez alternative_sprites(spr2266, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/tropical/256/pygen/diamondmine_combo_tiles_bt32bpp.png") { template_spr2266(4) }
 #32 alternative_sprites(spr2266, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/tropical/64/pygen/diamondmine_combo_tiles_bt32bpp.png") { template_spr2266(1) }
 
 //2293-2340 iron ore mine
@@ -483,6 +537,8 @@ template template_spr2293(z) {
 	template_house_1x1(975,  0, z, 147)
 }
 base_graphics spr2293(2293, "../graphics/industries/temperate/64/pygen/ironoremine_combo_tiles_8bpp.png") { template_spr2293(1) }
+#ez alternative_sprites(spr2293, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/ironoremine_combo_tiles_8bpp.png") { template_spr2293(4) }
+#32 #ez alternative_sprites(spr2293, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/ironoremine_combo_tiles_bt32bpp.png") { template_spr2293(4) }
 #32 alternative_sprites(spr2293, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/ironoremine_combo_tiles_bt32bpp.png") { template_spr2293(1) }
 
 //2341-2343 fruit/rubber plantation
@@ -503,6 +559,8 @@ template template_spr2344(z) {
 	template_house_1x1(  0,  0, z, 74)
 }
 base_graphics spr2344(2344, "../graphics/industries/tropical/64/pygen/watertower_8bpp.png") { template_spr2344(1) }
+#ez alternative_sprites(spr2344, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/tropical/256/pygen/watertower_8bpp.png") { template_spr2344(4) }
+#32 #ez alternative_sprites(spr2344, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/tropical/256/pygen/watertower_rm32bpp.png", "../graphics/industries/tropical/256/pygen/watertower_8bpp.png") { template_spr2344(4) }
 #32 alternative_sprites(spr2344, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/tropical/64/pygen/watertower_rm32bpp.png", "../graphics/industries/tropical/64/pygen/watertower_8bpp.png") { template_spr2344(1) }
 
 //1347-2352 water supply
@@ -515,6 +573,8 @@ template template_spr2347(z) {
 	template_house_1x1( 65,  0, z, 64)
 }
 base_graphics spr2347(2347, "../graphics/industries/tropical/64/pygen/waterprocessingplant_8bpp.png") { template_spr2347(1) }
+#ez alternative_sprites(spr2347, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/tropical/256/pygen/waterprocessingplant_8bpp.png") { template_spr2347(4) }
+#32 #ez alternative_sprites(spr2347, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/tropical/256/pygen/waterprocessingplant_rm32bpp.png", "../graphics/industries/tropical/256/pygen/waterprocessingplant_8bpp.png") { template_spr2347(4) }
 #32 alternative_sprites(spr2347, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/tropical/64/pygen/waterprocessingplant_rm32bpp.png", "../graphics/industries/tropical/64/pygen/waterprocessingplant_8bpp.png") { template_spr2347(1) }
 
 //2353-2364 jack lumber's house
@@ -533,4 +593,6 @@ template template_spr2353(z) {
 	template_house_1x1(195,  0, z, 78)
 }
 base_graphics spr2353(2353, "../graphics/industries/tropical/64/pygen/lumbermill_combo_tiles_8bpp.png") { template_spr2353(1) }
+#ez alternative_sprites(spr2353, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/tropical/256/pygen/lumbermill_combo_tiles_8bpp.png") { template_spr2353(4) }
+#32 #ez alternative_sprites(spr2353, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/tropical/256/pygen/lumbermill_combo_tiles_bt32bpp.png") { template_spr2353(4) }
 #32 alternative_sprites(spr2353, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/tropical/64/pygen/lumbermill_combo_tiles_bt32bpp.png") { template_spr2353(1) }

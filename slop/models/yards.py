@@ -123,6 +123,21 @@ def lumber(g, stage):
         tube(g, 33.5, 39.4, 44.5, 34, 1.3, F)
 
 
-SPOTS = {("temperate/2x2_mallandstadia", 0): mall, ("temperate/2x2_mallandstadia", 1): rugby, ("temperate/2x2_mallandstadia", 2): football,
+def oil_field(g, stage):
+    """Two pipes and the mouth of the well."""
+    c = g.house
+    m = MATS[F]
+    x, y = (c.px + .5) / 4 - 22.5, ((c.py + .5) / 4 - 52.6) * 1.55
+    d = np.hypot(x, y)
+    c.layer()
+    c._put(d < 4.2, 0, np.where(d < 2.6, 1, np.where(d < 2.9, m[L], np.where(d > 3.9, np.where(x - y < 0, m[R], m[L]), np.where(x + y > 1.5, m[R], m[T])))))
+    a = np.degrees(np.arctan2(y, x)) % 45  # bolts
+    c._put((np.abs(d - 3.4) < .16) & (np.abs(a - 22) < 4), 0, np.full(d.shape, m[L]))
+    for ends in ((16.6, 47.7, 37.4, 37.4), (30.7, 55.2, 51.4, 44.9)):
+        tube(g, *ends, .85, F, F, (.25, .5, .75))
+
+
+SPOTS = {**{(f"i-{c}/oilwells", 0): oil_field for c in ("temperate", "arctic", "tropical")},
+         ("temperate/2x2_mallandstadia", 0): mall, ("temperate/2x2_mallandstadia", 1): rugby, ("temperate/2x2_mallandstadia", 2): football,
          ("arctic/largehouses", 0): bench, ("arctic/largehouses", 1): bench,
          ("arctic/houses", 2): garden, ("arctic/houses", 3): lumber}

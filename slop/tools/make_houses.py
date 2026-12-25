@@ -107,6 +107,37 @@ def overlays(source, target, cells, size, plants):
         Image.fromarray(full).save(str(target).replace("_shape.png", "_overlayshading.png"))
 
 
+def idmap(target, cells, size):
+    """The mine's wheel turns in three pictures; upstream copies what stands still from the first one, so that dithering does
+    not flicker. This marks it: the largest connected part that is equal in all three."""
+    first = [c for (x, y), c in sorted(cells.items()) if y == 1][:3]
+    corners = [k for k in sorted(cells) if k[1] == 1][:3]
+    same = first[0].code > 0
+    for c in first[1:]:
+        same &= (c.code == first[0].code) & (c.over == first[0].over).all(2) & (c.tint == first[0].tint)
+    left, best = same.copy(), None
+    while left.any():
+        part = np.zeros(same.shape, bool)
+        part[tuple(np.argwhere(left)[0])] = True
+        while True:
+            more = sum(np.roll(part, d, (0, 1)) for d in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))) > 0
+            more &= left
+            if (more == part).all():
+                break
+            part = more
+        left &= ~part
+        if best is None or part.sum() > best.sum():
+            best = part
+        if best.sum() >= left.sum():
+            break
+    out = np.zeros((size[1], size[0]), np.uint8)
+    for x, y in corners:
+        out[y * 4:y * 4 + best.shape[0], x * 4:x * 4 + best.shape[1]] = best
+    image = Image.fromarray(out, "P")
+    image.putpalette([0, 0, 255, 16, 16, 16] + [0, 0, 0] * 254)
+    image.save(str(target).replace("_shape.png", "_idmap.png"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sheets", nargs="*", help="(i-)CLIMATE/SHEET, with --look also CLIMATE/SHEET:COLUMN,COLUMN")
@@ -158,6 +189,8 @@ def main():
             sheet = shapekit.sheet(source, cells)
             sheet.save(target)
             overlays(source, target, cells, sheet.size, plants)
+            if name == "i-tropical/copperoremine":
+                idmap(target, cells, sheet.size)
     if look:
         wide = max(b[2].shape[1] for b in boards) + 6
         high = max(b[2].shape[0] for b in boards) + 6

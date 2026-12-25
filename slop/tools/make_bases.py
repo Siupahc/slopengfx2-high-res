@@ -17,11 +17,20 @@ import yards  # noqa: E402
 
 SHEETS = {"temperate": ("officeblocks", "tallofficeblock", "modernoffice", "2x2_mallandstadia", "hqs"),
           "arctic": ("1x2_tallofficeblock", "2x1_hotel", "church", "houses", "largehouses", "shopsandoffices", "tallofficeblock", "hqs"),
-          "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock", "hqs")}
+          "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock", "hqs"),
+          "i-temperate": ("farm", "ironoremine", "oilwells", "steelmill"),
+          "i-arctic": ("bank", "farm", "foodprocessingplant", "goldmine", "oilwells", "papermill", "printingworks"),
+          "i-tropical": ("diamondmine", "lumbermill", "oilwells")}
+LOOSE = {"farm:2": (82, 107, 3), "farm:3": (82, 107, 3), "ironoremine:0": (82, 107, 3), "goldmine:0": (82, 107, 3), "foodprocessingplant:2": (1, 8, 107)}
 
 
-def lots(sheet, w):
+def lots(sheet, w, part, industry):
     """Front corner, depth (p) and width (q) of the lot."""
+    if industry and w == 96:  # the one that fits
+        solid = groundkit.codes(part) != 0
+        return max(((32, 32, 64), (64, 64, 32)), key=lambda v: (groundkit.lot(w, len(part), v[:1], *v[1:]) == solid).sum())
+    if w > 128:
+        return w // 2, w // 2, w // 2
     if w == 128:
         return 64, 64, 64
     if w == 96:
@@ -38,7 +47,8 @@ def main():
     boards = []
     for name in args.sheets or [f"{c}/{s}" for c, sheets in SHEETS.items() for s in sheets]:
         climate, sheet = name.split("/")
-        folder = ROOT / "graphics/towns" / climate
+        industry = climate.startswith("i-")
+        folder = ROOT / "graphics" / ("industries" if industry else "towns") / climate.removeprefix("i-")
         home = ROOT / "graphics/towns/temperate" if sheet == "hqs" else folder
         source = folder / f"64/{sheet}_base_shape.png"
         small = np.asarray(Image.open(source).convert("RGB"))
@@ -50,17 +60,21 @@ def main():
                 part = small[y:y + h, x:x + w]
                 if not groundkit.codes(part).any():
                     continue
-                corner, deep, wide = lots(sheet, w)
-                g = groundkit.Ground(part, (corner, h), deep, wide)
+                corner, deep, wide = lots(sheet, w, part, industry)
+                partial = sheet in ("papermill", "steelmill")
+                g = groundkit.Ground(part, (corner, h), deep, wide, partial)
                 open_ = -1
                 if houses[1] is not None:
                     open_ = g.hide_black(houses[0][y:y + h, x:x + w], houses[1][y * 4:y * 4 + h * 4 + 3, x * 4:(x + w) * 4])
+                if industry:
+                    g.rough(LOOSE.get(f"{sheet}:{k}", (82, 107)), (58, 40, 106, 80) if name == "i-temperate/steelmill" and k == 1 and not r else None)
                 spot = yards.SPOTS.get((name, k))
                 if spot:
                     spot(g, r)
                 else:
                     g.pickets()
                 g.greenery()
+                g.house.code[g.house.code == groundkit.NONE] = 0
                 cells[x, y] = g.house
                 print(f"{name} {k} stage {r}: outline {g.agree:.3f}, black opened {open_}")
                 if args.look:

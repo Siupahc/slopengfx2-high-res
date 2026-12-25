@@ -1,5 +1,7 @@
 // 262-268 arctic oil wells
 base_graphics spr262(262, "../graphics/industries/arctic/64/pygen/oilwells_base_8bpp.png") { template_house_1x1(  0, 0, 1, 64) }
+#ez alternative_sprites(spr262, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/arctic/256/pygen/oilwells_base_8bpp.png") { template_house_1x1(  0, 0, 4, 64) }
+#32 #ez alternative_sprites(spr262, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/arctic/256/pygen/oilwells_base_bt32bpp.png") { template_house_1x1(  0, 0, 4, 64) }
 #32 alternative_sprites(spr262, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/arctic/64/pygen/oilwells_base_bt32bpp.png") { template_house_1x1(  0, 0, 1, 64) }
 template template_spr263(z) {
 	template_house_1x1(  0, 0, z, 64)
@@ -10,4 +12,5 @@ template template_spr263(z) {
 	template_house_1x1(325, 0, z, 64)
 }
 base_graphics spr263(263, "../graphics/industries/temperate/64/pygen/oilwells_8bpp.png") { template_spr263(1) }
+#ez alternative_sprites(spr263, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/oilwells_8bpp.png") { template_spr263(4) }
 //#32 alternative_sprites(spr263, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/oilwells_bt32bpp.png") { template_spr263(1) }
