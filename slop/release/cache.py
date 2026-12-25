@@ -46,7 +46,7 @@ def restore(archive):
     fresh = 0
     for path, content in tracked().items():
         same = before.get(path) == content
-        fresh += not same
+        fresh += not same and path.startswith(("graphics/", "baseset/", "templates/"))
         if os.path.exists(path):
             stamp = 946684800 if same else now  # the year 2000, or now
             os.utime(path, (stamp, stamp))
