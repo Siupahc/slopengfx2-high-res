@@ -1,6 +1,7 @@
 //3092-3283 2nd generation road vehicles
 base_graphics spr3092(3092, "../graphics/vehicles/64/road_buses_8bpp.png") { template_vehicle_road_8view(0, 1, 1) } // bus
 base_graphics spr3100(3100, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 0, 1) } //coal unloaded
+#ez alternative_sprites(spr3100, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/vehicles/256/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 0, 4) }
 base_graphics spr3108(3108, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 1, 1) } //mail
 base_graphics spr3116(3116, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 2, 1) } //oil
 base_graphics spr3124(3124, "../graphics/vehicles/64/road_lorries_secondgeneration_8bpp.png") { template_vehicle_road_8view(0, 3, 1) } //livestock
