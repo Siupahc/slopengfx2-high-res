@@ -27,6 +27,7 @@ jobs:
         shell: bash
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}  # or gh prefers the remote "upstream", which is not ours
       REF: ${{ inputs.ref || 'main' }}
     steps:
     - uses: actions/checkout@v7
@@ -100,4 +101,4 @@ jobs:
         title="OpenGFX2 $(git rev-parse --short "upstream/$REF")"
         [ "$REF" = main ] || title="Rehearsal with $REF, do not merge: $title"
         [ "${{ steps.sync.outputs.code }}" = 0 ] && [ "${{ steps.build.outcome }}" = success ] || title="Needs a person: $title"
-        gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "$title" --body-file "$report"
+        gh pr create --repo "$GITHUB_REPOSITORY" --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "$title" --body-file "$report"

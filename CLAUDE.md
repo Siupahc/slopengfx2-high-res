@@ -309,6 +309,8 @@ private). `sync.yml` runs on Mondays and opens a pull request here. To release: 
   write ours back. Check with `git diff` before a commit.
 - Upstream keeps 1x sprites merely enlarged in its unfinished sheets. The sync recognises them and keeps ours.
 - Pictures: `slop/docs/` and `slop/gallery/` are webp in plain git. LFS traffic is limited to 10 GB a month, so no large png there.
+- `gh` prefers a remote named `upstream` over `origin`: without `GH_REPO` or `-R Siupahc/slopengfx2-high-res` it talks to OpenTTD's
+  repository. The workflows set `GH_REPO`; on a new checkout run `gh repo set-default`.
 - The robot does not look at the game. A person should, before merging: the draft release "Preview" has the set to try.
 
 ## Lessons from SovietGFX
