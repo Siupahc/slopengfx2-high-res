@@ -5,7 +5,7 @@ Places are given as p, q on the ground. `on(x, y)` turns a point of the picture 
 import numpy as np
 
 from housekit import L, MATS, R, T, House, Wall, px
-from shapekit import RGB
+from shapekit import RGB, paint
 
 # Colours that upstream uses in some industry sheets without recolouring them.
 RGB.update({300: (104, 64, 24), 301: (156, 136, 80), 302: (196, 180, 136), 310: (32, 32, 32), 320: (28, 28, 28)})
@@ -13,6 +13,8 @@ MATS.update({"sand": (300, 301, 302), "soot": (310, 310, 310)})
 
 
 class Works(House):
+    off = 0, 0  # taken off all points of poly and stroke
+
     def on(self, x, y, z=0):
         """The point at height z that is seen at x, y."""
         a, b = self.fx / 4 - x, 2 * (self.fy / 4 - y - z)
@@ -59,12 +61,29 @@ class Works(House):
         self.disc(x, y, r * 4, px(z0), px(z1), what, what if top == "same" else top, ramp)
         return self
 
-    def turned(self, p, q, profile, what="alt", top=None, ramp=(-.45, .6)):
-        """A round thing whose radius changes: profile is [(z, r), ...]."""
+    def turned(self, p, q, profile, what="alt", top=None, ramp=(-.45, .6), degrees=False):
+        """A round thing whose radius changes: profile is [(z, r), ...]. degrees: what(u, z) gets angles as u (0 is towards us)."""
         zs, rs = zip(*profile)
-        for k in range(px(zs[0]), px(zs[-1])):
-            r = np.interp(k / 4 + .125, zs, rs)
-            self.round(p, q, r, max(k - 2, px(zs[0])) / 4, (k + 1) / 4, what, top if k == px(zs[-1]) - 1 else None, ramp)
+        x, y = self.spot(p, q)
+        lo, hi = px(zs[0]), px(zs[-1])
+        d = self.px + .5 - x
+        for n in range((hi - lo) * 4 + 1):  # one filled oval on top of the other, in quarters of a row
+            z = lo + n / 4
+            r = max(np.interp(z / 4, zs, rs) * 4, .1)
+            u, v = d / r, (self.py + .5 + z - y) / (r / 2)
+            ok = u ** 2 + v ** 2 < 1
+            if not ok.any():
+                continue
+            a = np.arcsin(np.clip(u, -1, 1))
+            a = np.degrees(np.where(v < 0, np.pi - a, a)) if degrees else np.round(a * r)
+            face = paint(what)(a, np.full(d.shape, z), R)
+            tones = np.where(u < ramp[0], L, np.where(u > (2 if ramp[1] is None else ramp[1]), T, R))
+            code = np.where(tones == R, face, 0)
+            for t in (L, T):
+                code = np.where(tones == t, paint(what)(a, np.full(d.shape, z), t), code)
+            self._put(ok, np.float64(z), code)
+        if top:
+            self.hole(p, q, rs[-1], zs[-1], top, T)
         return self
 
     def ring(self, p, q, r, z, what="alt", tone=None, w=.75, back=True, front=True):
@@ -138,6 +157,28 @@ class Works(House):
                 back, z = z - r, r
             p, q = self.on(x, y, z)
             self.log(p, q, z, n, r, mat, heart)
+        return self
+
+    def poly(self, points, mat, tone=R):
+        """A flat piece given by its outline on the picture; the last one drawn is in front."""
+        from PIL import Image, ImageDraw
+        k = 4
+        im = Image.new("L", (self.w * k, self.h * k))
+        ImageDraw.Draw(im).polygon([((x - self.off[0]) * 4 * k, (y - self.off[1]) * 4 * k) for x, y in points], fill=255)
+        ok = np.asarray(im.resize((self.w, self.h), Image.BOX)) >= 128
+        self.layer()._put(ok, np.float64(0), np.full(ok.shape, MATS[mat][tone] if isinstance(mat, str) else mat))
+        return self
+
+    def stroke(self, points, w, mat, tone=R):
+        """A line of even width through points of the picture."""
+        for (xa, ya), (xb, yb) in zip(points, points[1:]):
+            n = np.hypot(xb - xa, yb - ya)
+            u, v = (yb - ya) / n * w / 2, -(xb - xa) / n * w / 2
+            self.poly([(xa - u, ya - v), (xb - u, yb - v), (xb + u, yb + v), (xa + u, ya + v)], mat, tone)
+        if w > 1.5:  # round joints
+            for x, y in points[1:-1]:
+                a = np.linspace(0, 2 * np.pi, 24, endpoint=False)
+                self.poly([(x + np.cos(k) * w / 2, y + np.sin(k) * w / 2) for k in a], mat, tone)
         return self
 
     def ladder(self, p, q, along, z0, z1, w=1.25, mat="metal", step=1, rail=.25):
@@ -214,6 +255,88 @@ def melt(c, sheet, cell, box, s=1.5, skip=(), where=None):
     v = best[ys, xs] - 1
     c.over[ys + y * 4, xs + x * 4] = np.stack([v >> 16, v >> 8 & 255, v & 255, np.full(v.shape, 255)], 1)
     return c
+
+
+def flow(c, sheet, cell, path, w, only=lambda v: v[..., 0] > 240):
+    """A glowing stream: an even band along a path of the picture, whose colours are upstream's own at each place of it."""
+    from pathlib import Path
+
+    from PIL import Image
+    a = np.asarray(Image.open(Path(__file__).resolve().parents[2] / f"graphics/{sheet}_overlaynormal.png").convert("RGBA")).astype(int)
+    a = a[cell[1]:, cell[0]:][:c.h // 4, :c.w // 4]
+    ys, xs = np.nonzero((a[..., 3] > 0) & only(a))
+    x, y = (c.px + .5) / 4 + c.off[0], (c.py + .5) / 4 + c.off[1]
+    best = np.full(x.shape, 9.)
+    qx, qy = np.zeros(x.shape), np.zeros(x.shape)
+    for (xa, ya), (xb, yb) in zip(path, path[1:]):
+        dx, dy = xb - xa, yb - ya
+        t = np.clip(((x - xa) * dx + (y - ya) * dy) / (dx * dx + dy * dy), 0, 1)
+        d = np.hypot(x - xa - t * dx, y - ya - t * dy)
+        near = d < best
+        best, qx, qy = np.where(near, d, best), np.where(near, xa + t * dx, qx), np.where(near, ya + t * dy, qy)
+    for j, i in zip(*np.nonzero(best < w / 2)):
+        # A little sideways too, so that the middle and the rims differ.
+        k = np.argmin((xs + .5 + c.off[0] - qx[j, i] * .6 - x[j, i] * .4) ** 2 + (ys + .5 + c.off[1] - qy[j, i] * .6 - y[j, i] * .4) ** 2)
+        c.over[j, i] = (*a[ys[k], xs[k], :3], 255)
+    return c
+
+
+def slope(s):
+    """A low pitched roof, blunt at the ridge. s: 0 to 1 across."""
+    return np.minimum((1 - np.abs(2 * np.clip(s, 0, 1) - 1)) * 1.12, 1)
+
+
+def humps(c, spans, a0, a1, z, rise, along="p", step=4., pane=2.6, mat="alt", glass="roof", ends=True):
+    """A row of low pitched roofs side by side, ridges along p or q, each slope a row of roof lights.
+    spans: [(b0, b1), ...] across. Lights are dark on the left slopes, grey on the right ones."""
+    m, g = MATS[mat], MATS[glass]
+
+    def split(p, q):
+        a, b = (p, q) if along == "p" else (q, p)
+        lo, hi = np.zeros(p.shape), np.ones(p.shape)
+        for b0, b1 in spans:
+            here = (b >= b0) & (b <= b1)
+            lo, hi = np.where(here, b0, lo), np.where(here, b1, hi)
+        return a, (b - lo) / (hi - lo), hi - lo
+
+    def height(p, q):
+        _, s, _ = split(p, q)
+        return z + slope(s) * rise
+
+    def cover(p, q):
+        a, s, w = split(p, q)
+        near = s < .5
+        t = np.where(near, s, 1 - s) * 2
+        left = near == (along == "p")
+        k = (a - a0) % step
+        out = np.where(left, m[R], m[T])
+        light = (k > step - pane) & (t > .16) & (t < .84)
+        out = np.where(light, np.where(left, g[L], g[R]), out)
+        out[light & (np.abs(k - step + pane / 2) < .13)] = m[R] if along == "q" else m[L]
+        rim = ~light & (k > step - pane - .3) & (t > .1) & (t < .9)
+        out[rim] = m[L]
+        out[~light & (k < .3) & (t > .1) & (t < .9)] = m[T]
+        out[(t > .84) & (t < .9)] = m[L]
+        out[t > .95] = m[T]
+        out[t < .06] = m[L]
+        if ends:
+            out[(a < a0 + .4) | (a > a1 - .4)] = m[T]
+        return out
+    b0, b1 = spans[0][0], spans[-1][1]
+    return c.surface(*((a0, a1, b0, b1) if along == "p" else (b0, b1, a0, a1)), height, cover)
+
+
+def hump_face(face, spans, z, rise):
+    """The end wall under `humps`, cut off along its outline."""
+    def f(u, zz, tone):
+        v = (u + .5) / 4
+        t = np.full(v.shape, -1.)
+        for b0, b1 in spans:
+            t = np.where((v >= b0) & (v <= b1), z + .6 + slope((v - b0) / (b1 - b0)) * rise, t)
+        out = np.array(face(u, zz, tone))
+        out[zz / 4 > t] = -1
+        return out
+    return f
 
 
 class Shed(Wall):

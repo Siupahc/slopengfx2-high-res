@@ -19,8 +19,8 @@ import shapekit  # noqa: E402
 SHEETS = {"temperate": ("officeblocks", "tallofficeblock", "modernoffice", "statues", "2x2_mallandstadia", "hqs"),
           "arctic": ("1x2_tallofficeblock", "2x1_hotel", "church", "houses", "largehouses", "largeofficeblock", "shopsandoffices", "tallofficeblock"),
           "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock"),
-          "i-temperate": ("powerstation", "sawmill", "oil_refinery", "oilrig", "farm", "ironoremine"),
-          "i-arctic": ("farm",)}
+          "i-temperate": ("powerstation", "sawmill", "oil_refinery", "oilrig", "farm", "ironoremine", "oilwells", "steelmill"),
+          "i-arctic": ("farm", "bank", "goldmine", "goldminewinch", "foodprocessingplant", "papermill", "printingworks")}
 
 
 def paths(name):

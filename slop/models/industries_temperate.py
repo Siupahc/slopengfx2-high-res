@@ -1,7 +1,7 @@
 """Industries of the temperate climate. Units are pixels of the 1x sprite."""
 import numpy as np
 from housekit import L, MATS, R, T, House, Wall, px  # noqa: F401
-from workskit import Shed, Works, boards, grille, melt, ribs  # noqa: F401
+from workskit import Shed, Works, boards, flow, grille, hump_face, humps, melt, ribs  # noqa: F401
 
 NOTHING = Wall(None), Wall(None)
 
@@ -1053,3 +1053,327 @@ def iron_mine(stage):
 
 
 IRONOREMINE = [iron_mine]
+
+
+# --- oil wells: a nodding donkey in six positions ---
+# Lower edge of the beam (head, tail), how much of its top shows, outlines of the head: left, right, top; the rope over it.
+DONKEY = [
+    ((28, 17.3), (45.5, 26), .9, [(23, 10), (25, 10), (27, 12), (25.8, 14), (25, 16.5), (25, 23.8), (22.6, 23.5), (21, 21.5), (21, 15), (22, 12)],
+     [(27, 12), (30, 13), (30, 15.5), (28, 17.5), (27, 19), (27, 22), (25, 24), (25, 16.5), (25.8, 14)], [(23, 10), (24, 9), (26, 9.7), (30, 12), (30, 13), (27, 12), (25, 10)], [(24.7, 10.8), (24.2, 13), (23.5, 16)]),
+    ((28, 21.2), (45.3, 25), 2, [(22, 14), (23, 14), (25, 15.5), (25.1, 22), (26, 26), (26, 28), (25, 28), (23, 26), (22, 23), (21, 20), (21, 17), (21.6, 15)],
+     [(25, 15.5), (29, 17), (29, 21), (28, 23), (27, 25), (27, 27), (26, 28), (26, 26), (25.1, 22)], [(22, 13), (24, 13), (28.9, 16), (29, 17), (25, 15.5), (23, 14), (22, 14)], [(24.4, 14.9), (23.8, 16.5), (23.5, 18.5)]),
+    ((28, 26), (45.3, 23), 3, [(21, 19), (23, 19.2), (25, 20.5), (25.2, 24), (26, 28), (27, 31), (27, 33), (26, 33), (24, 31.5), (22.5, 28.5), (21.7, 25), (21, 24)],
+     [(25, 20.5), (29, 21), (29, 25), (28, 27), (28, 33), (27, 33), (27, 31), (26, 28), (25.2, 24)], [(21, 18), (24, 18), (28.5, 20), (29, 21), (25, 20.5), (23, 19.2), (21, 19)], [(23.8, 19.7), (23.5, 21)]),
+    ((29, 29), (45.2, 20.8), 3.6, [(21, 22), (23, 22.2), (25, 23.3), (26, 24), (26.2, 27), (27, 31), (28, 34), (28, 35), (27, 35), (25, 34), (23.5, 32), (22, 28), (21.2, 25)],
+     [(26, 24), (29, 24), (29, 35), (28, 35), (28, 34), (27, 31), (26.2, 27)], [(21, 21), (24, 20.3), (25, 20), (28, 21), (29, 24), (26, 24), (25, 23.3), (23, 22.2), (21, 22)], [(23.6, 22.6), (23.5, 24)]),
+    ((30, 34.3), (45.5, 19.3), 4.2, [(21, 26.2), (23, 27), (26, 28), (26.5, 30), (27.5, 34), (29, 37), (29, 38), (28, 38), (26, 37), (23.6, 35), (22, 31), (21.2, 28.5)],
+     [(26, 28), (29, 27.5), (29.3, 31), (30, 34), (30, 38), (29, 38), (29, 37), (27.5, 34), (26.5, 30)], [(21, 25.5), (22, 24.3), (25, 24), (28, 25.7), (29, 27.5), (26, 28), (23, 27), (21, 26.2)], [(23.5, 27.2), (23.5, 29)]),
+    ((32.5, 41.5), (45.5, 17), 4.5, [(22, 33), (24, 33.6), (26, 34.7), (28, 35), (29, 37.3), (30.5, 40.5), (32, 43), (31, 43), (27, 41), (23.6, 38), (22, 35)],
+     [(28, 35), (30.5, 33.8), (31, 36.5), (32, 39), (33, 41), (33, 43), (32, 43), (30.5, 40.5), (29, 37.3)], [(22, 32), (25, 30.2), (28, 31), (30.5, 33.8), (28, 35), (26, 34.7), (24, 33.6), (22, 33)], [(23.5, 33.5), (23.5, 35)])]
+
+
+def donkey(position):
+    def make(stage):
+        c = Works(stage, 42, 40, 64)
+        c.off = 1, 1  # read from the sheet, whose cells begin at 1
+        head, tail, wide, left, right, top, rope = DONKEY[position]
+        wide += .6 + (position == 5) * .5
+
+        def leg(*points, w=2):
+            """Angle iron: dark on the left, lighter on the right."""
+            for off, tone in ((-w / 4, L), (w / 4, R)):
+                c.stroke([(x + off, y) for x, y in points], w / 2, "metal", tone)
+        leg((32, 12.3), (32, 23.6), (28, 31), (28, 45))
+        c.poly([(31, 12.8), (32, 12), (33, 12.5), (33, 13), (32, 13.2)], "metal", T)
+        leg((33, 39), (33, 45)), leg((35, 40), (35, 47)), leg((48, 38), (48, 46))
+        for a, b in (((28.3, 44), (33, 39.5)), ((37.3, 41), (42, 49.5))):
+            c.stroke([a, b], .7, "metal", L)
+        # The tank with the counterweight.
+        c.layer()
+        side = Wall("wood").r(0, 99, 6.75, 7, "wood", T).r(0, 99, 5.75, 6, "wood", "other").e(2.5, 11, 3, .25, 0, 5.75, "wood", "other")
+        c.b(0, 11, 0, 7.5, 0, 7.5, side, side, Wall("wood", T))
+        c.b(1, 10, 1, 6.5, 7.5, 7.5, None, None, Wall("metal", T))
+        c.poly([(28, 34.6), (29.5, 34.6), (43, 41.3), (43, 43.8), (28, 36.4)], "metal", L).stroke([(28, 34.7), (43, 42.1)], .5, "metal", T)
+        for x, y in ((31.5, 37.6), (36, 39.8), (40, 41.8)):
+            c.poly([(x, y), (x + .5, y + .25), (x + .5, y + .75), (x, y + .5)], "metal", T)
+        # The beam, and the rods from it into the tank.
+        (xa, ya), (xb, yb) = head, tail
+        for x, y in ((44.5, 31), (38.6, 30)):
+            c.stroke([(x, yb + (x - xb) * (yb - ya) / (xb - xa) - .5), (x, y)], .75, "soot")
+        n = np.hypot(xb - xa, yb - ya)
+        u, v = (yb - ya) / n, -(xb - xa) / n
+
+        def at(s, t):
+            return xa + (xb - xa) * s + u * t, ya + (yb - ya) * s + v * t
+
+        def band(t0, t1, mat, tone, s0=0., s1=1.):
+            c.poly([at(s0, t0), at(s1, t0), at(s1, t1), at(s0, t1)], mat, tone)
+        band(0, 2.7, "metal", R)
+        band(.65, 1.9, "wood", R, .02, .97)
+        band(1.65, 1.9, "wood", L, .02, .97)
+        for s in (.2, .4, .6, .8):
+            band(.65, 1.9, "metal", R, s, s + .02)
+        band(0, .25, "metal", L)
+        band(2.7, 2.7 + wide, "metal", T)
+        if wide > 1.5:
+            band(3.3, 2.7 + wide - .75, "metal", R)
+            for s in (.15, .35, .55, .75, .92):
+                band(3.3, 2.7 + wide - .75, "metal", T, s, s + .025)
+        # The post in front, with the bearing.
+        x, y = at(.68, 2)
+        leg((40, 16.3), (40, 26.5), (42, 31), (42, 52))
+        c.poly([(39, 16.7), (40, 16), (41, 16.5), (41, 17), (40, 17.2)], "metal", T)
+        # The head with the rope that runs over it.
+        c.poly(left, "alt", L).poly(right, "alt", R).poly(top, "alt", T)
+        c.stroke([left[2], *left[3:6]] if position < 5 else left[3:7], .25, "alt", T)
+        c.stroke([*rope, (23.5, 53.75)], .85, "soot")
+        c.poly([(22.75, 40.5), (24.25, 40.5), (24.25, 42.5), (22.75, 42.5)], "metal", L)
+        return c
+    return make
+
+
+OILWELLS = [donkey(k) for k in range(6)]
+
+
+# --- steel mill ---
+STEEL = "industries/temperate/64/steelmill"
+
+
+def brick_ribs(step=2.):
+    """Sheeting with broad ribs."""
+    return Wall("main").e(0, 99, step, step / 2, 0, 99, "main", "other").e(step / 2, 99, step, .25, 0, 99, "main", T)
+
+
+def sign(f, u, z):
+    """A window recess with a warning sign: the blue halves here, the yellow ones as final colour (`glaring`)."""
+    f.r(u, u + 5, z - .5, z, "alt", T).r(u + 4, u + 5, z, z + 5, "alt", "other").r(u, u + 4, z, z + 4, "wood").r(u, u + 2, z + 2, z + 4, "brick", T).r(u + 2, u + 4, z, z + 2, "brick", T)
+    return f
+
+
+def glaring(c):
+    c.dye(c.code == MATS["brick"][T], (232, 184, 16))
+    c.code[c.code == MATS["brick"][T]] = MATS["wood"][R]
+    return c
+
+
+def smokestack(c, x, y, top, r=3., z0=0.):
+    """x: its middle, y: where its foot is seen, top: where its upper rim is."""
+    p, q = c.on(x, y)
+    h = y - top - r / 2 + r / 2
+    ring = y - top - 17
+    f = Wall("alt").r(-99, 99, ring, ring + 3.5, "wood").r(-99, 99, ring + 3.25, ring + 3.5, "wood", T).r(-99, 99, ring - .25, ring, "alt", L).r(-99, 99, h - 1.25, h, "alt", T).r(-99, 99, h - 1.5, h - 1.25, "alt", L)
+    for z in np.arange(ring - 6, 0, -6):
+        f.r(-99, 99, z, z + .25, "alt", L)
+    c.round(p, q, r, z0, h, f, None, ramp=(-.3, .35))
+    c.ring(p, q, r, h, "alt", T, .6).hole(p, q, r - .6, h, "alt", L)
+    return c
+
+
+def converter(stage):
+    """The hall with the converter, a store in front of it."""
+    c = Works(stage, 67, 60, 80, 96)
+    if stage == 2:
+        c.floor(0, 28, 0, 24)
+        inner = Wall("alt").r(0, 99, 0, .5, "alt", "other")
+        c.b(28, 28.25, 0, 24, 0, 28, None, inner, None).b(0, 28, 24, 24.25, 0, 28, inner, None, None)
+        c.b(26, 28.25, -.0, 1, 0, 28.5, Wall("alt").r(0, 9, 0, 2, "main"), "alt", Wall("alt", T))
+
+        def ragged(u, z, tone):
+            v, w = u / 4, z / 4
+            top = 28 + np.where(v < 3, 0, np.where((v - 3) % 4 < 2, -6.5, 1.5)) + (v > 21) * 3
+            f = Wall("alt").r(0, 99, 0, 2, "main").r(0, 99, 1.75, 2, "main", T).r(8, 9, 18, 23, "alt", "other").r(4, 9, 17.5, 18, "alt", T).r(16, 17, 18, 23, "alt", "other").r(12, 17, 17.5, 18, "alt", T)
+            out = f(u, z, tone)
+            out = np.where(w > top - .75, MATS["alt"][T], out)
+            return np.where(w > top, -1, out)
+        c.b(0, 2, 0, 24, 0, 33, None, ragged, None).b(0, 2, 0, 1, 0, 28, Wall("alt").r(0, 9, 0, 2, "main"), None, Wall("alt", T))
+        p, q = c.on(33.5, 77)
+        return c.layer().floor(p, p + 25.5, q, q + 14.5)
+    c.floor(0, 28, 0, 24)
+    spans = [(0, 14), (14, 28)]
+    c.b(27.75, 28, 0, 24, 0, 30, None, ribs(Wall("alt"), 4, 24, 4, 0, 30, w=.25), None).b(0, 28, 23.75, 24, 0, 30, ribs(Wall("alt"), 4, 28, 4, 0, 30, w=.25), None, None)
+    # The crane rail and its hook.
+    c.b(2, 26, .5, 2, 28, 30, Wall("metal").r(0, 99, 0, .5, "metal", T), None, None)
+    post = Wall("alt").r(0, 99, 0, 2, "main").r(0, 99, 1.75, 2, "main", T)
+    c.b(26, 28, 0, 2, 0, 29, post, "alt", None).b(0, 2, 0, 2, 0, 29, post, "alt", None)
+    face = brick_ribs()
+    c.b(0, 28, 0, .25, 29, 40, hump_face(face, spans, 35.5, 4), None, None)
+    c.b(0, 28, -.25, 0, 29, 29.75, Wall("main", L), None, None)
+    wall = Wall("alt").r(0, 99, 0, 2, "main").r(0, 99, 1.75, 2, "main", T).r(0, 99, 34, 35.5, "main").e(1, 99, 2, .5, 34, 35.5, "main", "other").r(0, 99, 33.75, 34, "alt", "other")
+    for u in range(3, 22, 4):
+        wall.r(u, u + 2, 23.5, 33, "alt", "other").r(u, u + 2, 23, 23.5, "alt", T).r(u, u + .25, 23.5, 33, "metal", L)
+    sign(wall, 4, 18), sign(wall, 12, 18)
+    wall.r(3, 21, 7.75, 8, "alt", "other").r(3, 21, 8, 12.5, "wood").r(3, 3.75, 8, 12.5, "wood", "other").r(3, 21, 12, 12.5, "wood", T).e(6.5, 21, 3, .25, 8, 12, "wood", "other")
+    c.b(0, 28, 0, 24, 0, 35.5, None, wall, None)
+    humps(c, spans, -.5, 24.5, 35.5, 4, "q")
+    # The converter itself, tilted towards us.
+    c.layer()
+    x, foot = 54.75, 53.25
+    p, q = c.on(x, foot)
+    c.turned(p, q, [(0, 6.5), (1, 8), (3, 9.2), (6, 9.7), (10, 9.6), (13, 8.9), (14.5, 8.2)], "metal", None, ramp=(-.62, .45))
+    c.round(p, q, 8.3, 14.25, 15.25, "metal", None, ramp=(2, None)).round(p, q, 9.9, 7, 8, "metal", None, ramp=(-.62, .3))
+    c.turned(p, q, [(15, 7.6), (18, 7.6), (20, 7), (21.5, 5.5), (22.5, 3)], "metal", "metal", ramp=(-.62, .45))
+    c.round(p, q, 1.5, 21, 28.5, "metal", None, ramp=(-.2, .3))
+    for k in (2, 4.5):
+        c.round(p, q, np.interp(k, (0, 1, 3, 6), (6.5, 8, 9.2, 9.7)) + .1, k, k + .25, "metal", None, ramp=(2, None))
+    u, v = (c.px + .5) / 4 - 50, (c.py + .5) / 4 - 47.6
+    d = np.hypot(u / 3.3, v / 5)
+    m = MATS["metal"]
+    c._put(d < 1.15, np.float64(0) + 400, np.where((d > 1) & (u - v * .6 < 0), m[R], np.where(d > 1, m[T], m[L])))
+    for a, b in ((57, 34.5), (59.5, 37)):  # reflections on the hood
+        c.stroke([(a, b), (a + 2.4, b - .9)], .4, "metal", T)
+    c.stroke([(48.5, 37.5), (51, 38.6), (54.5, 39), (58, 38.4)], .4, "metal", T)
+    c.layer()
+    for off, tone in ((.7, L), (-.5, T), (0, R)):
+        c.stroke([(58.5, 43 + off), (65, 46.4 + off)], 1.6 if tone == R else 1.2, "metal", tone)
+    c.stroke([(58.4, 42.2), (58.4, 44.4)], .5, "metal", T)
+    if not stage:
+        melt(c, STEEL, (1, 1), (46, 42, 8, 13), 1.8)
+        # Red-hot slabs on their way out.
+        a, b = (47, 64.8), (65, 55.8)
+        c.stroke([a, b], 4, "base", L)
+        for s in (-1.9, 1.9):
+            c.stroke([(a[0], a[1] + s), (b[0], b[1] + s)], 1, "metal", T).stroke([(a[0], a[1] + s + .4), (b[0], b[1] + s + .4)], .5, "metal", L)
+        flow(c, STEEL, (1, 1), [a, b], 1.9, lambda v: v[..., 0] > 200)
+        for s in np.arange(.1, .98, .13):
+            x, y = a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s
+            gone = np.abs((c.px + .5) / 4 - x + ((c.py + .5) / 4 - y) * .6) < .25
+            c.over[gone & (np.abs((c.py + .5) / 4 - y) < 2) & ((c.px + .5) / 4 > 47)] = 0
+        # The near post covers its end.
+        for x0, tone in ((65, L),):
+            hide = (c.px >= x0 * 4) & (c.py > 45 * 4)
+            c.over[hide] = 0
+        c.poly([(65, 45), (67, 45), (67, 58), (65, 57)], "alt", L).poly([(65, 57), (67, 58), (67, 60), (65, 59)], "main", L)
+    # The store.
+    d = Works(stage, 34, 79, 80, 96)
+    spans = [(0, 15.5), (15.5, 31)]
+    left = Wall("alt").r(0, 99, 7.75, 8, "alt", T).r(0, 99, 0, .5, "base")
+
+    def end(u, z, tone):
+        return np.where(z >= 32, face(u, z, tone), left(u, z, tone))
+    d.b(0, 31, 0, 15, 0, 22, hump_face(end, spans, 14, 3.5), None, None)
+    right = Wall("alt").r(0, 99, 14, 15, "main", L).e(.5, 99, 2, 1, 14, 15, "main", R).r(0, 99, 0, .5, "base")
+    for u in (1, 5, 9):
+        right.win(u, u + 3, 4, 13, 1, 5, "pale", True, deep=1)
+    d.b(0, 31, 0, 15, 0, 15, None, right, None)
+    humps(d, spans, -.25, 15.5, 14.5, 3.5, "q")
+    d.b(-.5, .5, -.25, 15.5, 14.25, 15.25, Wall("roof"), "roof", Wall("alt", T))
+    if not stage:
+        d.layer()
+        smokestack(d, 29, 49.5, 28.5)
+        smokestack(d, 21, 53.5, 32.5)
+    ok = d.code != 0
+    c.over[ok] = 0
+    c.code[ok] = d.code[ok]
+    return glaring(c)
+
+
+def lattice(c, q0, q1, z0, z1, n=4):
+    """Steel bracing in the wall at p = 0, painted brick red."""
+    def bar(a, b, r=.55):
+        c.pipe([(.5, a[0], a[1]), (.5, b[0], b[1])], r, "main")
+    w = (q1 - q0) / n
+    bar((q0, z1), (q1, z1), .7)
+    bar((q0, z0 + .5), (q1, z0 + .5), .5)
+    for k in range(n):
+        a, b = q0 + w * k, q0 + w * (k + 1)
+        bar((a, z0), (b, z1)), bar((a, z1), (b, z0)), bar((a, z0), (a, z1))
+    return c
+
+
+def rolling(stage):
+    """The rolling mill: two bays, a wing in front, an office."""
+    c = Works(stage, 94, 60, 80, 128)
+    face = brick_ribs()
+    c.floor(0, 47, 0, 26).floor(27, 47, -13, 0)
+    wing, hall = [(-13, 0)], [(0, 13), (13, 26)]
+    left = Wall("main").e(0, 99, 2, 1, 0, 99, "main", "other").e(1, 99, 2, .25, 0, 99, "main", T)
+
+    def legs(places, z, sides="LR"):
+        for p, q in places:
+            c.b(p, p + 2, q, q + 2, 0, z, "main", "main", Wall("main", T))
+    if stage == 2:
+        legs([(45, -13), (45, -2), (27, -13), (27, -2)], 17)
+        gable = hump_face(face, [(0, 13)], 22, 4)
+        rim = hump_face(Wall("main", T), [(0, 13)], 22, 4)
+        for p0 in (47, 27):
+            c.b(p0, p0 + .25, -13, 0, 12, 27, None, lambda u, z, t: np.where((rim(u, z, t) >= 0) & (gable(u, z + 3, t) < 0), MATS["main"][T], gable(u, z, t)), None)
+        for q in (-.25, -13):
+            c.b(27, 47, q, q + .25, 16.5, 22, left, None, Wall("main", T))
+        c.b(27, 47, -13, -12.5, 22, 22.5, "main", "same", Wall("main", T)).b(27, 47, -.5, 0, 22, 22.5, "main", "same", Wall("main", T))
+        c.b(0, 2, 24, 26, 0, 16.5, "alt", "same", Wall("alt", T))
+        lattice(c, 2, 24, 0, 14.5)
+        c.b(0, 2, 0, 2, 0, 16.5, "alt", "same", Wall("alt", T))
+        p, q = c.on(33, 63.5)
+        return c.layer().floor(p, p + 22, q, q + 13.5)
+    # Inside: the far posts, then the troughs with glowing steel.
+    legs([(45, -13), (45, -2), (45, 11), (45, 24)], 17)
+    if not stage:
+        smokestack(c, 47, 43, 1.5)
+        path = [(41, 43), (43.5, 42.8), (46, 45), (51, 46), (55, 47.8), (60, 51), (64, 53), (67, 53.5), (70, 53), (74, 50.7), (78, 48.4), (80, 46.3), (81.5, 44), (85, 43.4), (88.5, 44.6), (90, 46.5), (90.5, 50), (90, 53),
+                (87, 55.6), (83, 57.8), (80, 58.5), (77, 58), (73.5, 56)]
+        c.stroke([(x, y + 1.4) for x, y in path[3:11]], 8, "metal", L).stroke([(x, y + 1.2) for x, y in path[3:11]], 7.2, "base", L)
+        c.stroke([(x, y + .5) for x, y in path[16:]], 5.4, "metal", L).stroke([(x, y + .4) for x, y in path[16:]], 4.6, "metal", R)
+        c.stroke([(74, 55.6), (86, 49.6)], 1, "metal", L).stroke([(74, 55), (86, 49)], .5, "metal", R)
+        c.stroke(path, 4, "metal", L).stroke(path, 3.4, "metal", R).stroke([(x + .3, y - .3) for x, y in path], 2.6, "metal", T).stroke(path, 2.2, "metal", L)
+        u, v = (c.px + .5) / 4 - 80.5, (c.py + .5) / 4 - 42.2
+        m = MATS["metal"]
+        d = np.hypot(u / 6.6, v / 3.9)
+        c.layer()._put(d < 1, np.float64(0), np.where(d > .85, m[L], m[R]))
+        flow(c, STEEL, (98, 1), path, 1.7)
+        melt(c, STEEL, (98, 1), (75, 37, 13, 9), 1.8, skip=((128, 0, 0), (64, 0, 0), (160, 0, 0), (60, 0, 0), (92, 0, 0)))
+        for x, y in ((75.5, 38.5), (73.5, 41.5), (86.5, 47.5), (88.5, 49.5), (87.5, 52.5), (74.5, 47.5), (91.5, 57.5), (64.5, 55.5), (63.5, 58.5), (62.5, 60.5), (38.5, 42.5), (36.5, 44.5)):  # sparks
+            u, v = (c.px + .5) / 4 - x, (c.py + .5) / 4 - y
+            c.dye(np.abs(u) + np.abs(v) < .45, (252, 172, 0))
+            c.dye(np.abs(u + .5) + np.abs(v + .5) < .3, (252, 104, 0))
+    # Walls in front.
+    c.layer()
+    # Lattice first, the posts stand before it.
+    c.b(0, 2, 24, 26, 0, 17, "alt", "same", Wall("alt", T))
+    lattice(c, 2, 24, 0, 14.5)
+    c.b(0, 2, 0, 2, 0, 17, Wall("alt").r(0, 9, 0, .5, "base"), Wall("alt").r(0, 9, 0, .5, "base"), Wall("alt", T))
+    c.b(0, 47, 0, .25, 16, 22, left, None, None)
+    c.b(0, 47, -.05, 0, 16, 16.5, Wall("main", L), None, None)
+    c.b(0, .25, 0, 26, 16, 27, None, hump_face(face, hall, 22, 4), None).b(-.05, 0, 0, 26, 16, 16.4, None, Wall("main", L), None)
+    legs([(27, -2)], 17)
+    gable = Wall("main").e(0, 99, 2, 1, 0, 99, "main", "other").e(1, 99, 2, .25, 0, 99, "main", T)
+    c.b(27, 27.25, -13, 0, 11.5, 27, None, hump_face(gable, [(0, 13)], 22, 4), None)
+    c.b(27, 47, -13, -12.75, 16.5, 22, left, None, None).b(27, 47, -13.05, -13, 16.5, 17, Wall("main", L), None, None)
+    legs([(27, -13)], 17), legs([(45, -13)], 17)
+    if not stage:
+        plate = Wall("wood").r(0, 2, 15.5, 17.5, "brick", T).r(2, 4, 13.5, 15.5, "brick", T)
+        c.b(26.75, 27, -8.5, -4.5, 13.5, 17.5, None, plate, None)
+    humps(c, hall, -.5, 47.5, 22, 4)
+    humps(c, wing, 26.5, 47.5, 22, 4)
+    if not stage:
+        # Chimneys through the roof: only what rises above it.
+        up = Works(stage, 94, 60, 80, 128)
+        smokestack(up, 47, 43, 1.5)
+        smokestack(up, 95, 24.5, 1.5)
+        smokestack(up, 83, 30.5, 8.5)
+        y = (up.py + .5) / 4
+        x = (up.px + .5) / 4
+        ok = (up.code != 0) & np.where(x < 60, y < 24.3, True)
+        c.over[ok] = 0
+        c.code[ok] = up.code[ok]
+        # Bars cooling on their bed.
+        c.layer()
+        for x, y in ((50, 57.6), (50, 61.6), (47, 63.1), (44, 64.6), (41, 66.1)):
+            for k in range(4):
+                a = x + 2.5 + k * 6
+                c.stroke([(a, y + (a - x) / 2 + .8), (a + 1.2, y + (a - x) / 2 + .2)], .6, "metal", L)
+            c.stroke([(x, y), (x + 24, y + 12)], 1.2, "metal", L).stroke([(x, y - .2), (x + 24, y + 11.8)], .75, "metal", R).stroke([(x, y - .35), (x + 24, y + 11.65)], .3, "metal", T)
+    # The office.
+    d = Works(stage, 33, 64, 80, 128)
+    front = brick_ribs().r(1.5, 20, 2.25, 5.75, "wood").r(1.5, 20, 5.25, 5.75, "wood", T).e(4.5, 20, 3, .25, 2.25, 5.25, "wood", R).r(1.5, 20, 2, 2.25, "main", R)
+    d.b(0, 22, 0, 14, 0, 7, front, None, None).b(0, .25, 0, 14, 0, 12, None, hump_face(face, [(0, 14)], 6, 4), None)
+    humps(d, [(0, 14)], -.25, 22.25, 6.75, 4)
+    if not stage:
+        d.layer()
+        smokestack(d, 23, 49.5, 28.5)
+    ok = d.code != 0
+    c.over[ok] = 0
+    c.code[ok] = d.code[ok]
+    return glaring(c)
+
+
+STEELMILL = [converter, rolling]
