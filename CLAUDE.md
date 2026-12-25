@@ -171,7 +171,7 @@ randomness, no 1x guide. A `Pen` holds the canvas of one view; masks plus `put`,
   Wide windscreens get a few long strokes, not a carpet of dots.
 - Lines across the vehicle must go through `Pen.seam`, or stray dots appear in some views.
 
-Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too square at the tip", then too round; third Asia Star nose "almost perfect", T.I.M. approved except its two side views, redrawn with a sharper tip and edge, **those not reviewed yet**): `slop/tools/make_trains.py [--board OUT]`, shapes in
+Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too square at the tip", then too round; third Asia Star nose "almost perfect", T.I.M. approved with the same single slope; all temperate trains are done): `slop/tools/make_trains.py [--board OUT]`, shapes in
 `slop/models/engines.py` and `steam.py`, pieces of upstream's Dash, A4 and monorail wagons in `upstream.py`.
 
 - All temperate wagons already exist at 4x upstream. Only engines were missing.
@@ -182,8 +182,8 @@ Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too sq
   trapezium with straight edges. One straight slope
   from roof to lamps: a steeper windscreen over a bulging bonnet looked odd. Lamps are small, with darker paint round them: a
   black ring makes them look like eyes.
-- In views E and W the outline of a nose is the *far* edge of its face, two pixels above the middle line: fit that edge to 1x.
-  Give the face one flat tone up to the corner (`tim`); a gradient along the corner reads as round.
+- A version of the T.I.M. with a dead straight outline and one flat tone up to the corner was "far too straight": keep the
+  slightly rounded tip.
 - `--board` labels every row: original 1x, upstream's 4x, ours. The owner could not read the unlabelled one.
 - Details that 1x cannot show (headcode box, louvres, handrails) are guesses from the real British engines.
 
