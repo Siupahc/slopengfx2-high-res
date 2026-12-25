@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Writes the 4x sources of the town buildings that upstream has not drawn.
+"""Writes the 4x sources of the town buildings and industries that upstream has not drawn.
 
-Without a sheet, all of them.
+Without a sheet, all of them. Towns are CLIMATE/SHEET, industries i-CLIMATE/SHEET.
 """
 import argparse
 import importlib
@@ -18,18 +18,20 @@ import shapekit  # noqa: E402
 
 SHEETS = {"temperate": ("officeblocks", "tallofficeblock", "modernoffice", "statues", "2x2_mallandstadia", "hqs"),
           "arctic": ("1x2_tallofficeblock", "2x1_hotel", "church", "houses", "largehouses", "largeofficeblock", "shopsandoffices", "tallofficeblock"),
-          "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock")}
+          "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock"),
+          "i-temperate": ("powerstation", "sawmill", "oil_refinery", "oilrig", "farm", "ironoremine"),
+          "i-arctic": ("farm",)}
 
 
 def paths(name):
     climate, sheet = name.split("/")
-    folder = ROOT / "graphics/towns" / climate
+    folder = ROOT / "graphics" / ("industries" if climate.startswith("i-") else "towns") / climate.removeprefix("i-")
     return folder / f"64/{sheet}_shape.png", folder / f"256/{sheet}_shape.png"
 
 
 def models(name):
     climate, sheet = name.split("/")
-    m = importlib.import_module("houses_" + climate)
+    m = importlib.import_module("industries_" + climate[2:] if climate.startswith("i-") else "houses_" + climate)
     return getattr(m, ("N_" if sheet[0].isdigit() else "") + sheet.upper())
 
 
@@ -100,7 +102,7 @@ def overlays(source, target, cells, size, plants):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("sheets", nargs="*", help="CLIMATE/SHEET, with --look also CLIMATE/SHEET:COLUMN,COLUMN")
+    parser.add_argument("sheets", nargs="*", help="(i-)CLIMATE/SHEET, with --look also CLIMATE/SHEET:COLUMN,COLUMN")
     parser.add_argument("--look", help="draw a board here, 1x left and ours right, and write no sheet")
     parser.add_argument("--zoom", type=int, default=1)
     parser.add_argument("--stage", default="012")
