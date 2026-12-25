@@ -18,7 +18,11 @@ GREY = kit.RAMPS["grey"]
 YELLOW = [(68, 24, 0), (96, 44, 4), (128, 68, 8), (156, 96, 16), (184, 120, 24), (204, 136, 8), (212, 156, 32), (232, 184, 16),
           (252, 208, 0), (252, 232, 60), (252, 252, 128)]
 RED = [(64, 0, 4), (88, 4, 16), (112, 16, 32), (136, 32, 52), (160, 56, 76)]
-RAMPS = {"cc": CC, "glass": GLASS, "grey": GREY, "yellow": YELLOW, "red": RED}
+OLIVE = [(32, 24, 0), (48, 44, 4), (64, 60, 12), (80, 76, 20)]  # ship decks
+BOAT = [(92, 0, 0), (128, 0, 0), (160, 0, 0), (196, 0, 0), (224, 0, 0), (252, 0, 0), (252, 52, 52)]
+CRANE = [(96, 44, 4), (128, 68, 8), (156, 96, 16), (204, 136, 8), (252, 136, 0), (252, 156, 0)]
+STEEL = [(52, 60, 72), (68, 76, 92), (88, 96, 112), (108, 116, 132), (132, 140, 152), (156, 160, 172), (176, 184, 196), (204, 208, 220)]
+RAMPS = {"cc": CC, "glass": GLASS, "grey": GREY, "yellow": YELLOW, "red": RED, "olive": OLIVE, "boat": BOAT, "crane": CRANE, "steel": STEEL}
 IDS = list(RAMPS)
 TABLE = np.zeros((len(IDS), 16, 3), int)
 for _k, _n in enumerate(IDS):
@@ -47,9 +51,18 @@ def projection(view, length=27.0, height=1.0):
     return a
 
 
-def cast(parts, view, matrix, zoom=4):
+def dimetric(view, size, centre=(0, 0, 0), at=None, rise=.87):
+    """The projection of ships and aircraft: a true 2:1 view, x and y half as high as wide on screen."""
+    (fe, fs), (re, rs) = HEADING[view]
+    a = np.array([[fe, re, 0, 0], [fs / 2, rs / 2, -rise, 0]], float)
+    at = (size[0] / 2, size[1] / 2) if at is None else at
+    a[:, 3] = np.array(at) - a[:, :3] @ np.array(centre, float)
+    return a
+
+
+def cast(parts, view, matrix, zoom=4, size=None):
     """One ray through the middle of every pixel. Returns position, normal and part number, or nan and -1."""
-    _, w1, h1 = CELLS[view]
+    w1, h1 = size or CELLS[view][1:]
     w, h = w1 * zoom, h1 * zoom
     a = matrix[:, :3]
     d = np.cross(a[0], a[1])
@@ -59,18 +72,19 @@ def cast(parts, view, matrix, zoom=4):
     ys, xs = np.mgrid[0:h, 0:w]
     s = np.column_stack([(xs.ravel() + .5) / zoom, (ys.ravel() + .5) / zoom]) - matrix[:, 3]
     p = s @ np.linalg.pinv(a).T
-    p += d * (((np.array([14, 0, 5.0]) - p) @ d) - 34)[:, None]
+    far = 34 if size is None else 70
+    p += d * (((np.array([14 if size is None else 0, 0, 5.0]) - p) @ d) - far)[:, None]
     t, alive, hit = np.zeros(len(p)), np.arange(len(p)), np.zeros(len(p), bool)
 
     def field(q):
         return np.min([f(q) for f in parts], axis=0)
-    for _ in range(140):
+    for _ in range(140 if size is None else 260):
         q = p[alive] + d * t[alive, None]
         dist = field(q)
         done = dist < .008
         hit[alive[done]] = True
         t[alive] += np.where(done, 0, np.maximum(dist * .9, .006))
-        alive = alive[~done & (t[alive] < 70)]
+        alive = alive[~done & (t[alive] < 2 * far + 4)]
         if not len(alive):
             break
     q = p + d * t[:, None]
@@ -93,10 +107,10 @@ def between(a, lo, hi):
 class Pen:
     """The canvas of one view. Masks are boolean images; values are steps on a ramp of RAMPS."""
 
-    def __init__(self, parts, view, length=27.0, matrix=None):
+    def __init__(self, parts, view, length=27.0, matrix=None, size=None):
         self.view, self.length = view, length
         self.matrix = projection(view, length) if matrix is None else matrix
-        q, n, self.who = cast(parts, view, self.matrix)
+        q, n, self.who = cast(parts, view, self.matrix, size=size)
         self.x, self.y, self.z = np.moveaxis(np.nan_to_num(q, nan=-99), 2, 0)
         self.nx, self.ny, self.nz = np.moveaxis(np.nan_to_num(n), 2, 0)
         self.on = self.who >= 0
@@ -195,13 +209,13 @@ class Pen:
         p = np.asarray(p, float)
         return (self.matrix[:, :3] @ p + self.matrix[:, 3]) * 4
 
-    def wire(self, pts, ramp, value, thick=1, only=None):
-        """A polyline through points in space, drawn pixel by pixel over everything."""
+    def wire(self, pts, ramp, value, thick=1, only=None, shift=0):
+        """A polyline through points in space, drawn pixel by pixel over everything. shift: pixels to the right."""
         for a, b in zip(pts[:-1], pts[1:]):
             (x0, y0), (x1, y1) = np.floor(self.project(a)), np.floor(self.project(b))
             n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
             for k in range(n + 1):
-                x, y = int(round(x0 + (x1 - x0) * k / n)), int(round(y0 + (y1 - y0) * k / n))
+                x, y = int(round(x0 + (x1 - x0) * k / n)) + shift, int(round(y0 + (y1 - y0) * k / n))
                 for dy in range(thick):
                     if 0 <= y + dy < self.h and 0 <= x < self.w and (only is None or only[y + dy, x]):
                         self.on[y + dy, x] = True
