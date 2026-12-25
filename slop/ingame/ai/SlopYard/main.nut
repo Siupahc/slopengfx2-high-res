@@ -3,6 +3,7 @@
 class SlopYard extends AIController {
 	function Start();
 	function Parade(depot, fleet);
+	function Trains(at, fleet);
 }
 
 /* One of every model of a generation (1 to 3), or every bus (4). Without orders they just drive around. */
@@ -27,6 +28,56 @@ function SlopYard::Parade(depot, fleet)
 	while (true) this.Sleep(1000);
 }
 
+/* A ring of eight straights, one per direction, with every engine of a rail type (fleet 5 rail, 6 monorail,
+ * 7 maglev) and a coach or wagon behind each. */
+function SlopYard::Trains(at, fleet)
+{
+	local want = ["electrified", "monorail", "maglev"][fleet - 5];
+	local type = null;
+	foreach (r, _ in AIRailTypeList()) {
+		if (AIRail.GetName(r).tolower().find(want) != null) type = r;
+	}
+	if (type == null) { AILog.Error("no rail type " + want); return; }
+	AIRail.SetCurrentRailType(type);
+	local ring = [], x = 3, y = 0;
+	foreach (leg in [[4, [[1, 0]]], [3, [[0, 1], [1, 0]]], [4, [[0, 1]]], [3, [[-1, 0], [0, 1]]],
+			[4, [[-1, 0]]], [3, [[0, -1], [-1, 0]]], [4, [[0, -1]]], [3, [[1, 0], [0, -1]]]]) {
+		for (local n = 0; n < leg[0]; n++) foreach (d in leg[1]) { ring.append(at(x, y)); x += d[0]; y += d[1]; }
+	}
+	local n = ring.len();
+	for (local i = 0; i < n; i++) {
+		if (!AIRail.BuildRail(ring[(i + n - 1) % n], ring[i], ring[(i + 1) % n])) AILog.Info("rail: " + AIError.GetLastErrorString());
+	}
+	/* The depot joins the first straight from inside the ring. */
+	local depot = at(5, 1);
+	AIRail.BuildRailDepot(depot, at(5, 0));
+	AIRail.BuildRail(depot, at(5, 0), at(6, 0));
+	for (local i = 4; i < n; i += 2) {
+		if (!AIRail.BuildSignal(ring[i], ring[(i + n - 1) % n], AIRail.SIGNALTYPE_PBS_ONEWAY)) AILog.Info("signal: " + AIError.GetLastErrorString());
+	}
+	local engines = [], wagons = [];
+	local all = AIEngineList(AIVehicle.VT_RAIL);
+	all.Sort(AIList.SORT_BY_ITEM, true);
+	foreach (e, _ in all) {
+		if (!AIEngine.CanRunOnRail(e, type) || !AIEngine.HasPowerOnRail(e, type) && !AIEngine.IsWagon(e)) continue;
+		if (AIEngine.IsWagon(e)) wagons.append(e); else engines.append(e);
+	}
+	foreach (e in engines) AILog.Info(AIEngine.GetName(e));
+	AILog.Info("wagons: " + wagons.len());
+	foreach (i, e in engines) {
+		local v = AIVehicle.BuildVehicle(depot, e);
+		if (!AIVehicle.IsValidVehicle(v)) { AILog.Error("train: " + AIError.GetLastErrorString()); continue; }
+		if (wagons.len() > 0 && AIEngine.GetCapacity(e) <= 0) {
+			local w = AIVehicle.BuildVehicle(depot, wagons[i % wagons.len()]);
+			if (AIVehicle.IsValidVehicle(w)) AIVehicle.MoveWagon(w, 0, v, 0);
+		}
+		AIVehicle.StartStopVehicle(v);
+		this.Sleep(40);
+	}
+	AILog.Info("trains ready");
+	while (true) this.Sleep(1000);
+}
+
 function SlopYard::Start()
 {
 	AICompany.SetPrimaryLiveryColour(AICompany.LS_DEFAULT, this.GetSetting("colour"));
@@ -37,6 +88,10 @@ function SlopYard::Start()
 	local road = function (a, b) { if (!AIRoad.BuildRoad(a, b)) AILog.Info("road: " + AIError.GetLastErrorString()); };
 
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
+	if (this.GetSetting("fleet") >= 5) {
+		this.Trains(at, this.GetSetting("fleet"));
+		return;
+	}
 	/* Staircase from (0,0) to (7,7), one tile per step. */
 	for (local i = 0; i < 7; i++) {
 		road(at(i, i), at(i + 1, i));
