@@ -31,3 +31,6 @@ previews/
 
 # outputs for CI
 opengfx2_classic-*
+
+# our packages (slop/release)
+dist/
