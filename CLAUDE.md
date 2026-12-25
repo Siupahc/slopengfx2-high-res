@@ -301,7 +301,7 @@ Everything is in `slop/release/`:
 - `identity.py`: name, `shortname` (`SLOP`), texts. `package.py` makes our own `.obg` from it; the package of upstream's makefile still says
   OpenGFX2, so never publish that one. The GRF id of the extra file is `FF SLP`. `VERSION` holds the version.
 - `build.sh` builds and packages, here and on GitHub. It asks the makefile whether the High Def build is 32bpp or 8bpp: upstream's branch
-  `high-def-is-8bpp` changes that. `cache.py save|restore` moves the generated images between machines: with them a
+  `high-def-is-8bpp` changes that (rehearsed on 2026-12-26: 107 MB instead of 450, looks the same in the game). `cache.py save|restore` moves the generated images between machines: with them a
   fresh clone builds in a minute instead of hours. On GitHub they are in the draft release `build-cache`.
 - `sync_upstream.py [REF] [--report FILE]` takes in upstream's news. Ends with 0 when done, 10 when nothing is new, 3 when a person has to look. A side
   branch as REF is a rehearsal: `upstream/4x-lorries-2` (Zephyris' own second generation lorries, not merged yet) is a good one.
@@ -317,6 +317,8 @@ private). `sync.yml` runs on Mondays and opens a pull request here. To release: 
 - Pictures: `slop/docs/` and `slop/gallery/` are webp in plain git. LFS traffic is limited to 10 GB a month, so no large png there.
 - `gh` prefers a remote named `upstream` over `origin`: without `GH_REPO` or `-R Siupahc/slopengfx2-high-res` it talks to OpenTTD's
   repository. The workflows set `GH_REPO`; on a new checkout run `gh repo set-default`.
+- Two builds of the same building differ a little: upstream's `shapeproc.py` draws its grain at random. And the version in `slop2_extra.grf` counts days.
+- `build.yml` moves a draft release to the newest commit with each build; publishing makes the tag there.
 - The robot does not look at the game. A person should, before merging: the draft release "Preview" has the set to try.
 
 ## Lessons from SovietGFX

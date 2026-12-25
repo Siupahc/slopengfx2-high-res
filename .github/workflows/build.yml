@@ -53,6 +53,8 @@ jobs:
           echo "Version $version is out already. Raise slop/release/VERSION for a new one." >> "$GITHUB_STEP_SUMMARY"
         elif [ "$state" = true ]; then
           gh release upload "v$version" dist/*.tar --clobber
+          # a draft keeps the commit and the notes it was made with: publishing it would tag old sources
+          gh release edit "v$version" --draft --target "$GITHUB_SHA" --notes-file notes.md
         else
           gh release create "v$version" dist/*.tar --title "SLOPenGFX 2 High Res $version" --notes-file notes.md \
             --target "$GITHUB_SHA" $([ "$PRIVATE" = true ] && echo --draft)
