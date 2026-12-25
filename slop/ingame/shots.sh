@@ -5,6 +5,7 @@
 # FLEET=5 trains (the 7 newest), 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 modern, 11 old, 12 helicopter airports. Years that work: 2010 for trains, 2060 for 6 to 9.
 # TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOW=100 puts it in the snow of the arctic climate.
 # INDUSTRY=1 builds one industry of every kind instead, from that number on (FLEET=13); WARM=0 also shows how they are built.
+# FLEET=14 or 15 shows all kinds of signals from two sides, SEMAPHORES=1 as semaphores. SIDE=left gives the British ones, right the German ones.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
@@ -30,6 +31,7 @@ cat > "$RUN/openttd.cfg" <<C
 display_opt = FULL_ANIMATION|FULL_DETAIL
 graphicsset = "$SET"
 soundsset = NoSound
+savegame_format = none
 musicset = NoMusic
 resolution = 2800,1200
 language = english.lng
@@ -60,6 +62,7 @@ inflation = false
 multiple_industry_per_town = true
 [vehicle]
 never_expire_vehicles = true
+road_side = ${SIDE:-right}
 [station]
 never_expire_airports = true
 found_town = 1
@@ -89,6 +92,7 @@ game -v null:ticks=$(( (WARM + COUNT + 2) * 31 * 74 )) -G ${SEED:-5} -g "$RUN/fl
 for ((i = 0; i < COUNT; i++)); do
 	SAVE=$(find "$RUN" -name "shot$i.sav" | head -1)
 	[ -n "$SAVE" ] || { echo "no save $i, see $OUT/openttd.log"; exit 1; }
+	[ -z "${SEMAPHORES:-}" ] || "$PY" "$HERE/semaphores.py" "$SAVE"
 	echo "screenshot big shot$i" > scripts/game_start.scr
 	SDL_VIDEODRIVER=offscreen game -v sdl -b 32bpp-anim -r 2800x1200 -g "$SAVE" >> "$OUT/openttd.log" 2>&1 &
 	PID=$!

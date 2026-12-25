@@ -7,6 +7,7 @@ class SlopYard extends AIController {
 	function Trains(at, fleet);
 	function Ships(at);
 	function Planes(at);
+	function Signals(at);
 }
 
 /* One of every model of a generation (1 to 3), or every bus (4). Without orders they just drive around. */
@@ -147,6 +148,42 @@ function SlopYard::Airports(at)
 	while (true) this.Sleep(1000);
 }
 
+/* Six lines next to each other, one per kind of signal. Fleet 14 shows them from one side, fleet 15 turned by 90 degrees. A train
+ * that goes to and fro turns some of the signals red. Before 1950 the game builds semaphores. */
+function SlopYard::Signals(at)
+{
+	local turned = this.GetSetting("fleet") == 15, side = turned ? -1 : 1;
+	for (local x = -9; x < 18; x++) for (local y = -9; y < 18; y++) AITile.DemolishTile(at(x, y));
+	AIRail.SetCurrentRailType(0);
+	local engine = null;
+	foreach (e, _ in AIEngineList(AIVehicle.VT_RAIL)) if (!AIEngine.IsWagon(e) && AIEngine.CanRunOnRail(e, 0)) engine = e;
+	local kinds = [AIRail.SIGNALTYPE_NORMAL_TWOWAY, AIRail.SIGNALTYPE_ENTRY_TWOWAY, AIRail.SIGNALTYPE_EXIT_TWOWAY,
+		AIRail.SIGNALTYPE_COMBO_TWOWAY, AIRail.SIGNALTYPE_PBS, AIRail.SIGNALTYPE_PBS_ONEWAY];
+	foreach (k, kind in kinds) {
+		local x = turned ? -5 + 2 * k : 5 - 2 * k, y = turned ? 3 + 2 * k : -5 + 2 * k;
+		local line = [], depot = null;
+		foreach (leg in [[5, [[1, 0]]], [3, [[1, 0], [0, side]]], [6, [[0, side]]]]) {
+			for (local n = 0; n < leg[0]; n++) foreach (d in leg[1]) { line.append(at(x, y)); x += d[0]; y += d[1]; }
+			if (depot == null) depot = [at(x - 4, y - side), at(x - 4, y), at(x - 3, y)];
+		}
+		for (local i = 1; i + 1 < line.len(); i++) {
+			if (!AIRail.BuildRail(line[i - 1], line[i], line[i + 1])) AILog.Info("rail: " + AIError.GetLastErrorString());
+		}
+		AIRail.BuildRailDepot(depot[0], depot[1]);
+		AIRail.BuildRail(depot[0], depot[1], depot[2]);
+		for (local i = 3; i + 2 < line.len(); i++) {
+			local to = (i / 2) % 2 ? line[i - 1] : line[i + 1];
+			if (i % 2 && !AIRail.BuildSignal(line[i], to, kind)) AILog.Info("signal: " + AIError.GetLastErrorString());
+		}
+		if (engine != null && k < 4) {
+			local v = AIVehicle.BuildVehicle(depot[0], engine);
+			if (AIVehicle.IsValidVehicle(v)) AIVehicle.StartStopVehicle(v); else AILog.Info("train: " + AIError.GetLastErrorString());
+		}
+	}
+	AILog.Info("signals ready");
+	while (true) this.Sleep(1000);
+}
+
 function SlopYard::Start()
 {
 	AICompany.SetPrimaryLiveryColour(AICompany.LS_DEFAULT, this.GetSetting("colour"));
@@ -160,6 +197,7 @@ function SlopYard::Start()
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
 	if (this.GetSetting("fleet") == 8) this.Ships(at);
 	if (this.GetSetting("fleet") == 9) this.Planes(at);
+	if (this.GetSetting("fleet") >= 14) this.Signals(at);
 	if (this.GetSetting("fleet") >= 10) this.Airports(at);
 	if (this.GetSetting("fleet") >= 5) {
 		this.Trains(at, this.GetSetting("fleet"));

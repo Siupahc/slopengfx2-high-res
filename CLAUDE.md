@@ -50,7 +50,7 @@ includes climate and parameter variants:
 | Trees | 2083 | 0 | 1584 | 499 |
 | Industries | 390 | 49 | 0 | 341 (now all done) |
 | Terrain and water | 6284 | 5977 | 3 | 304 |
-| Signals | 320 | 80 | 16 | 224 |
+| Signals | 320 | 80 | 16 | 224 (all done; the 48 still listed are empty) |
 | Houses | 379 | 167 | 1 | 211 (now all done) |
 | Trains | 520 | 0 | 320 | 200 (now all done) |
 | Aircraft | 183 | 0 | 0 | 183 (19 left: disasters) |
@@ -64,7 +64,7 @@ includes climate and parameter variants:
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: vehicles, airports, houses, headquarters, the park and industries are drawn. Left: trees, signals, canals and locks,
+Order: vehicles, airports, houses, headquarters, the park, industries and signals are drawn. Left: trees, canals and locks,
 some rail and road pieces, disaster aircraft.
 
 ## Calibration: Zephyris' own 1x/4x pairs
@@ -226,7 +226,8 @@ First case: airports (style approved 2026-12-25; the owner asked for less smooth
 
 ### Houses and industries: `housekit.py`, `workskit.py`
 
-Drawn after the owner's go of 2026-12-25 ("tu peux y aller"). Models in `slop/models/{houses,blocks,industries}_*.py`, `headquarters.py`.
+Drawn after the owner's go of 2026-12-25 ("tu peux y aller"), approved the same day except factory roofs: "a bit more
+texture, depth, shape". Models in `slop/models/{houses,blocks,industries}_*.py`, `headquarters.py`.
 Order of the scripts, a few minutes in all: `make_houses.py`, `make_bases.py`, `make_rocks.py`, then `make_effects.py` and `make_park.py`.
 
 - `make_houses.py --look OUT.png --zoom N --stage 012 i-tropical/watertower:0` draws one cell next to the 1x, in seconds, and prints the overlap.
@@ -241,8 +242,22 @@ Order of the scripts, a few minutes in all: `make_houses.py`, `make_bases.py`, `
 - A finished sheet is not a finished sprite. Three checks found what the boards did not show: `find_missing.py` (parts the 1x has and we
   lack), `coverage.py` (a missing `#ez` line), and in WSL `check_frames.py ~/slopengfx2/work` (white frame inside a cell).
 - Upstream's tropical statue template passed a fixed 1 as zoom; fixed, since it only matters at 4x.
-- Not seen in the running game yet: oil rig, arctic bank and farm, lumber mill, water supply. Industries get no snow, as in the 1x.
+- Not seen in the running game yet: oil rig, arctic bank, lumber mill, water supply. Industries get no snow, as in the 1x.
 - Big buildings need their 1x `_tilemask` redrawn (`enlarge_tilemask.py`), not multiplied by 4: a tile is 127 rows high, not 128.
+
+- Roofs (reworked after that review): `House.texture` lays a skin over a slope through the overlay: `tin` (corrugation every 4 pixels, joints
+  between sheets, dark eave, strong ridge, worn stretches; `Works` uses it by default), `panels` (battens), `slates`. `felt` covers flat roofs
+  in strips. The answer key is upstream's own 4x coal mine and factory. The steel mill was busy enough and stayed as it was.
+
+### Signals: `make_signals.py`
+
+Upstream has all light signals and the plain German semaphore at 4x. Missing were every British semaphore (road side left) and the German
+ones with signs or two aspects: 11 sheets of 16 sprites, 8bpp lines only, like upstream's own. `--board PREFIX` shows 1x over 4x.
+
+- Mast, collars and signs are cut out of upstream's light signals; the mast is three greys lighter, as in the 1x. The German ones start from
+  upstream's sheet and get a yellow lamp, the white bar on the back and the white-red-white plate.
+- British arms are thin slabs in space. Only the face one sees is drawn: end planes left dotted edges.
+- The pull wire is an addition (upstream's German semaphore has one). A wire that touches no arm looks like dirt.
 
 ## Before any release
 
@@ -292,7 +307,8 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 - A background command here is killed after 2 hours; `make` simply carries on when started again.
 - The md5 values in the `.obg` differ from `md5sum`: OpenTTD hashes only the data part of a GRF. Compare with `grfid -m`.
 - `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains (the 7 newest, more jam the ring), 6 monorail,
-  7 maglev, 8 ships (in a basin of canals), 9 aircraft, 10 modern airports, 11 old airport and heliport, 12 helicopters only, `CLIMATE=arctic|tropic` the others.
+  7 maglev, 8 ships (in a basin of canals), 9 aircraft, 10 modern airports, 11 old airport and heliport, 12 helicopters only,
+  14 and 15 signals from two sides (`SEMAPHORES=1 SIDE=left|right`; AIs only build lights, so `semaphores.py` changes the save), `CLIMATE=arctic|tropic` the others.
   Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
 - `FLEET=13 TOWN=150 [SNOW=100]` grows a city (`CLIMATE=arctic SNOW=100`: all in snow), `FLEET=13 INDUSTRY=n` builds one industry of every kind from number n on; `WARM=0` shows them
   under construction. Some kinds refuse to stand together, so use several n (1, 2, 5, 10).

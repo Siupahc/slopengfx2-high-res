@@ -70,6 +70,7 @@ def boiler_house(stage):
         c.low_roof(-1, 15, 13, 36.5, 22, 1.25, seams=(19, 27))
         for k in (16, 23, 31):  # roof lights
             c.b(5, 9, k, k + 1.5, 23, 23.75, "alt", "same", "glass")
+        c.felt(.5, 13.5, .5, 13, 18.25).felt(0, 14, 14, 35.5, 23.25, "p", 4.3, seed=1)
         c.aircon(4, 4, 18, 2)
     # The chimney with its ladder, in front of the corner.
     p, q = c.on(24.5, 65.25)
@@ -113,10 +114,10 @@ def switch_house(stage):
     c.shell(13, 28, 10, 22, 14.5, door, back, inner=(Wall("alt"), back), floor=False)
     if stage:
         return c.floor(13.5, 27.5, 10.5, 21.5, 0)
-    c.low_roof(12.75, 28.25, 9.75, 22.25, 14.5, 1.25)
+    c.low_roof(12.75, 28.25, 9.75, 22.25, 14.5, 1.25).felt(14.25, 26.75, 11.25, 20.75, 15.75)
     c.aircon(18, 14, 15.75, 2)
     c.b(0, 9, 0, 16, 0, 14.5, "alt", "alt", None)
-    c.low_roof(-.25, 9.25, -.25, 16.25, 14.5, 1.25)
+    c.low_roof(-.25, 9.25, -.25, 16.25, 14.5, 1.25).felt(1.25, 7.75, 1.25, 14.75, 15.75, seed=2)
     for wall, us, z0, z1 in ((10, (18.5, 21, 23.5), 1.5, 11.5), (0, (1.75, 4, 6.25), 2, 12.5)):
         for u in us:
             c.b(u, u + 1.75, wall - 1, wall, z0, z1, "wood", "same", Wall("wood", T))
@@ -167,7 +168,7 @@ POWERSTATION = [cooling_tower, boiler_house, switch_house, switch_yard]
 
 
 # --- sawmill ---
-def slopes(c, profile, a0, a1, along="q", mat="roof", gap=0, tiles=0):
+def slopes(c, profile, a0, a1, along="q", mat="roof", gap=0, tiles=0, skin=None):
     """A roof that runs along p or q; profile: [(across, z), ...] with the outer edges first and last. gap: joints down the
     slope. tiles: courses of pantiles, this far apart."""
     us, zs = zip(*profile)
@@ -200,7 +201,10 @@ def slopes(c, profile, a0, a1, along="q", mat="roof", gap=0, tiles=0):
             out[(v > top) & (k >= .25)] = -1
         return out
     box = (us[0], us[-1], a0, a1) if along == "q" else (a0, a1, us[0], us[-1])
-    return c.surface(*box, height, cover, tint=tint if tiles else None)
+    skin = skin or c.skin
+    if not tiles and skin:
+        tint = c.texture(along, us[int(np.argmax(zs))], a0, us[0], us[-1], skin, [(a0, a0 + .3)])
+    return c.surface(*box, height, cover, tint=tint if tiles or skin else None)
 
 
 def trusses(c, spots, profile, along="q", mat="metal", r=.45):
@@ -811,19 +815,19 @@ def farmhouse(stage):
     left = stones((3, 7.25, 7.5, 12, 3), (1, 3.75, .75, 5, 1), corners=((0, 1),))
     right = stones((1, 3.75, 1, 5, 1), (6, 9, 1, 5, 2), corners=((0, 1),))
     c.shell(31.5, 48.5, 10.5, 17, 9.75, door(Wall("alt"), 2), stones((1, 4, .75, 5.5, 2), (2, 4.75, 8, 12.75, 2), corners=((0, 1),)), gr=5.25, floor=False)
-    c.pitched(31, 49, 9.75, 17.75, 9.25, 6.25, "p", slate)
+    c.pitched(31, 49, 9.75, 17.75, 9.25, 6.25, "p", slate, skin="slates")
     c.shell(38.5, 48.5, 1.5, 12, 8.25, left, right, gl=6.5, floor=False)
-    c.pitched(37.5, 49.5, .75, 14, 7.5, 7.5, "q", slate)
+    c.pitched(37.5, 49.5, .75, 14, 7.5, 7.5, "q", slate, skin="slates")
     # Its dormer.
     small = Wall("alt").win(1, 4, 8.5, 12, 2, 2, "pale", True, sill=.5)
     c.shell(38.75, 43, 5, 9.5, 11.25, Wall("alt"), small, gr=3, floor=False, z0=8)
-    c.pitched(38.25, 44, 4.25, 10.25, 11, 3.5, "p", slate)
+    c.pitched(38.25, 44, 4.25, 10.25, 11, 3.5, "p", slate, skin="slates")
     c.chimney(42, 12, 13, 19, "alt", 2.5)
     # Right house.
     front = stones((2, 4.75, 1, 5, 2), (7, 9.75, 1, 5, 2), (1.75, 4.5, 7.5, 11.5, 2), (7.5, 10, 7.5, 11.5, 2), (12.5, 15.25, 7.5, 11.5, 2), corners=((0, 1),))
     side = stones((1, 3.5, 7.5, 11.5, 2), (6.5, 9, 1, 5, 2), corners=((0, 1), (10, -1)))
     c.shell(17, 33.25, 17, 27, 12.5, door(front, 12), side, gr=6, floor=False)
-    c.pitched(16.25, 34, 16, 28, 12, 6.75, "p", slate)
+    c.pitched(16.25, 34, 16, 28, 12, 6.75, "p", slate, skin="slates")
     c.chimney(28.5, 20, 16, 21.5, "alt", 2.5)
     c.b(17, 17.5, 21, 23, 12.5, 14.5, None, None, None)
     # Garden walls with a coping.

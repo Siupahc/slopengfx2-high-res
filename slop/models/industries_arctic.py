@@ -379,6 +379,18 @@ def roof_light(c, p0, p1, q0, q1, z0, z1, mat="main", frame="wood"):
     return c.b(p0 - .05, p0, q0, q1, z0 - .75, z0, None, Wall("wood").r(0, 99, 0, 99, "wood", R), None)
 
 
+def battens(k, tint, w=.8):
+    """Rounds the battens of a panelled roof: k is the way from the start of one. Light in front, a soft shadow behind."""
+    out = np.where(k < 1.8, 128, tint)
+    out[k < .3] = 90
+    out[(k >= .3) & (k < .55)] = 230
+    out[(k >= w + .55) & (k < w + .8)] = 90
+    for s in (2.65, 4.15):  # joints between the sheets
+        out[(k >= s) & (k < s + .25)] = 196
+        out[(k >= s + .25) & (k < s + .5)] = 72
+    return out
+
+
 def kitchen_hall(stage):
     c = Works(stage, 30, 73.5, 74.75)
     if stage == 2:
@@ -412,15 +424,16 @@ def kitchen_hall(stage):
         near = p < ridge
         out = np.where(near, m[R], m[L])
         k = (q + .6) % 5.8
-        out[k < .55] = m[T]
-        out[(k >= .55) & (k < 1.1)] = m[L]
-        out[~near & (k >= .55) & (k < 1.1)] = 310
-        out[near & (np.abs((p + .6) % 4 - 3.8) < .12) & (k > 1.1)] = m[L]
+        out[k < .8] = m[T]
+        out[(k >= .8) & (k < 1.4)] = m[L]
+        out[~near & (k >= .8) & (k < 1.4)] = 310
+        out[near & (np.abs((p + .6) % 4 - 3.8) < .12) & (k > 1.4)] = m[L]
         out[np.abs(p - ridge) < .4] = m[T]
         out[(q < -.2) | (p < -.3)] = m[T]
         out[(p > P + .3)] = m[T]
         return out
-    c.surface(-.6, P + .6, -.6, Q + .5, lambda p, q: np.interp(p, us, zs), cover)
+    skin = c.texture("q", ridge, -.6, -.6, P + .6, "panels")
+    c.surface(-.6, P + .6, -.6, Q + .5, lambda p, q: np.interp(p, us, zs), cover, tint=lambda p, q: battens((q + .6) % 5.8, skin(p, q)))
     c.b(-.65, -.6, -.6, Q + .5, 16.25, 17, None, Wall("roof", L), None)
     # The tower at the corner with its roof light.
     c.layer()
@@ -489,7 +502,8 @@ def packing(stage):
     panes(side, 6, 11, 1.5, 6.25)
     if stage:
         return c.shell(-14, 0, 14, 28, 13, front, side, inner=(front, side), floor=False)
-    c.body(-14, 0, 14, 28, 0, 13.5, front, side, roof=Wall("roof", T).e(4, 14, 4, .25, -999, 999, "roof", R), inner=(front, side), floor=False)
+    c.body(-14, 0, 14, 28, 0, 13.5, front, side, roof=Wall("roof", T), inner=(front, side), floor=False)
+    c.felt(-13, -1, 15, 27, 12.5, "q")
     chimney(c, 23, 36, 10.5)
     c.layer()
     for q in (14.5, 3):
@@ -589,15 +603,15 @@ def office(stage):
         return c.shell(0, P, 0, Q, 7.5, left, right, gr=front, inner=(Wall("alt"), right), floor=False)
     c.b(0, P, 0, Q, 0, 8, left, None, None).b(0, .25, 0, Q, 0, 16, None, sloped_to(right, front, 7.5), None)
     c.b(0, P, 16, Q, 14, 14, None, None, Wall("roof", T))
+    c.felt(0, P, 16, Q, 14, "q")
     c.rim_(0, P, 34, Q, 14, 15, 1, "alt")
     m = MATS["roof"]
 
     def cover(p, q):
         out = np.full(p.shape, m[L])
-        out[(q + 1) % 3 < .25] = 310
         out[(p < -.4) | (q < -.4)] = m[R]
         return out
-    c.surface(-.6, P + .4, -.6, 16.5, lambda p, q: 7.75 + (q + .6) * .46, cover)
+    c.surface(-.6, P + .4, -.6, 16.5, lambda p, q: 7.75 + (q + .6) * .46, cover, tint=c.texture("p", 16.5, -.6, -.6, 17, "tin", [(-.6, -.3)]))
     # The brick storey.
     c.layer()
     side, end = Wall("main").r(0, 99, 24.25, 24.75, "main", T), Wall("main").r(0, 99, 24.25, 24.75, "main", T)
@@ -607,7 +621,8 @@ def office(stage):
         side.win(u, u + 3.75, 16.25, 22, 2, 2, "pale", True, "main", deep=.75, sill=.75, wide=.25)
     for u in (1.5, 7.5, 13.5):
         end.win(u, u + 3.75, 15.25, 21, 2, 2, "pale", True, "main", deep=.75, sill=.75, wide=.25)
-    c.body(-.25, P - .25, 16.75, 34.5, 14.5, 24.75, side, end, "main", Wall("roof", T).e(24, 99, 24, .25, -999, 999, "roof", R), 1, .75, floor=False)
+    c.body(-.25, P - .25, 16.75, 34.5, 14.5, 24.75, side, end, "main", Wall("roof", T), 1, .75, floor=False)
+    c.felt(.75, P - 1.25, 17.75, 33.5, 24, "q", seed=3)
     return c
 
 
@@ -709,10 +724,9 @@ def pump_house(c, x, y, stage):
 
         def cover(p, q):
             out = np.full(p.shape, m[R])
-            out[(q + .6) % 3 < .25] = m[L]
             out[(p > 6.2) | (q < -.35) | (p < -.4)] = m[T]
             return out
-        d.surface(-.7, 6.6, -.6, 14.6, lambda p, q: 8.25 + (p + .7) * .6, cover)
+        d.surface(-.7, 6.6, -.6, 14.6, lambda p, q: 8.25 + (p + .7) * .6, cover, tint=d.texture("q", 6.6, -.6, -.7, 7, "tin", [(-.6, -.3)]))
         d.b(-.75, -.7, -.6, 14.6, 7.5, 8.25, None, Wall("roof", L), None)
     ok = d.code != 0
     c.over[ok] = 0
@@ -830,13 +844,12 @@ def canopy(stage):
 
     def cover(p, q):
         out = np.full(p.shape, m[L])
-        out[p % 4 < .3] = 310
         out[q > 16.4] = m[R]
         out[(q < 8.8) | (p < .5)] = t[R]
         out[(q > 8.6) & (q < 8.8)] = t[T]
         return out
     c.b(0, P, 8.2, 8.25, 7.5, 8.5, Wall("metal"), None, None)
-    return c.surface(0, P, 8.25, 16.75, lambda p, q: 8.5 + (q - 8.25) * .52, cover)
+    return c.surface(0, P, 8.25, 16.75, lambda p, q: 8.5 + (q - 8.25) * .52, cover, tint=c.texture("p", 16.75, 0, 8.8, 17, "tin", [(0, .5)]))
 
 
 PAPERMILL = [office, mill(False), mill(True), paper_yard(False), paper_yard(True), fenced_yard(False), fenced_yard(True), canopy]
@@ -915,8 +928,8 @@ def printing_works(stage):
             up = (p < us[1]) | (p > us[2]) & (p < us[3])
             out = np.where(up, roof[R], roof[L])
             k = (q + .5) % 5.8
-            out[k < .6] = roof[T]
-            out[(k > .6) & (k < 1.1)] = np.where(up, roof[L], 310)[(k > .6) & (k < 1.1)]
+            out[k < .8] = roof[T]
+            out[(k > .8) & (k < 1.4)] = np.where(up, roof[L], 310)[(k > .8) & (k < 1.4)]
             out[(np.abs(p - us[1]) < .4) | (np.abs(p - us[3]) < .4)] = roof[T]
             out[(q < -.1) | (q > Q - .1) | (p < .1) | (p > P)] = trim[R]
             out[(q < -.4) | (p < -.4)] = trim[T]
@@ -926,7 +939,13 @@ def printing_works(stage):
             out[((q > 16.4) & (q <= 17) | (q >= 26.4) & (q < 27)) & (p < us[1])] = trim[R]
             out[cut] = -1
             return out
-        c.surface(-.7, P + .6, -.6, Q + .5, lambda p, q: np.interp(p, us, zs) + .2 - np.maximum(-p, 0) * .8, cover)
+        one, two = c.texture("q", us[1], -.5, .1, us[2] - .7, "panels"), c.texture("q", us[3], -.5, us[2] + .7, P, "panels", seed=4)
+
+        def skin(p, q):
+            out = battens((q + .5) % 5.8, np.where(p < us[2], one(p, q), two(p, q)))
+            out[(np.abs(p - us[2]) < .7) | (q < -.1) | (q > Q - .1) | (p < .1) | (p > P) | (p < us[1]) & (q > 16.4) & (q < 27)] = 128
+            return out
+        c.surface(-.7, P + .6, -.6, Q + .5, lambda p, q: np.interp(p, us, zs) + .2 - np.maximum(-p, 0) * .8, cover, tint=skin)
         c.b(-.75, -.7, -.6, 17, 20.9, 21.7, None, Wall("metal", L), None).b(-.75, -.7, 26.4, Q + .5, 20.9, 21.7, None, Wall("metal", L), None)
     for k in range(10):  # red posts along the walls
         c.b(4 * k + 3.75, 4 * k + 4.5, -.75, 0, 0, 11.5, "metal")

@@ -88,22 +88,20 @@ def overlays(source, target, cells, size, plants):
             out[:h, :w][green] = plants[:h, :w][green]
         Image.fromarray(out).save(str(target).replace("_shape.png", "_overlaynormal.png"))
     shading = Path(str(source).replace("_shape.png", "_overlayshading.png"))
-    if any((c.tint >= 0).any() for c in cells.values()):
-        full = np.zeros((size[1], size[0], 4), np.uint8)
-        for (x, y), c in cells.items():
-            grey = np.maximum(c.tint, 0)[..., None]
-            full[y * 4:y * 4 + c.h, x * 4:x * 4 + c.w] = np.concatenate([np.repeat(grey, 3, 2), np.where(c.tint >= 0, 255, 0)[..., None]], 2)
-        Image.fromarray(full).save(str(target).replace("_shape.png", "_overlayshading.png"))
-    elif shading.exists():
+    full, ours = np.zeros((size[1], size[0], 4), np.uint8), any((c.tint >= 0).any() for c in cells.values())
+    if shading.exists() and (not ours or any(c.mixed for c in cells.values())):
         def glazed(file):
             return np.isin(np.asarray(Image.open(file).convert("RGB")).astype(int) @ (65536, 256, 1), [(shapekit.RGB[k] * np.array((65536, 256, 1))).sum() for k in shapekit.MATS["glass"]])
         a = np.asarray(Image.open(shading).convert("RGBA"))
         glass = glazed(source)[:a.shape[0], :a.shape[1]]
         out, holes = enlarge_shading(a, np.pad(glass, [(0, m - n) for m, n in zip(a.shape, glass.shape)]))
-        full = np.zeros((size[1], size[0], 4), np.uint8)
         full[:out.shape[0], :out.shape[1]] = out[:size[1], :size[0]]
         h, w = min(size[1], len(holes)), min(size[0], holes.shape[1])
         full[:h, :w][holes[:h, :w] & glazed(target)[:h, :w]] = 0
+    for (x, y), c in cells.items():
+        part, on = full[y * 4:y * 4 + c.h, x * 4:x * 4 + c.w], c.tint >= 0
+        part[on] = np.stack([c.tint[on]] * 3 + [np.full(on.sum(), 255)], 1)
+    if ours or shading.exists():
         Image.fromarray(full).save(str(target).replace("_shape.png", "_overlayshading.png"))
 
 

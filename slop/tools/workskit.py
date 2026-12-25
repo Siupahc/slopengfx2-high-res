@@ -13,6 +13,7 @@ MATS.update({"sand": (300, 301, 302), "soot": (310, 310, 310)})
 
 
 class Works(House):
+    skin = "tin"
     off = 0, 0  # taken off all points of poly and stroke
 
     def on(self, x, y, z=0):

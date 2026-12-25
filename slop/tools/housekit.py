@@ -89,6 +89,52 @@ class Painted(Wall):
         return out
 
 
+def chance(a, b, seed=0):
+    """A fixed number from 0 to 1 for every pair of whole numbers."""
+    n = (np.floor(a).astype(np.int64) * 73856093 ^ np.floor(b).astype(np.int64) * 19349663 ^ seed * 83492791) & 0x7fffffff
+    n = (n ^ n >> 13) * 1274126177 & 0x7fffffff
+    return ((n ^ n >> 16) & 0xffff) / 65536
+
+
+def dashes(w, v, rows=3, share=.34, seed=0):
+    """Short dark strokes along w, 4 to 11 pixels long, on every `rows`-th line: the sheeting of upstream's factory roof."""
+    a, b = w * 4, v * 4
+    line = np.floor(b / rows)
+    a = a + chance(line, 7, seed) * 13
+    here = chance(a / 13, line, seed)
+    return (b % rows < 1) & (here < share) & (a % 13 < 4 + here / share * 7)
+
+
+def tin(w, v, deep, seed=0):
+    """Light and shade of corrugated sheets, as upstream paints them on its coal mine and factory at 4x: ribs four pixels
+    apart, a few worn stretches, a strong ridge and a dark lower edge. w: along the ridge, v: down from it, deep: up to where."""
+    k = np.floor(w * 4 + 1e-6).astype(int) % 4
+    out = np.array([250, 150, 40, 84])[k]
+    n = chance(w, 3, seed)
+    out = np.where((n < .3) & (v > deep * n * 2) & (v < deep * (n * 2 + .35)), np.array([170, 120, 88, 104])[k], out)
+    out = np.where((v > .35) & (v < .85), np.where(k < 2, 255, 40), out)
+    return np.where(v > deep - .4, 56, out)
+
+
+def panels(w, v, deep, seed=0):
+    """Smooth sheets between battens: strokes along the ridge, a shadow under it, a light lower edge."""
+    out = np.where(dashes(w, v, 3, .4, seed), 72, 128)
+    out = np.where((v > .5) & (v < .8), 64, out)
+    return np.where((v > deep - .8) & (v < deep - .5), 200, out)
+
+
+def slates(w, v, deep, seed=0):
+    """Courses of slate: broken lines, some slates lighter than others."""
+    row = np.floor(v * 4 / 3)
+    n = chance(w * 4 / 6 + row % 2 / 2, row, seed + 5)
+    out = np.where(n < .16, 196, np.where(n > .84, 72, 128))
+    out = np.where(dashes(w, v, 3, .7, seed), 24, out)
+    return np.where((v > .5) & (v < .8), 84, out)
+
+
+SKINS = {"tin": tin, "panels": panels, "slates": slates}
+
+
 def beams(rails):
     """The base of a timber-framed wall: only its level beams."""
     f = Wall("alt").r(0, 99, 0, 1, "alt", "other")
@@ -98,11 +144,14 @@ def beams(rails):
 
 
 class House(Cell):
+    skin = None  # name of the texture that slopes get, see SKINS
+
     def __init__(self, stage, x, y, h=96, w=64):
         super().__init__(x, y, int(w * 4), int(h * 4))
         self.stage = stage
         self.over = np.zeros((self.h, self.w, 4), np.uint8)  # goes to *_overlaynormal.png: final colours
         self.tint = np.full((self.h, self.w), -1, np.int16)  # goes to *_overlayshading.png: 0 dark, 255 light, -1 nothing
+        self.mixed = False  # where tint says nothing, upstream's own light and shade stays
 
     def b(self, p0, p1, q0, q1, z0, z1, left="alt", right="same", top="same"):
         """A solid box, the same in every stage."""
@@ -287,6 +336,43 @@ class House(Cell):
         return self
 
     # --- pitched roofs ---
+    def texture(self, along, ridge, a0, lo, hi, skin=None, bare=(), seed=0):
+        """The skin of a pitched roof as a function of p, q for `surface`. ridge, lo, hi: across. bare: edges (from, to) along the
+        ridge that stay plain."""
+        paint = SKINS[skin or self.skin]
+        self.mixed = True
+
+        def tint(p, q):
+            a, b = (p, q) if along == "p" else (q, p)
+            near = b < ridge
+            v, deep = np.where(near, ridge - b, b - ridge), np.where(near, ridge - lo, hi - ridge)
+            out = paint(a - a0, v, deep, seed + 1)
+            if along == "p":  # the far slope is seen almost edge-on
+                out = np.where(near, out, np.where(out > 150, 176, np.where(out < 90, 100, 128)))
+            for x0, x1 in bare:
+                out[(a >= x0) & (a < x1)] = 128
+            out[np.abs(b - ridge) < .3] = 150
+            return out
+        return tint
+
+    def felt(self, p0, p1, q0, q1, z, along="p", step=4., mat="roof", seed=0):
+        """A flat roof at height z in strips of roofing felt: a dark and a light line at every joint, some strokes and patches."""
+        self.mixed = True
+        u, v = self.px + .5 - self.fx, 2 * (self.fy - self.py - .5 - z * 4)
+        p, q = (v - u) / 8, (v + u) / 8
+        ok = np.isin(self.code, MATS[mat]) & (np.abs(self.z - z * 4) < 2) & (p >= p0) & (p < p1) & (q >= q0) & (q < q1)
+        a, b = (p - p0, q - q0) if along == "p" else (q - q0, p - p0)
+        strip, k = np.floor(b / step), b % step
+        out = np.where(chance(a / 5 + strip * .37, strip, seed + 2) < .25, 100, 128)
+        out = np.where(dashes(a, b, 3, .28, seed + 3), 72, out)
+        out = np.where(k < .25, 230, np.where(k > step - .25, 20, out))
+        cross = (a + strip * 5.3) % 13
+        out = np.where((cross < .25) & (k > .25), 30, np.where((cross > .25) & (cross < .5) & (k > .25), 215, out))
+        edge = np.minimum.reduce([p - p0, p1 - p, q - q0, q1 - q])
+        out = np.where(edge < .5, 76, out)
+        self.tint[ok] = out[ok]
+        return self
+
     def shell(self, p0, p1, q0, q1, z, left, right, gl=None, gr=None, mat="alt", inner=None, floor=True, z0=0, edge=None):
         """Four walls up to z. gl, gr: gables on the left or right walls, as the height above z for a list of points
         [(u, extra), ...] or just the height of a symmetric one. Unfinished: open, with a light upper edge."""
@@ -320,7 +406,7 @@ class House(Cell):
         self.wall(*self.at(a, c), *self.at(a, d), zz0, zz, cut(right, tr), R)
         return self
 
-    def pitched(self, p0, p1, q0, q1, z, rise, along="p", mat="roof", hip=(0, 0), top=T, trim=None, eave=None, mid=.5, back=L, where=None):
+    def pitched(self, p0, p1, q0, q1, z, rise, along="p", mat="roof", hip=(0, 0), top=T, trim=None, eave=None, mid=.5, back=L, where=None, skin=None):
         """A roof with a ridge along p or q, whose eaves are the given outline. hip: how far its two ends slope in (front, far).
         trim: material of the board along the gable, eave: of the gutter. where(p, q): cut away the rest. Not drawn before stage 0."""
         if self.stage:
@@ -352,7 +438,8 @@ class House(Cell):
             if eave:
                 out[near * w < .3] = MATS[eave][T]
             return out
-        self.surface(p0, p1, q0, q1, height, cover)
+        skin = skin or self.skin
+        self.surface(p0, p1, q0, q1, height, cover, tint=skin and self.texture(along, b0 + (b1 - b0) * mid, a0, b0, b1, skin, [(a0, a0 + .3)]))
         if eave:  # the board under the gutter
             if along == "p":
                 self.b(p0, p1, q0, q0 + .25, z - .75, z, eave, None, None)
