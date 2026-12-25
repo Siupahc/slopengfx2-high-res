@@ -14,7 +14,7 @@ runs:
       git config lfs.fetchexclude "*.pdn,*.ase,*.blend"
       git lfs install --local
       echo "LFS_KEY=$(git lfs ls-files -l | sha256sum | cut -c1-16)" >> "$GITHUB_ENV"
-  - uses: actions/cache@v4
+  - uses: actions/cache@v6
     with:
       path: .git/lfs
       key: lfs-${{ env.LFS_KEY }}
@@ -22,7 +22,7 @@ runs:
   - name: Images
     shell: bash
     run: git lfs pull
-  - uses: actions/setup-python@v5
+  - uses: actions/setup-python@v7
     with:
       python-version: "3.12"
       cache: pip
