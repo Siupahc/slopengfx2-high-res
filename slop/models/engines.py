@@ -362,15 +362,15 @@ PLAN = [(-3, -4), (-3, 4), (21, 4), (24.5, 3.75), (26.6, 3.2), (27, 2.2), (27, -
 SWEEP, TURN = 1.7, 3.2  # how far the edges of the nose lie behind its middle, and how late it turns: flat face, round corners
 
 
-def swept_hull(profile, view, reach=1.0, floor=1.25):
+def swept_hull(profile, view, reach=1.0, floor=1.25, sweep=SWEEP, turn=TURN, edge=.4):
     """Coach hull with a pointed nose, round from above and from the front. profile: middle line, from the roof to the tip
     and back under it. The same profile is pushed back towards the sides, so nothing on the nose is flat.
     reach stretches it: some diagonal 1x noses stick out further than the side view says.
     Returns the shape and a function that gives, for a Pen, the position along the middle line."""
     def along(x, y):
-        x = x + SWEEP * (np.minimum(np.abs(y), W + .3) / W) ** TURN  # rays start far outside the train
+        x = x + sweep * (np.minimum(np.abs(y), W + .3) / W) ** turn  # rays start far outside the train
         return np.where(x > 18, 18 + (x - 18) / reach, x)
-    body = prism(1, [(-1, .3), (-1, 11)] + list(profile), -99, 99, .4)
+    body = prism(1, [(-1, .3), (-1, 11)] + list(profile), -99, 99, edge)
 
     def nose(p):
         q = p.copy()
@@ -471,7 +471,12 @@ def asia_star(view):
 def tim(view):
     """T.I.M.: grey roof, ribbed grey panel, light blue nose."""
     nose = [(19.3, 11), (19.6, 9.0), (21.0, 8.5), (22.4, 7.6), (26.3, 4.3), (27.1, 3.3), (27.2, 2.6), (26.8, 1.5), (25.8, .3)]  # one slope
-    shape, along = swept_hull(nose, view, 1.15 if view % 2 else 1.0)
+    if view in (2, 6):  # from the side: a sharper tip, and a real edge between the face and the flank
+        # The outline is the far edge of the face, two pixels higher than the middle, so the slope has to end low.
+        nose = [(19.3, 11), (20.0, 8.9), (27.0, 2.7), (27.2, 2.2), (27.1, 1.2), (26.8, .3)]
+        shape, along = swept_hull(nose, view, sweep=1.0, turn=6, edge=.1)
+    else:
+        shape, along = swept_hull(nose, view, 1.15 if view % 2 else 1.0)
     p = Pen([shape], view)
     u = along(p)
     roof, flank, front, end = nose_masks(p, u, nose, 20.2)
@@ -506,9 +511,12 @@ def tim(view):
     side_window(p, flank, 17.0, 19.2, 6.0, 7.2, None)
     p.shade(front, "cc", 3.6, 3.0, .9)
     p.shade(front & (p.z > line), "grey", 5.0, 3.6, 1.8)
+    if view in (2, 6):  # one tone up to the edge: a gradient there reads as a round corner
+        low, high_ = (2, 3) if view == 6 else (6, 8)
+        p.val[front] = np.where(p.z[front] > line[front], high_, low)
     windscreen(p, front, 6.15, 8.0, 3.1, 2.6, shift={5: 3, 6: 3}.get(view, -3))
-    p.put(front & (view != 0) & (np.abs(p.y) < .6) & between(p.z, 8.42, 8.75), "grey", 14)
-    headlight(p, front, 1.5, 2.9, 3.9)
+    p.put(front & (view != 0) & (np.abs(p.y) < .6) & between(p.z, 8.15 if view in (2, 6) else 8.42, 8.75), "grey", 14)
+    headlight(p, front, *((1.9, 2.8, 3.0) if view in (2, 6) else (1.5, 2.9, 3.9)))
     p.put(front & (p.z < 1.8), "grey", 2)
     if p.end < 0:
         upstream.gangway(p, end)
