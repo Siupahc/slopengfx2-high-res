@@ -55,7 +55,7 @@ includes climate and parameter variants:
 | Trains | 520 | 0 | 320 | 200 (now all done) |
 | Aircraft | 183 | 0 | 0 | 183 (19 left: disasters) |
 | Roads, rails, tunnels | 1131 | 969 | 18 | 144 |
-| Airports | 74 | 0 | 0 | 74 |
+| Airports | 74 | 0 | 0 | 74 (done, not reviewed yet) |
 | Headquarters, objects | 62 | 1 | 0 | 61 |
 | Ships | 33 | 0 | 0 | 33 (done) |
 | Smoke, explosions | 59 | 0 | 28 | 31 |
@@ -64,7 +64,7 @@ includes climate and parameter variants:
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: all vehicles are drawn. Next: airports, then houses and industries.
+Order: all vehicles and the airports are drawn. Next, once the owner has reviewed the airports: houses and industries.
 
 ## Calibration: Zephyris' own 1x/4x pairs
 
@@ -202,6 +202,27 @@ Ships and aircraft (drawn 2026-12-25; ships approved, aircraft accepted as a fir
 - Doors, panel lines and flaps on aircraft, windows on the futuristic ones, are additions that 1x does not show.
 - Airliners come from one builder (`liner`): fuselage, wing, tail plane, fin, engines. The far-future ones are drawn one by one.
 
+### Buildings: `shapekit.py`
+
+Drawn 2026-12-25, first case: airports. `slop/tools/make_airports.py` (10 seconds) writes all sources, shapes are in
+`slop/models/airports.py`, windsock and radar in `airfield_effects.py`. The way of working:
+
+- We draw only what upstream draws by hand: flat `*_shape.png`, three tones per material. Upstream's own `shapeproc.py` then
+  adds colours, bricks, glass and shadows, so the result has the right look by construction. Never paint grain ourselves.
+- Read the measures off the 1x shape instead of guessing: unroll each wall (follow its foot line, print one letter per
+  pixel), then multiply by 4. Storeys, posts and window spans come out exactly.
+- Only the "main" walls are free of the brick texture. For wood, `sheet(..., swap=True)` exchanges "main" and "alt".
+- Every 4x cell is read three rows further than its height (`h*z+z-1`). A white frame there shows as white lines in the
+  game, and only in the game. `sheet` clears these rows.
+- Tiles are 127 rows high at 4x (31 at 1x). Multi-tile buildings need a tile mask with exactly that outline.
+- Lamps that blink are palette colours: keep their exact values and places (`lights`).
+- `graphics/generate_graphics.py` has separate lists for scale 1 and scale 4: add region masks, flattening and tile masks
+  to the second one. `add_ez.py SHEET@SPRITE,...` adds the 8bpp and the 32bpp 4x lines, Toyland files excepted.
+- Air conditioning, fence posts, doors, sign boards and window bars are additions. The 1x shows only hints of them.
+- The building of the oil refinery (2095) and the transmitter (2601) are in the airport sheet and done; its construction
+  stages (2093, 2094) are not.
+- Still 1x: airport previews in the build window, everything in Toyland.
+
 ## Before any release
 
 Give the set its own identity, or it collides with upstream's: name, `shortname` (upstream High Def is `ogFX`; idea:
@@ -250,7 +271,7 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 - A background command here is killed after 2 hours; `make` simply carries on when started again.
 - The md5 values in the `.obg` differ from `md5sum`: OpenTTD hashes only the data part of a GRF. Compare with `grfid -m`.
 - `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains (the 7 newest, more jam the ring), 6 monorail,
-  7 maglev, 8 ships (in a basin of canals), 9 aircraft, `CLIMATE=arctic|tropic` the others.
+  7 maglev, 8 ships (in a basin of canals), 9 aircraft, 10 modern airports, 11 old airport and heliport, 12 helicopters only, `CLIMATE=arctic|tropic` the others.
   Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 

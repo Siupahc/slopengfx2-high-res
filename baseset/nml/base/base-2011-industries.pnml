@@ -145,6 +145,8 @@ base_graphics spr2093(2093, "../graphics/stations/general/64/pygen/modernairport
 #32 alternative_sprites(spr2093, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairport_bt32bpp.png") { template_spr2093(1) }
 //2095 ... shared with modern airport
 base_graphics spr2095(2095, "../graphics/stations/general/64/pygen/modernairport_8bpp.png") { template_airportoilrefinery_building(0, 0, 1) }
+#ez alternative_sprites(spr2095, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/modernairport_8bpp.png") { template_airportoilrefinery_building(0, 0, 4) }
+#32 #ez alternative_sprites(spr2095, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/modernairport_bt32bpp.png") { template_airportoilrefinery_building(0, 0, 4) }
 #32 alternative_sprites(spr2095, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairport_bt32bpp.png") { template_airportoilrefinery_building(0, 0, 1) }
 
 //2096-2105 oil rig

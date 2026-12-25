@@ -3,6 +3,7 @@
 class SlopYard extends AIController {
 	function Start();
 	function Parade(depot, fleet);
+	function Airports(at);
 	function Trains(at, fleet);
 	function Ships(at);
 	function Planes(at);
@@ -134,6 +135,18 @@ function SlopYard::Planes(at)
 	this.Send(AIVehicle.VT_AIR, depots, stops, 1);
 }
 
+/* Airports without aircraft: the modern ones (fleet 10), the old ones (11), helicopters only (12). Towns allow no more at once. */
+function SlopYard::Airports(at)
+{
+	for (local x = -10; x < 18; x++) for (local y = -10; y < 18; y++) AITile.DemolishTile(at(x, y));
+	local sets = [[[AIAirport.AT_INTERNATIONAL, 5, -4], [AIAirport.AT_LARGE, -4, 2], [AIAirport.AT_COMMUTER, 6, 9]],
+		[[AIAirport.AT_SMALL, 3, 3], [AIAirport.AT_HELIPORT, 1, 2]], [[AIAirport.AT_HELIDEPOT, 2, 2], [AIAirport.AT_HELISTATION, 5, 5]]];
+	foreach (a in sets[this.GetSetting("fleet") - 10]) {
+		if (!AIAirport.BuildAirport(at(a[1], a[2]), a[0], AIStation.STATION_NEW)) AILog.Error("airport " + a[0] + ": " + AIError.GetLastErrorString());
+	}
+	while (true) this.Sleep(1000);
+}
+
 function SlopYard::Start()
 {
 	AICompany.SetPrimaryLiveryColour(AICompany.LS_DEFAULT, this.GetSetting("colour"));
@@ -146,6 +159,7 @@ function SlopYard::Start()
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
 	if (this.GetSetting("fleet") == 8) this.Ships(at);
 	if (this.GetSetting("fleet") == 9) this.Planes(at);
+	if (this.GetSetting("fleet") >= 10) this.Airports(at);
 	if (this.GetSetting("fleet") >= 5) {
 		this.Trains(at, this.GetSetting("fleet"));
 		return;

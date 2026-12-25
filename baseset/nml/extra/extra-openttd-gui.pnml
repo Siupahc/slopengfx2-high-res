@@ -164,6 +164,7 @@ replacenew ottd_gui85(OTTD_GUI, "../graphics/cursors/1/pygen/default_8bpp.png", 
 
 // OTTD_GUI 86 heliport pad ground tile
 replacenew ottd_gui86(OTTD_GUI, "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_8bpp.png", 86) { template_general(1366, 1, 64, 31, -22, -15, 1) }
+#ez alternative_sprites(ottd_gui86, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_8bpp.png") { template_general(1366, 1, 64, 31, -22, -15, 4) }
 
 // OTTD_GUI 87 lock cursor
 replacenew ottd_gui87(OTTD_GUI, "../graphics/cursors/1/pygen/default_8bpp.png", 87) { template_cursor_matrix(1, 13, 1) }

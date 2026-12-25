@@ -467,6 +467,10 @@ if scale <= max_scale:
 scale = 4
 if scale <= max_scale:
     current_path = os.path.join(base_path, "stations", "general", str(scale * 64))
+    #### flatten
+    flatten_list = ["heliport", "oldairport_multitile", "oldairport_multitile_toyland"]
+    for name in flatten_list:
+        buildings_base_flatten(os.path.join(current_path, name), scale)
     #### region mask
     region_list = {
         # mask regions of depots (ie. back wall from rest of building)
@@ -474,6 +478,10 @@ if scale <= max_scale:
         "raildepots_toyland": "raildepots_regionmask.png",
         "roaddepots": "roaddepots_regionmask.png",
         "roaddepots_toyland": "roaddepots_regionmask.png",
+        "modernairdepots": "modernairdepots_regionmask.png",
+        "modernairdepots_toyland": "modernairdepots_regionmask.png",
+        "oldairdepots": "oldairdepots_regionmask.png",
+        "oldairdepots_toyland": "oldairdepots_regionmask.png",
         # mask regions of tunnels (ie. back wall and roadway from rest of tunnel/sloped tile)
         "railtunnels": "railtunnels_regionmask.png",
         "railtunnels_snow": "railtunnels_regionmask.png",
@@ -492,6 +500,15 @@ if scale <= max_scale:
     infrastructure_list = ["road", "road_toyland", "rail", "rail_toyland", "terrain"]
     for infrastructure in infrastructure_list:
         stations_tunnels_infrastructureoverlay(scale, infrastructure, os.path.join(base_path, "stations", "general", str(scale * 64)))
+    #### tile mask
+    tile_list = {
+        "oldairport_multitile": "oldairport_multitile_tilemask.png",
+        "oldairport_multitile_combo": "oldairport_multitile_tilemask.png",
+        "oldairport_multitile_toyland": "oldairport_multitile_tilemask.png",
+        "oldairport_multitile_toyland_combo": "oldairport_multitile_tilemask.png"
+    }
+    for name, mask in tile_list.items():
+        mask_tiles(os.path.join(current_path, "pygen", name), os.path.join(current_path, mask), scale)
 # dither everything
 for scale in scale_range([1, 4]):
     custom_dither_directory(os.path.join(base_path, "stations", "general", str(scale * 64)))

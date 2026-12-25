@@ -1,6 +1,8 @@
 //2601 transmitter
 template template_spr2601(z) { template_house_1x1_addoffs(520,   0, z, 96,   0, -15) }
 base_graphics spr2601(2601, "../graphics/stations/general/64/pygen/modernairport_8bpp.png") { template_spr2601(1) }
+#ez alternative_sprites(spr2601, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/modernairport_8bpp.png") { template_spr2601(4) }
+#32 #ez alternative_sprites (spr2601, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/modernairport_bt32bpp.png") { template_spr2601(4) }
 #32 alternative_sprites (spr2601, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairport_bt32bpp.png") { template_spr2601(1) }
 
 //2602 lighthouse

@@ -119,8 +119,12 @@ if (param_gridlines==0 || param_gridlines==2) {
 
         //Airport ground tiles
         replace grid_temperate_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_temperate_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_temperate_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_temperate_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace grid_temperate_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_temperate_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_temperate_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_temperate_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_temperate_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_temperate_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_temperate_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_temperate_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
     
         //Level crossings
@@ -285,8 +289,12 @@ if (param_gridlines==0 || param_gridlines==2) {
 
         //Airport ground tiles
         replace grid_arctic_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_arctic_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_arctic_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_arctic_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_arctic_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_arctic_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_arctic_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_arctic_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_arctic_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_arctic_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace grid_arctic_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_arctic_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_arctic_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_arctic_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_arctic_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_arctic_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_arctic_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_arctic_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
     
         //Level crossings
@@ -445,8 +453,12 @@ if (param_gridlines==0 || param_gridlines==2) {
 
         //Airport ground tiles
         replace grid_tropical_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_tropical_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_tropical_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_tropical_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_tropical_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_tropical_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_tropical_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_tropical_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_tropical_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_tropical_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace grid_tropical_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_tropical_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_tropical_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_tropical_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_tropical_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_tropical_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_tropical_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_tropical_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
 
         //Level crossings
@@ -706,8 +718,12 @@ if (param_gridlines==0 || param_gridlines==2) {
 
         // Airport ground tiles
         replace grid_toyland_alt_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_toyland_alt_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_toyland_alt_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_alt_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_toyland_alt_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_alt_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_toyland_alt_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_toyland_alt_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_toyland_alt_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_toyland_alt_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace grid_toyland_alt_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_toyland_alt_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(grid_toyland_alt_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_alt_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(grid_toyland_alt_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_alt_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(grid_toyland_alt_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_toyland_alt_grass_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
 
         //Level crossings
@@ -856,8 +872,12 @@ if (param_gridlines==1) {
 
         //Airport ground tiles
         replace nogrid_temperate_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_temperate_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_temperate_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_temperate_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_temperate_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_temperate_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace nogrid_temperate_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_temperate_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_temperate_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_temperate_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_temperate_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_temperate_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_temperate_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_temperate_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
 
         //Level crossings
@@ -1016,8 +1036,12 @@ if (param_gridlines==1) {
 
         //Airport ground tiles
         replace nogrid_arctic_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_arctic_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_arctic_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_arctic_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_arctic_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_arctic_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_arctic_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_arctic_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_arctic_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_arctic_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace nogrid_arctic_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_arctic_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_arctic_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_arctic_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_arctic_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_arctic_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_arctic_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_arctic_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
     
         //Level crossings
@@ -1176,8 +1200,12 @@ if (param_gridlines==1) {
 
         //Airport ground tiles
         replace nogrid_tropical_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_tropical_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_tropical_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_tropical_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_tropical_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_tropical_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_tropical_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_tropical_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_tropical_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_tropical_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace nogrid_tropical_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_tropical_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_tropical_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_tropical_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_tropical_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_tropical_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_tropical_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_tropical_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
     
         //Level crossings
@@ -1336,8 +1364,12 @@ if (param_gridlines==1) {
 
         //Airport ground tiles
         replace nogrid_toyland_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_toyland_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_toyland_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_toyland_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_toyland_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_toyland_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_toyland_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_toyland_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace nogrid_toyland_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_toyland_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_toyland_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_toyland_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_toyland_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_toyland_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
 
         //Level crossings
@@ -1464,8 +1496,12 @@ if (param_gridlines==1) {
 
         //Airport ground tiles
         replace nogrid_toyland_alt_spr2634(2634, "../graphics/infrastructure/64/pygen/airport_modern_toyland_alt_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_toyland_alt_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_alt_grass_nogridline_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_toyland_alt_spr2634, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_alt_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_toyland_alt_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_toyland_alt_spr2634, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_toyland_alt_grass_nogridline_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_toyland_alt_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
         replace nogrid_toyland_alt_spr2669(2669, "../graphics/infrastructure/64/pygen/airport_old_toyland_alt_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+        #ez alternative_sprites(nogrid_toyland_alt_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_alt_grass_nogridline_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+        #32 #ez alternative_sprites(nogrid_toyland_alt_spr2669, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_alt_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
         #32 alternative_sprites(nogrid_toyland_alt_spr2669, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_toyland_alt_grass_nogridline_bt32bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
 
         //Level crossings

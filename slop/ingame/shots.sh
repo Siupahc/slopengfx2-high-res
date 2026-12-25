@@ -2,7 +2,7 @@
 # Screenshots of a real, offscreen OpenTTD at 4x zoom. Runs in WSL, with its own config and data folder.
 # Usage: shots.sh OUTDIR [COUNT] [YEAR] [COLOUR]   (BASESET=file.tar for another set than our last build)
 # FLEET=1..3 shows one lorry of every kind of that generation, FLEET=4 the buses; CLIMATE=arctic or tropic.
-# FLEET=5 trains (the 7 newest), 6 monorail, 7 maglev, 8 ships, 9 aircraft. Years that work: 2010 for trains, 2060 for 6 to 9.
+# FLEET=5 trains (the 7 newest), 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 modern, 11 old, 12 helicopter airports. Years that work: 2010 for trains, 2060 for 6 to 9.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
