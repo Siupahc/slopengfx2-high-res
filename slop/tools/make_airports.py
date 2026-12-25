@@ -46,10 +46,16 @@ def blur(a, r):
 
 
 def asphalt(rng, tone=97):
-    """Grain as measured on upstream's 4x roads, with faint wide stains that end before the edge of the tile."""
+    """Fine grain, clumps of two to four pixels and a few dark specks: the owner found the plain grain of the roads too smooth
+    on such a wide surface. Faint wide stains end before the edge of the tile."""
     stain = blur(rng.integers(0, 256, X.shape), 7) - 127.5
     inside = np.clip(np.minimum(np.minimum(A, 128 - A), np.minimum(B, 128 - B)) / 16, 0, 1)
-    return tone + rng.normal(0, 3.2, X.shape) + stain * .4 * inside
+    def clumps(radius, spread):
+        n = blur(rng.integers(0, 256, X.shape), radius) - 127.5
+        return n * spread / n.std()
+
+    speck = np.minimum(clumps(.8, 1) + 1.9, 0) * 9
+    return tone + rng.normal(0, 3.6, X.shape) + clumps(.9, 4.2) + clumps(2.2, 1.6) + speck + stain * .4 * inside
 
 
 def paint_line(g, where, rng):

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Writes the 4x sources of the town buildings that upstream has not drawn.
+
+Without a sheet, all of them.
+"""
+import argparse
+import importlib
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "slop/tools"), str(ROOT / "slop/models")]
+import housekit  # noqa: E402
+import shapekit  # noqa: E402
+
+SHEETS = {"temperate": ("officeblocks", "tallofficeblock", "modernoffice", "statues", "2x2_mallandstadia", "hqs"),
+          "arctic": ("1x2_tallofficeblock", "2x1_hotel", "church", "houses", "largehouses", "largeofficeblock", "shopsandoffices", "tallofficeblock"),
+          "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock")}
+
+
+def paths(name):
+    climate, sheet = name.split("/")
+    folder = ROOT / "graphics/towns" / climate
+    return folder / f"64/{sheet}_shape.png", folder / f"256/{sheet}_shape.png"
+
+
+def models(name):
+    climate, sheet = name.split("/")
+    m = importlib.import_module("houses_" + climate)
+    return getattr(m, ("N_" if sheet[0].isdigit() else "") + sheet.upper())
+
+
+def score(small, big):
+    """Silhouette overlap and share of equal colours, seen at 1x."""
+    h, w = small.shape[:2]
+    blocks = big[:h * 4, :w * 4].reshape(h, 4, w, 4, 3).swapaxes(1, 2).reshape(h, w, 16, 3).astype(int)
+    solid = (blocks != shapekit.RGB[0]).any(3).mean(2) > .5
+    want = (small != shapekit.RGB[0]).any(2)
+    return (solid & want).sum() / max((solid | want).sum(), 1), np.abs(blocks.mean(2) - small)[solid & want].mean()
+
+
+def overlays(source, target, cells, size, plants):
+    """Final colours that a model has painted itself, and upstream's own light and shade, enlarged."""
+    if plants is not None or any(c.over.any() for c in cells.values()):
+        out = np.zeros((size[1], size[0], 4), np.uint8)
+        for (x, y), c in cells.items():
+            out[y * 4:y * 4 + c.h, x * 4:x * 4 + c.w] = c.over
+        if plants is not None:
+            h, w = min(size[1], len(plants)), min(size[0], plants.shape[1])
+            green = plants[:h, :w, 3] > 0
+            out[:h, :w][green] = plants[:h, :w][green]
+        Image.fromarray(out).save(str(target).replace("_shape.png", "_overlaynormal.png"))
+    shading = Path(str(source).replace("_shape.png", "_overlayshading.png"))
+    if shading.exists():
+        a = Image.open(shading).convert("RGBA")
+        # Smooth the colours without the empty pixels round them.
+        v = np.asarray(a).astype(float)
+        solid = v[..., 3:] / 255
+
+        def up(m):
+            return np.asarray(Image.fromarray(m.astype(np.float32)).resize((a.width * 4, a.height * 4), Image.BICUBIC))
+        w = np.maximum(up(solid[..., 0]), 1e-3)
+        rgb = np.dstack([np.clip(up(v[..., k] * solid[..., 0]) / w, 0, 255) for k in range(3)])
+        out = np.dstack([rgb, np.where(w > .5, 255, 0)]).astype(np.uint8)
+        full = np.zeros((size[1], size[0], 4), np.uint8)
+        full[:out.shape[0], :out.shape[1]] = out[:size[1], :size[0]]
+        Image.fromarray(full).save(str(target).replace("_shape.png", "_overlayshading.png"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("sheets", nargs="*", help="CLIMATE/SHEET, with --look also CLIMATE/SHEET:COLUMN,COLUMN")
+    parser.add_argument("--look", help="draw a board here, 1x left and ours right, and write no sheet")
+    parser.add_argument("--zoom", type=int, default=1)
+    parser.add_argument("--stage", default="012")
+    args = parser.parse_args()
+    look, zoom, stage = args.look, args.zoom, [int(v) for v in args.stage]
+    names = args.sheets or [f"{c}/{s}" for c, sheets in SHEETS.items() for s in sheets]
+    boards = []
+    for name in names:
+        name, _, only = name.partition(":")
+        source, target = paths(name)
+        small = np.asarray(Image.open(source).convert("RGB"))
+        cells = {}
+        # Palms and bushes, cut out of upstream's 4x trees by cut_plants.py.
+        plants = ROOT / f"slop/models/plants/{name.split('/')[1]}.png"
+        plants = np.asarray(Image.open(plants)) if name.startswith("tropical/") and plants.exists() else None
+        for r, row in enumerate(housekit.layout(source)):
+            for k, ((x, y, w, h), make) in enumerate(zip(row, models(name))):
+                if make is None or only and str(k) not in only.split(",") or r not in stage:
+                    continue
+                c = make(r)
+                if c is None:
+                    continue
+                w = min(w, c.w // 4)  # one sheet of upstream has a stray piece beside its cells
+                assert c.w == w * 4 and 0 <= c.h - h * 4 < 4, (name, k, r, c.w / 4, c.h / 4, w, h)
+                cells[x, y] = c
+                part, big = small[y:y + h, x:x + w], shapekit.rgb(c.result())
+                iou, diff = score(part, big)
+                seen = c.over[..., 3] > 0
+                big = np.where(seen[..., None], c.over[..., :3], big)
+                if plants is not None and not r:
+                    green = plants[y * 4:y * 4 + h * 4, x * 4:x * 4 + w * 4]
+                    big[:len(green)] = np.where(green[..., 3:] > 0, green[..., :3], big[:len(green)])
+                # Background where the 1x sprite is solid all round.
+                solid = (part != shapekit.RGB[0]).any(2)
+                inner = np.minimum.reduce([np.roll(solid, (a, b), (0, 1)) for a in (-1, 0, 1) for b in (-1, 0, 1)])
+                gaps = int((np.kron(inner, np.ones((4, 4), bool)) & (big[:h * 4, :w * 4] == shapekit.RGB[0]).all(2)).sum())
+                print(f"{name} {k} stage {r}: overlap {iou:.3f}, colour {diff:.1f}" + (f", {gaps} pixels of gaps" if gaps and not r else ""))
+                if look:
+                    boards.append((r, k, np.concatenate([np.kron(part, np.ones((4, 4, 1), np.uint8)), big[:h * 4]], 1)))
+        if not look:
+            target.parent.mkdir(exist_ok=True)
+            sheet = shapekit.sheet(source, cells)
+            sheet.save(target)
+            overlays(source, target, cells, sheet.size, plants)
+    if look:
+        wide = max(b[2].shape[1] for b in boards) + 6
+        high = max(b[2].shape[0] for b in boards) + 6
+        cols = min(max(1, 1560 // (wide * zoom)), len(boards))
+        rows = -(-len(boards) // cols)
+        out = Image.new("RGB", (cols * wide, rows * high), "white")
+        for i, (_, _, b) in enumerate(boards):
+            out.paste(Image.fromarray(b), (i % cols * wide, i // cols * high))
+        out.resize((out.width * zoom, out.height * zoom), 0).save(look)
+
+
+if __name__ == "__main__":
+    main()
