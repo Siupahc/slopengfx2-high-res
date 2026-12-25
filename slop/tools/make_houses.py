@@ -20,7 +20,8 @@ SHEETS = {"temperate": ("officeblocks", "tallofficeblock", "modernoffice", "stat
           "arctic": ("1x2_tallofficeblock", "2x1_hotel", "church", "houses", "largehouses", "largeofficeblock", "shopsandoffices", "tallofficeblock"),
           "tropical": ("1x2_tallofficeblock", "churches", "flats", "houses", "shantyhouses", "tallofficeblock"),
           "i-temperate": ("powerstation", "sawmill", "oil_refinery", "oilrig", "farm", "ironoremine", "oilwells", "steelmill"),
-          "i-arctic": ("farm", "bank", "goldmine", "goldminewinch", "foodprocessingplant", "papermill", "printingworks")}
+          "i-arctic": ("farm", "bank", "goldmine", "goldminewinch", "foodprocessingplant", "papermill", "printingworks"),
+          "i-tropical": ("copperoremine", "diamondmine", "lumbermill", "waterprocessingplant", "watertower")}
 
 
 def paths(name):
@@ -87,7 +88,13 @@ def overlays(source, target, cells, size, plants):
             out[:h, :w][green] = plants[:h, :w][green]
         Image.fromarray(out).save(str(target).replace("_shape.png", "_overlaynormal.png"))
     shading = Path(str(source).replace("_shape.png", "_overlayshading.png"))
-    if shading.exists():
+    if any((c.tint >= 0).any() for c in cells.values()):
+        full = np.zeros((size[1], size[0], 4), np.uint8)
+        for (x, y), c in cells.items():
+            grey = np.maximum(c.tint, 0)[..., None]
+            full[y * 4:y * 4 + c.h, x * 4:x * 4 + c.w] = np.concatenate([np.repeat(grey, 3, 2), np.where(c.tint >= 0, 255, 0)[..., None]], 2)
+        Image.fromarray(full).save(str(target).replace("_shape.png", "_overlayshading.png"))
+    elif shading.exists():
         def glazed(file):
             return np.isin(np.asarray(Image.open(file).convert("RGB")).astype(int) @ (65536, 256, 1), [(shapekit.RGB[k] * np.array((65536, 256, 1))).sum() for k in shapekit.MATS["glass"]])
         a = np.asarray(Image.open(shading).convert("RGBA"))
@@ -132,6 +139,10 @@ def main():
                 iou, diff = score(part, big)
                 seen = c.over[..., 3] > 0
                 big = np.where(seen[..., None], c.over[..., :3], big)
+                shade = np.where(c.tint >= 0, c.tint, 127.5)[..., None] / 255
+                if (c.tint >= 0).any():  # about what upstream's overlay mode does at half strength
+                    v = big / 255
+                    big = ((v + np.where(v < .5, 2 * v * shade, 1 - 2 * (1 - v) * (1 - shade))) * 127.5).astype(np.uint8)
                 if plants is not None and not r:
                     green = plants[y * 4:y * 4 + h * 4, x * 4:x * 4 + w * 4]
                     big[:len(green)] = np.where(green[..., 3:] > 0, green[..., :3], big[:len(green)])

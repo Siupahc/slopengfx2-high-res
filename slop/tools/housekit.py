@@ -102,6 +102,7 @@ class House(Cell):
         super().__init__(x, y, int(w * 4), int(h * 4))
         self.stage = stage
         self.over = np.zeros((self.h, self.w, 4), np.uint8)  # goes to *_overlaynormal.png: final colours
+        self.tint = np.full((self.h, self.w), -1, np.int16)  # goes to *_overlayshading.png: 0 dark, 255 light, -1 nothing
 
     def b(self, p0, p1, q0, q1, z0, z1, left="alt", right="same", top="same"):
         """A solid box, the same in every stage."""
@@ -183,7 +184,7 @@ class House(Cell):
 
     def _put(self, ok, z, code):
         ok = ok & (z >= self.z) & (code >= 0)
-        self.over[ok] = 0  # what stands in front hides painted pixels too
+        self.over[ok], self.tint[ok] = 0, -1  # what stands in front hides painted pixels too
         super()._put(ok, z, code)
 
     def plug(self, mat="roof", tone=R):
@@ -253,8 +254,9 @@ class House(Cell):
         self._put((x >= x0 * 4) & (x < x1 * 4), 0, code)
         return self
 
-    def surface(self, p0, p1, q0, q1, height, what, fine=.12):
-        """A roof of any shape, in 1x units: height(p, q) gives z (or nan for a hole), what(p, q) the palette numbers, -1 for nothing."""
+    def surface(self, p0, p1, q0, q1, height, what, fine=.12, tint=None):
+        """A roof of any shape, in 1x units: height(p, q) gives z (or nan for a hole), what(p, q) the palette numbers, -1 for nothing.
+        tint(p, q): light and shade on top."""
         columns = np.arange(self.w)
         for p in np.arange(p0 * 4, p1 * 4, fine):
             q = p + (columns + .5 - self.fx)
@@ -270,6 +272,7 @@ class House(Cell):
             front = z >= self.z[row, c]
             self.code[row[front], c[front]], self.z[row[front], c[front]] = code[front], z[front]
             self.over[row[front], c[front]] = 0
+            self.tint[row[front], c[front]] = tint(np.full(front.sum(), p / 4), (p + (c[front] + .5 - self.fx)) / 4) if tint else -1
         return self
 
     def tube(self, x, y, r, z0, z1, what="alt", top="roof", ramp=(-.45, None)):
@@ -401,4 +404,7 @@ def layout(source):
     # The first row holds colours, so look for the frame below it.
     cols = runs(white[1:].all(0) | (white[2:40].mean(0) > .97))
     rows = runs(np.r_[True, white[1:, cols[0][0]:cols[0][0] + cols[0][1]].all(1)])
+    # Two cells may lack the white line between them.
+    low = min(h for _, h in rows)
+    rows = [(y + k * (low + 1), low if h == 2 * low + 1 else h) for y, h in rows for k in range(1 + (h == 2 * low + 1))]
     return [[(x, y, w, h) for x, w in cols] for y, h in rows]

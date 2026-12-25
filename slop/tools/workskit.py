@@ -365,3 +365,40 @@ def boards(step=3., w=.75, start=1., mat="alt", tone="other", length=60, joint=T
     if joint:
         f.e(start - .25, length, step, .25, 0, 99, mat, T)
     return f
+
+
+def soft(c, sheet, cell, where, source, s=3.):
+    """Light and shade of round things: upstream's own overlay, enlarged without steps. where: the 4x pixels that get it,
+    source(x, y): the pixels of the 1x cell it may be taken from, so that neighbours do not mix."""
+    from pathlib import Path
+
+    from PIL import Image
+    a = np.asarray(Image.open(Path(__file__).resolve().parents[2] / f"graphics/{sheet}_overlayshading.png").convert("RGBA")).astype(float)
+    full = np.zeros((c.h // 4 + 1, c.w // 4, 4))
+    part = a[cell[1]:cell[1] + full.shape[0], cell[0]:cell[0] + full.shape[1]]
+    full[:part.shape[0], :part.shape[1]] = part
+    y, x = np.mgrid[:full.shape[0], :full.shape[1]]
+    ok = (full[..., 3] > 0) & source(x + .5, y + .5)
+    top, low = [blur(np.kron(v, np.ones((4, 4))), s)[:c.h, :c.w] for v in (np.where(ok, full[..., 0], 0), ok.astype(float))]
+    far_top, far_low = [blur(np.kron(v, np.ones((4, 4))), 9.)[:c.h, :c.w] for v in (np.where(ok, full[..., 0], 0), ok.astype(float))]
+    grey = np.where(low > .25, top / np.maximum(low, 1e-6), far_top / np.maximum(far_low, 1e-6))
+    where = where & (c.code > 0) & (far_low > 1e-4)
+    c.tint[where] = np.clip(np.round(grey[where] / 8) * 8, 0, 255)
+    return c
+
+
+def pylon(c, p, q, z0, z1, w=7., post=1., panel=8., mat="metal", sides="rlLR"):
+    """A square lattice mast; p, q: its front corner."""
+    def cross(a, b):
+        n = max(int(round((z1 - z0) / panel)), 1)
+        h = (z1 - z0) / n
+        for k in range(n):
+            lo, hi = z0 + k * h, z0 + (k + 1) * h
+            c.pipe([(*a, lo + .4), (*b, hi - .4)], .35, mat, split=-.2).pipe([(*b, lo + .4), (*a, hi - .4)], .35, mat, split=-.2)
+    m, e = post / 2, w - post / 2
+    faces = {"r": ((p + e, q + m), (p + e, q + e)), "l": ((p + m, q + e), (p + e, q + e)), "L": ((p + m, q + m), (p + e, q + m)), "R": ((p + m, q + m), (p + m, q + e))}
+    for s in sides:
+        cross(*faces[s])
+        for v in faces[s]:
+            c.b(v[0] - m, v[0] + m, v[1] - m, v[1] + m, z0, z1, mat)
+    return c

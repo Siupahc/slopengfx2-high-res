@@ -264,6 +264,64 @@ GOLDMINE = [gold_mine]
 
 
 # --- winch of the gold mine, turning ---
+def head_frame(c, q, low, bars=(19,), stays=((20, 31),), H=38.5):
+    """One of the two upright frames along p, from height `low` up to the wheel."""
+    P = 1.25
+    for p in (P + 6.75, P):
+        c.b(p, p + 1.75, q, q + 1.25, low, H, "metal")
+    c.b(P, P + 8.5, q, q + 1.25, H, H + 1.25, "metal")
+    for z in bars:
+        c.b(P, P + 8.5, q, q + 1.25, z, z + 1, "metal")
+    for a, b in stays:
+        c.pipe([(P + 7.5, q + .5, a), (P + 1, q + .5, b)], .7)
+
+
+def head_wheel(c, turn):
+    """The rope drum between the frames."""
+    c.layer()
+    pc, zc, rad = 5.1, 39., 8.
+    x, y = (c.px + .5) / 4, (c.py + .5) / 4
+    s = MATS["steel"]
+    for q in np.arange(8, 2.4, -.125):
+        p = 31 + q - x
+        u, v = p - pc, 60 - y - (p + q) / 2 - zc
+        d = np.hypot(u, v)
+        edge = min(abs(q - n) for n in (8, 6.5, 5.2, 4, 2.5))
+        lit = -u * .5 + v > rad * .55
+        code = np.where(edge < .2, np.where(lit, s[T], s[R]), np.where(lit & (np.abs(-u * .5 + v - rad * .8) < .8), s[R], s[L]))
+        c._put(d < rad, np.float64(q * -1), code)
+        if abs(q - 8) < .1 or abs(q - 2.5) < .1:
+            a = (np.degrees(np.arctan2(v, u)) + turn * 15) % 45
+            near = np.minimum(a, 45 - a) * np.pi / 180 * d
+            spoke = np.where(near < .55, np.where(a < 22.5, s[R], s[T]), s[L])
+            code = np.where(d > rad - .5, np.where(u - v < 0, s[T], s[R]), np.where(d > rad - 1.4, s[R], np.where(d > rad - 1.75, s[L], spoke)))
+            code = np.where(d < 1.7, np.where(u - v < 0, s[T], s[R]), code)
+            code = np.where(d < .7, 310, code)
+            c._put(d < rad, np.float64(q * -1 + .05), code)
+    return c.layer()
+
+
+def head_ropes(c, turn, more=(0, 0)):
+    """Two ropes with their running twist; everything steel gets its final colour. more: how much further each one goes."""
+    s = MATS["steel"]
+    ends = (58.5 + more[0], 50 + more[0] * 2), (54 + more[1], 51.8 + more[1] * 2)
+    for path in ([(32.8, 6.1), (35, 6.2), (37.2, 8), (39.8, 12.6), ends[0]], [(28.6, 8.4), (30.6, 8.4), (32.6, 10), (35, 14.2), ends[1]]):
+        for off, w, code in ((-.7, .8, 310), (0, 1.1, MATS["roof"][L]), (.7, .6, MATS["roof"][L])):
+            c.stroke([(a + off, b) for a, b in path], w, code)
+        (xa, ya), (xb, yb) = path[-2:]
+        n = np.hypot(xb - xa, yb - ya)
+        t = ((c.px + .5) / 4 - xa) * (xb - xa) / n + ((c.py + .5) / 4 - ya) * (yb - ya) / n
+        o = ((c.px + .5) / 4 - xa) * (yb - ya) / n - ((c.py + .5) / 4 - ya) * (xb - xa) / n
+        k = (t - turn * 2 + o * 1.2) % 6
+        on = (t > -4) & (t < n - .3) & (o > .05) & (o < .95)
+        twist = on & (k < 1.6)
+        c._put(twist, np.float64(1), np.full(k.shape, s[T]))
+        c.dye(twist, (184, 184, 184)).dye(on & (k >= 1.6) & (k < 3), (116, 116, 116))
+    for code, rgb in ((s[L], (52, 60, 72)), (s[R], (88, 96, 112)), (s[T], (132, 140, 152)), (310, (32, 32, 32))):
+        c.dye((c.code == code) & (c.over[..., 3] == 0), rgb)
+    return c
+
+
 def winch(turn):
     def make(stage):
         c = Works(stage, 31, 60, 74.75)
@@ -277,65 +335,17 @@ def winch(turn):
         side = Wall("main").r(0, 99, 7, 7.5, "main", "other").e(3.5, 14, 3.5, .25, 7.5, 17.25, "main", "other").r(0, 99, 17, 17.25, "main", "other").r(0, 99, 17.25, 18, "main", T)
         c.b(13, 13.25, 0, 14, 12, 18, None, Wall("main"), None).b(0, 14, 13, 13.25, 12, 18, Wall("main"), None, None)
         c.floor(.25, 13, .25, 13, 13, "main", L)
-        P, Q, H = 1.25, 1.25, 38.5
-
-        def frame(q):
-            """An upright frame along p."""
-            for p in (P + 6.75, P):
-                c.b(p, p + 1.75, q, q + 1.25, 15, H, "metal")
-            c.b(P, P + 8.5, q, q + 1.25, H, H + 1.25, "metal").b(P, P + 8.5, q, q + 1.25, 19, 20, "metal")
-            c.pipe([(P + 7.5, q + .5, 20), (P + 1, q + .5, 31)], .7)
-        frame(8.5)
+        P = Q = 1.25
+        head_frame(c, 8.5, 15)
         c.b(P, P + 1.5, Q, 9, 19, 20, "metal").b(P + 7, P + 8.5, Q, 9, 19, 20, "metal")
         c.pipe([(P + 1, 2.5, 20), (P + 1, 8.5, 31)], .7)
-        c.b(0, 14, 0, .25, 7, 18, side, None, None).b(0, .25, 0, 14, 7, 18, None, side, None)
         c.rim_(0, 14, 0, 14, 17.75, 18, 1, "main")
-        # The wheel: a drum between the frames.
-        c.layer()
-        pc, zc, rad = 5.1, H + .5, 8.
-        x, y = (c.px + .5) / 4, (c.py + .5) / 4
-        s = MATS["steel"]
-
-        def disc(q):
-            p = 31 + q - x
-            z = 60 - y - (p + q) / 2
-            return p - pc, z - zc
-        for q in np.arange(8, 2.4, -.125):
-            u, v = disc(q)
-            d = np.hypot(u, v)
-            edge = min(abs(q - n) for n in (8, 6.5, 5.2, 4, 2.5))
-            lit = -u * .5 + v > rad * .55
-            code = np.where(edge < .2, np.where(lit, s[T], s[R]), np.where(lit & (np.abs(-u * .5 + v - rad * .8) < .8), s[R], s[L]))
-            c._put(d < rad, np.float64(q * -1), code)
-            if abs(q - 8) < .1 or abs(q - 2.5) < .1:
-                a = (np.degrees(np.arctan2(v, u)) + turn * 15) % 45
-                near = np.minimum(a, 45 - a) * np.pi / 180 * d
-                spoke = np.where(near < .55, np.where(a < 22.5, s[R], s[T]), s[L])
-                code = np.where(d > rad - .5, np.where(u - v < 0, s[T], s[R]), np.where(d > rad - 1.4, s[R], np.where(d > rad - 1.75, s[L], spoke)))
-                code = np.where(d < 1.7, np.where(u - v < 0, s[T], s[R]), code)
-                code = np.where(d < .7, 310, code)
-                c._put(d < rad, np.float64(q * -1 + .05), code)
-        c.layer()
-        frame(Q)
+        head_wheel(c, turn)
+        head_frame(c, Q, 15)
         c.layer()
         c.b(0, 14, 0, .25, 7, 18, side, None, None).b(0, .25, 0, 14, 7, 18, None, side, None)
         c.b(0, 14, 0, 1, 18, 18, None, None, Wall("main", T)).b(0, 1, 0, 14, 18, 18, None, None, Wall("main", T))
-        # Ropes with their running twist.
-        for path in ([(32.8, 6.1), (35, 6.2), (37.2, 8), (39.8, 12.6), (58.5, 50)], [(28.6, 8.4), (30.6, 8.4), (32.6, 10), (35, 14.2), (54, 51.8)]):
-            for off, w, code in ((-.7, .8, 310), (0, 1.1, MATS["roof"][L]), (.7, .6, MATS["roof"][L])):
-                c.stroke([(a + off, b) for a, b in path], w, code)
-            (xa, ya), (xb, yb) = path[-2:]
-            n = np.hypot(xb - xa, yb - ya)
-            t = ((c.px + .5) / 4 - xa) * (xb - xa) / n + ((c.py + .5) / 4 - ya) * (yb - ya) / n
-            o = ((c.px + .5) / 4 - xa) * (yb - ya) / n - ((c.py + .5) / 4 - ya) * (xb - xa) / n
-            k = (t - turn * 2 + o * 1.2) % 6
-            on = (t > -4) & (t < n - .3) & (o > .05) & (o < .95)
-            c._put(on & (k < 1.6), np.float64(1), np.full(k.shape, MATS["steel"][T]))
-            twist = on & (k < 1.6)
-            c.dye(twist, (184, 184, 184)).dye(on & (k >= 1.6) & (k < 3), (116, 116, 116))
-        for code, rgb in ((s[L], (52, 60, 72)), (s[R], (88, 96, 112)), (s[T], (132, 140, 152)), (310, (32, 32, 32))):
-            c.dye((c.code == code) & (c.over[..., 3] == 0), rgb)
-        return c
+        return head_ropes(c, turn)
     return make
 
 

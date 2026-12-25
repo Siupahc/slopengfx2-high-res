@@ -167,8 +167,9 @@ POWERSTATION = [cooling_tower, boiler_house, switch_house, switch_yard]
 
 
 # --- sawmill ---
-def slopes(c, profile, a0, a1, along="q", mat="roof", gap=0):
-    """A roof that runs along p or q; profile: [(across, z), ...] with the outer edges first and last."""
+def slopes(c, profile, a0, a1, along="q", mat="roof", gap=0, tiles=0):
+    """A roof that runs along p or q; profile: [(across, z), ...] with the outer edges first and last. gap: joints down the
+    slope. tiles: courses of pantiles, this far apart."""
     us, zs = zip(*profile)
     m = MATS[mat]
 
@@ -186,8 +187,20 @@ def slopes(c, profile, a0, a1, along="q", mat="roof", gap=0):
         if gap:
             out[(w - a0) % gap < .25] = m[L] if near == m[R] else m[R]
         return out
+
+    def tint(p, q):
+        v, w = (p, q) if along == "q" else (q, p)
+        top = us[int(np.argmax(zs))]
+        k, n = (w - a0) % 1, np.where(v < top, v - us[0], us[-1] - v) % tiles
+        out = np.where(k < .25, 72, np.where((k >= .5) & (k < .75), 176, -1))
+        out[n < .3] = 56
+        out[(n >= .3) & (n < .55) & (k >= .25)] = 200
+        out[(np.abs(v - top) < .3) | (w < a0 + .3)] = -1
+        if along == "p":  # the far slope is seen almost edge-on
+            out[(v > top) & (k >= .25)] = -1
+        return out
     box = (us[0], us[-1], a0, a1) if along == "q" else (a0, a1, us[0], us[-1])
-    return c.surface(*box, height, cover)
+    return c.surface(*box, height, cover, tint=tint if tiles else None)
 
 
 def trusses(c, spots, profile, along="q", mat="metal", r=.45):
