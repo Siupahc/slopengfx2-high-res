@@ -1,12 +1,30 @@
 //417 heliport
 base_graphics spr417(417, "../graphics/stations/general/64/pygen/heliport_combo_8bpp.png") { template_heliport(0, 0, 1) }
+#ez alternative_sprites(spr417, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/heliport_combo_8bpp.png") { template_heliport(0, 0, 4) }
+#32 alternative_sprites(spr417, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/heliport_combo_rm32bpp.png", "../graphics/stations/general/64/pygen/heliport_combo_8bpp.png") { template_heliport(0, 0, 1) }
+#32 #ez alternative_sprites(spr417, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/heliport_combo_rm32bpp.png", "../graphics/stations/general/256/pygen/heliport_combo_8bpp.png") { template_heliport(0, 0, 4) }
 
 //418-448 (mostly) modern airport
 base_graphics spr418(418, "../graphics/infrastructure/64/pygen/airport_modern_toyland_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+#ez alternative_sprites(spr418, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
+#32 alternative_sprites(spr418, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_modern_toyland_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_modern_toyland_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 1) }
+#32 #ez alternative_sprites(spr418, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_modern_toyland_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_modern_toyland_grass_8bpp.png") { template_airport_modern_groundtiles(0, 0, 4) }
 base_graphics spr434(434, "../graphics/stations/general/64/pygen/modernairport_toyland_8bpp.png") { template_modernairport_walkwaysfences(0, 0, 1) }
+#ez alternative_sprites(spr434, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/modernairport_toyland_8bpp.png") { template_modernairport_walkwaysfences(0, 0, 4) }
+#32 alternative_sprites(spr434, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairport_toyland_rm32bpp.png", "../graphics/stations/general/64/pygen/modernairport_toyland_8bpp.png") { template_modernairport_walkwaysfences(0, 0, 1) }
+#32 #ez alternative_sprites(spr434, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/modernairport_toyland_rm32bpp.png", "../graphics/stations/general/256/pygen/modernairport_toyland_8bpp.png") { template_modernairport_walkwaysfences(0, 0, 4) }
 base_graphics spr440(440, "../graphics/stations/general/64/pygen/modernairport_toyland_8bpp.png") { template_modernairport_buildings_core(0, 0, 1) }
+#ez alternative_sprites(spr440, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/modernairport_toyland_8bpp.png") { template_modernairport_buildings_core(0, 0, 4) }
+#32 alternative_sprites(spr440, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairport_toyland_rm32bpp.png", "../graphics/stations/general/64/pygen/modernairport_toyland_8bpp.png") { template_modernairport_buildings_core(0, 0, 1) }
+#32 #ez alternative_sprites(spr440, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/modernairport_toyland_rm32bpp.png", "../graphics/stations/general/256/pygen/modernairport_toyland_8bpp.png") { template_modernairport_buildings_core(0, 0, 4) }
 base_graphics spr445(445, "../graphics/stations/general/64/pygen/modernairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 1) }
+#ez alternative_sprites(spr445, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/modernairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 4) }
+#32 alternative_sprites(spr445, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairdepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/modernairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 1) }
+#32 #ez alternative_sprites(spr445, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/modernairdepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/modernairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 4) }
 base_graphics spr447(447, "../graphics/stations/general/64/pygen/oldairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 1) }
+#ez alternative_sprites(spr447, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/oldairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 4) }
+#32 alternative_sprites(spr447, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/oldairdepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/oldairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 1) }
+#32 #ez alternative_sprites(spr447, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/oldairdepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/oldairdepots_toyland_regions_8bpp.png") { template_modernairport_depot_core(0, 0, 4) }
 
 //449-460 radar
 base_graphics spr449(449, "../graphics/effects/64/airport_radar_8bpp.png") {
@@ -23,11 +41,59 @@ base_graphics spr449(449, "../graphics/effects/64/airport_radar_8bpp.png") {
     template_animation_frame(40, 40, -20, -29, 10, 1)
     template_animation_frame(40, 40, -20, -29, 11, 1)
 }
+#ez alternative_sprites(spr449, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/airport_radar_8bpp.png") {
+#ez     template_animation_frame(40, 40, -20, -29, 0, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 1, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 2, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 3, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 4, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 5, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 6, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 7, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 8, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 9, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 10, 4)
+#ez     template_animation_frame(40, 40, -20, -29, 11, 4)
+#ez }
+#32 alternative_sprites(spr449, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/airport_radar_bt32bpp.png") {
+#32     template_animation_frame(40, 40, -20, -29, 0, 1)
+#32     template_animation_frame(40, 40, -20, -29, 1, 1)
+#32     template_animation_frame(40, 40, -20, -29, 2, 1)
+#32     template_animation_frame(40, 40, -20, -29, 3, 1)
+#32     template_animation_frame(40, 40, -20, -29, 4, 1)
+#32     template_animation_frame(40, 40, -20, -29, 5, 1)
+#32     template_animation_frame(40, 40, -20, -29, 6, 1)
+#32     template_animation_frame(40, 40, -20, -29, 7, 1)
+#32     template_animation_frame(40, 40, -20, -29, 8, 1)
+#32     template_animation_frame(40, 40, -20, -29, 9, 1)
+#32     template_animation_frame(40, 40, -20, -29, 10, 1)
+#32     template_animation_frame(40, 40, -20, -29, 11, 1)
+#32 }
+#32 #ez alternative_sprites(spr449, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/airport_radar_bt32bpp.png") {
+#32 #ez     template_animation_frame(40, 40, -20, -29, 0, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 1, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 2, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 3, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 4, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 5, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 6, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 7, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 8, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 9, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 10, 4)
+#32 #ez     template_animation_frame(40, 40, -20, -29, 11, 4)
+#32 #ez }
 
 //461-471 (remaining) old airport
 // TODO: Fix build of toyland-specific tiles
 base_graphics spr461(461, "../graphics/stations/general/64/pygen/oldairport_multitile_combo_tiles_8bpp.png") { template_airport_old_buildingtiles(0, 0, 1) }
+#ez alternative_sprites(spr461, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/oldairport_multitile_combo_tiles_8bpp.png") { template_airport_old_buildingtiles(0, 0, 4) }
+#32 alternative_sprites(spr461, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/oldairport_multitile_combo_tiles_rm32bpp.png", "../graphics/stations/general/64/pygen/oldairport_multitile_combo_tiles_8bpp.png") { template_airport_old_buildingtiles(0, 0, 1) }
+#32 #ez alternative_sprites(spr461, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/oldairport_multitile_combo_tiles_rm32bpp.png", "../graphics/stations/general/256/pygen/oldairport_multitile_combo_tiles_8bpp.png") { template_airport_old_buildingtiles(0, 0, 4) }
 base_graphics spr465(465, "../graphics/infrastructure/64/pygen/airport_old_toyland_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+#ez alternative_sprites(spr465, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
+#32 alternative_sprites(spr465, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/airport_old_toyland_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/airport_old_toyland_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 1) }
+#32 #ez alternative_sprites(spr465, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/airport_old_toyland_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/airport_old_toyland_grass_8bpp.png") { template_airport_old_groundtiles(0, 0, 4) }
 
 //472-745 windsock
 base_graphics spr472(472, "../graphics/effects/64/airport_windsock_8bpp.png") {
@@ -36,3 +102,21 @@ base_graphics spr472(472, "../graphics/effects/64/airport_windsock_8bpp.png") {
     template_animation_frame(32, 32, -5, -29, 2, 1)
     template_animation_frame(32, 32, -5, -29, 3, 1)
 }
+#ez alternative_sprites(spr472, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/airport_windsock_8bpp.png") {
+#ez     template_animation_frame(32, 32, -5, -29, 0, 4)
+#ez     template_animation_frame(32, 32, -5, -29, 1, 4)
+#ez     template_animation_frame(32, 32, -5, -29, 2, 4)
+#ez     template_animation_frame(32, 32, -5, -29, 3, 4)
+#ez }
+#32 alternative_sprites(spr472, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/airport_windsock_rm32bpp.png", "../graphics/effects/64/airport_windsock_8bpp.png") {
+#32     template_animation_frame(32, 32, -5, -29, 0, 1)
+#32     template_animation_frame(32, 32, -5, -29, 1, 1)
+#32     template_animation_frame(32, 32, -5, -29, 2, 1)
+#32     template_animation_frame(32, 32, -5, -29, 3, 1)
+#32 }
+#32 #ez alternative_sprites(spr472, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/airport_windsock_rm32bpp.png", "../graphics/effects/256/airport_windsock_8bpp.png") {
+#32 #ez     template_animation_frame(32, 32, -5, -29, 0, 4)
+#32 #ez     template_animation_frame(32, 32, -5, -29, 1, 4)
+#32 #ez     template_animation_frame(32, 32, -5, -29, 2, 4)
+#32 #ez     template_animation_frame(32, 32, -5, -29, 3, 4)
+#32 #ez }

@@ -27,27 +27,57 @@ base_graphics spr270(270, "../graphics/towns/toyland/64/company_statue_8bpp.png"
 
 //271-286 signals
 base_graphics spr271(271, "../graphics/signals/64/base_8bpp.png") { template_signals_base(1, 0) }
+#ez alternative_sprites(spr271, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/signals/256/base_8bpp.png") { template_signals_base(4, 0) }
+#32 alternative_sprites(spr271, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/signals/64/base_bt32bpp.png") { template_signals_base(1, 0) }
+#32 #ez alternative_sprites(spr271, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/signals/256/base_bt32bpp.png") { template_signals_base(4, 0) }
 
 //287-310 bunch'o'levelcrossings
 //287-290 level crossing rail toyland grass
 base_graphics spr287(287, "../graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 1) }
+#ez alternative_sprites(spr287, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_rail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 4) }
+#32 alternative_sprites(spr287, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 1) }
+#32 #ez alternative_sprites(spr287, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_rail_toyland_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/levelcrossing_road_rail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 4) }
 //290-294 level crossing rail city
 base_graphics spr291(291, "../graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 1) }
+#ez alternative_sprites(spr291, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_rail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 4) }
+#32 alternative_sprites(spr291, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/64/pygen/levelcrossing_road_rail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 1) }
+#32 #ez alternative_sprites(spr291, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_rail_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/256/pygen/levelcrossing_road_rail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 4) }
 //295-298 level crossing monorail toyland grass
 base_graphics spr295(295, "../graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 1) }
+#ez alternative_sprites(spr295, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_monorail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 4) }
+#32 alternative_sprites(spr295, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 1) }
+#32 #ez alternative_sprites(spr295, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_monorail_toyland_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/levelcrossing_road_monorail_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 4) }
 //299-302 level crossing monorail city
 base_graphics spr299(299, "../graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 1) }
+#ez alternative_sprites(spr299, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_monorail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 4) }
+#32 alternative_sprites(spr299, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/64/pygen/levelcrossing_road_monorail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 1) }
+#32 #ez alternative_sprites(spr299, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_monorail_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/256/pygen/levelcrossing_road_monorail_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 4) }
 //303-306 level crossing maglev toyland grass
 base_graphics spr303(303, "../graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 1) }
+#ez alternative_sprites(spr303, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_maglev_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 4) }
+#32 alternative_sprites(spr303, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 1) }
+#32 #ez alternative_sprites(spr303, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_maglev_toyland_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/levelcrossing_road_maglev_toyland_grass_8bpp.png") { template_railcrossing(0, 0, 4) }
 //307-310 level crossing maglev city
 base_graphics spr307(307, "../graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 1) }
+#ez alternative_sprites(spr307, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_maglev_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 4) }
+#32 alternative_sprites(spr307, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/64/pygen/levelcrossing_road_maglev_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 1) }
+#32 #ez alternative_sprites(spr307, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/levelcrossing_road_maglev_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/256/pygen/levelcrossing_road_maglev_toyland_concrete_8bpp.png") { template_railcrossing(0, 0, 4) }
 
 //311-316 rail depot
 base_graphics spr311(311, "../graphics/stations/general/64/pygen/raildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#ez alternative_sprites(spr311, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/raildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
+#32 alternative_sprites(spr311, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/raildepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/raildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#32 #ez alternative_sprites(spr311, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/raildepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/raildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
 //317-322 monorail depot
 base_graphics spr317(317, "../graphics/stations/general/64/pygen/monoraildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#ez alternative_sprites(spr317, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/monoraildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
+#32 alternative_sprites(spr317, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/monoraildepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/monoraildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#32 #ez alternative_sprites(spr317, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/monoraildepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/monoraildepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
 //323-328 maglev depot
 base_graphics spr323(323, "../graphics/stations/general/64/pygen/maglevdepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#ez alternative_sprites(spr323, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/maglevdepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
+#32 alternative_sprites(spr323, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/maglevdepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/64/pygen/maglevdepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 1) }
+#32 #ez alternative_sprites(spr323, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/maglevdepots_toyland_regions_rm32bpp.png", "../graphics/stations/general/256/pygen/maglevdepots_toyland_regions_8bpp.png") { template_rail_depot(0, 0, 4) }
 
 //329-340 rail build cursors
 base_graphics spr329(329, "../graphics/cursors/1/pygen/default_8bpp.png") {

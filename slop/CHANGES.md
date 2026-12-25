@@ -6,8 +6,10 @@ The exact differences: `git diff $(cat slop/release/UPSTREAM) -- . ':!slop'`.
 - **New images**: `graphics/**/256/`, 4x sprites for what had none. No image of upstream is changed. A few sheets whose upstream
   4x file is unfinished have a second one with `_slop` in its name.
 - `baseset/nml/**/*.pnml`: `#ez` lines that use these images, some for finished 4x art of upstream that only lacked its line.
+- `baseset/nml/extra/extra-param-terrain.pnml`: seven `alternative_sprites` of the other Toyland terrain named the wrong block, so their 4x sprites
+  were never used.
 - `templates/zoom-sensitive.pnml`: templates that passed a fixed zoom now pass on the real one.
-- `graphics/generate_graphics.py`: our sheets in the lists for scale 4.
+- `graphics/generate_graphics.py`: our sheets, and the Toyland versions of the depots, in the lists for scale 4.
 - `baseset/nml/extra/extra-header.pnml`, `baseset/lang/english.lng`: own identifier, name and description of the set.
 - `credits.md`: a section about this fork.
 - `README.md`, `CLAUDE.md`, `.github/`: our own. Upstream's README is in `docs/README-OpenGFX2.md`.

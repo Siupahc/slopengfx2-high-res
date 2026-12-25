@@ -1,9 +1,13 @@
 //134-152 city roads
 base_graphics spr134(134, "../graphics/infrastructure/64/pygen/road_toyland_concrete_8bpp.png") { template_roadtiles(0, 0, 1) }
+#ez alternative_sprites(spr134, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/road_toyland_concrete_8bpp.png") { template_roadtiles(0, 0, 4) }
+#32 #ez alternative_sprites(spr134, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/road_toyland_concrete_rm32bpp.png", "../graphics/infrastructure/256/pygen/road_toyland_concrete_8bpp.png") { template_roadtiles(0, 0, 4) }
 #32 alternative_sprites(spr134, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/road_toyland_concrete_bt32bpp.png") { template_roadtiles(0, 0, 1) }
 
 //153-171 roads
 base_graphics spr153(153, "../graphics/infrastructure/64/pygen/road_toyland_grass_8bpp.png") { template_roadtiles(0, 0, 1) }
+#ez alternative_sprites(spr153, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/infrastructure/256/pygen/road_toyland_grass_8bpp.png") { template_roadtiles(0, 0, 4) }
+#32 #ez alternative_sprites(spr153, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/infrastructure/256/pygen/road_toyland_grass_rm32bpp.png", "../graphics/infrastructure/256/pygen/road_toyland_grass_8bpp.png") { template_roadtiles(0, 0, 4) }
 #32 alternative_sprites(spr153, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/infrastructure/64/pygen/road_toyland_grass_rm32bpp.png", "../graphics/infrastructure/64/pygen/road_toyland_grass_8bpp.png") { template_roadtiles(0, 0, 1) }
 
 //172-173 streetlights

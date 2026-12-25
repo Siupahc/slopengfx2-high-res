@@ -7,3 +7,5 @@ Versions of this fork. The changes of OpenGFX2 itself are in [CHANGELOG.md](../C
 - First version, based on OpenGFX2 `bbaa47c` (0.9 and newer translations)
 - AI-made 4x sprites for everything that lacked them outside Toyland and the user interface: lorries, buses, engines, ships,
   aircraft, airports, houses, industries, headquarters, signals, depots, docks, locks, road works, disasters
+- Toyland: its trees, and its stations, depots, docks, roads, airports and signals, which are repainted versions of the other climates. Its vehicles,
+  houses and industries are still 1x

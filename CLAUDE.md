@@ -64,7 +64,9 @@ includes climate and parameter variants:
 | Smoke, explosions | 59 | 0 | 28 | 31 (now all done, but 2 icons) |
 | Bridges | 300 | 48 | 236 | 16 (now all done) |
 
-Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
+Not in the table, and out of scope for now: user interface (950 without 4x, though most of its icons exist at 2x) and what is left of Toyland.
+Toyland's stations, depots, docks, road stops, roads, airports and signal posts are repainted by upstream's generator from the shapes of the other climates, so
+they came for free: `toyland_lines.py BUILD_DIR` only adds the lines. Vehicles, houses and industries of Toyland have to be drawn.
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
 **Outside Toyland and the user interface, nothing is left** (2026-12-25). `coverage_blocks.py` names every block without 4x: only icons, cursors,
@@ -247,7 +249,10 @@ Order of the scripts, a few minutes in all: `make_houses.py`, `make_bases.py`, `
 - A finished sheet is not a finished sprite. Three checks found what the boards did not show: `find_missing.py` (parts the 1x has and we
   lack), `coverage.py` (a missing `#ez` line), and in WSL `check_frames.py ~/slopengfx2/work` (white frame inside a cell).
 - Upstream's tropical statue template passed a fixed 1 as zoom; fixed, since it only matters at 4x.
-- Not seen in the running game yet: oil rig, arctic bank, lumber mill, water supply. Industries get no snow, as in the 1x.
+- Industries get no snow, as in the 1x.
+- Every 1x cell has an `_overlayshading`: paint a round thing in the darkest tone and let the overlay light it, or it gets its light twice (legs of the oil rig).
+- Compare with the reference at the same place in the game, piece by piece. That is how the closed moon pool of the oil rig, a pipe drawn over its leg and
+  yellow instead of red flowers at the shopping centre came to light, long after the boards had looked fine.
 - Big buildings need their 1x `_tilemask` redrawn (`enlarge_tilemask.py`), not multiplied by 4: a tile is 127 rows high, not 128.
 
 - Roofs (reworked after that review): `House.texture` lays a skin over a slope through the overlay: `tin` (corrugation every 4 pixels, joints
@@ -287,7 +292,7 @@ The only trees upstream has not at 4x: 9 shapes, 7 stages, in three sheets (comp
 - Three styles of bridge legs are cut out of upstream's 4x bridges; the round copper one is drawn.
 - Additions: signal box door, blind arch at the back of the tram depot, legs of its transformer, joints between panels, a real bulldozer.
 - Fighter, Skyranger and helicopter overlap the 1x by only 0.68: these 1x sprites are hard to read, so their shapes are partly guesses.
-- Not seen in the running game: tram depot (the original vehicles have no trams) and all disaster vehicles.
+- All seen in the running game on 2026-12-26, but the jet that attacks the big UFO.
 
 ## Releases
 
@@ -295,7 +300,8 @@ Everything is in `slop/release/`:
 
 - `identity.py`: name, `shortname` (`SLOP`), texts. `package.py` makes our own `.obg` from it; the package of upstream's makefile still says
   OpenGFX2, so never publish that one. The GRF id of the extra file is `FF SLP`. `VERSION` holds the version.
-- `build.sh` builds and packages, here and on GitHub. `cache.py save|restore` moves the generated images between machines: with them a
+- `build.sh` builds and packages, here and on GitHub. It asks the makefile whether the High Def build is 32bpp or 8bpp: upstream's branch
+  `high-def-is-8bpp` changes that. `cache.py save|restore` moves the generated images between machines: with them a
   fresh clone builds in a minute instead of hours. On GitHub they are in the draft release `build-cache`.
 - `sync_upstream.py [REF] [--report FILE]` takes in upstream's news. Ends with 0 when done, 10 when nothing is new, 3 when a person has to look. A side
   branch as REF is a rehearsal: `upstream/4x-lorries-2` (Zephyris' own second generation lorries, not merged yet) is a good one.
@@ -363,7 +369,11 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 - `FLEET=13 TREES=2` plants trees everywhere, also with `CLIMATE=toyland`. `PARAMS="0 0 ..."` sets the parameters of the set (number 22, counted from 0,
   is the arctic trees: 3 gives Toyland trees, `SNOW=100` their snowy version).
 - `FLEET=16` builds a waterside (locks, docks, aqueduct, buoy, tunnels, waypoints, all depots but trams; temperate and arctic; on a tropical map a town is in
-  the way), `FLEET=17 TOWN=100` road works. `DISASTERS=1` switches disasters on, untested.
+  the way), `FLEET=17 TOWN=100` road works.
+- `FLEET=18 NEWGRF=~/slopengfx2/keep/ogfx2_trams.grf` tram depots (`make newgrf/ogfx2_trams.grf` builds that file). `SEA=1` floods the map, for the oil rig.
+  `DESERT=0..100` for the tropical climate (0 for rainforest), `ONLY=1` builds just industry number `INDUSTRY`.
+- `DISASTERS=3 FLEET=13` shows a disaster: `disasters.py` sets the countdown in the save to one day and moves the view to the vehicle. `DICE=n` for others. Years:
+  1935 zeppelin, 1945 small UFO, 1985 fighter (`INDUSTRY=8`), 1995 helicopter (`INDUSTRY=6`), 2020 big UFO (`FLEET=5`), 1950 and 1990 submarines (`SEA=1`).
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 
 Results so far are in `slop/docs/results/`.

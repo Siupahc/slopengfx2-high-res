@@ -816,12 +816,17 @@ def mall(stage):
             on = front & (np.abs(p - a) < .55) & (q > 17)
             out[on] = np.where(p[on] > a, MATS["roof"][T], MATS["roof"][L])
         second = np.sort(np.stack([8.5 + .36 * (q - 3), 8.5 + .62 * (p - 3), 8.5 + .47 * (61.5 - q), 8.5 + 1.05 * (61.5 - p)]), 0)
-        hip = (second[1] - second[0] < .36) & ~side
+        # The ridges: a beam as wide as one pixel at 1x, also along the outer edges on the left, where the roof ends in the sky.
+        gap = second[1] - second[0]
+        hip = (gap < .62) & ~side
         out[hip] = MATS["roof"][T]
-        out[hip & (second[1] - second[0] < .15)] = MATS["roof"][L]
+        out[hip & (gap < .22)] = MATS["roof"][L]
         edge = front & (q < 3.6) | right & (p < 3.6) | front & (q < 17.5) & (q >= 17) & (p > 23) & (p < 41)
         out[edge] = w[R]
-        out[side] = MATS["roof"][R]
+        out[side] = MATS["roof"][T]
+        near = 8.5 + 1.05 * (61.5 - p) - z  # the far left slope is seen edge on, so its ridge needs more width on this side
+        out[(near < 1.7) & ~side] = MATS["roof"][T]
+        out[(near < 1.7) & (near > 1.2) & ~side] = MATS["roof"][L]
         out[~there] = -1
         return out
     c.surface(3, 61.5, 3, 61.5, height, cover, fine=.1)
@@ -846,12 +851,20 @@ def mall(stage):
         n = rng.integers(0, 6, c.px.shape)
         clump = np.kron(rng.integers(0, 5, (c.h // 3 + 1, c.w // 3 + 1)), np.ones((3, 3), int))[:c.h, :c.w]
         greens = np.array([(36, 66, 14), (45, 82, 19), (52, 90, 26), (62, 104, 32), (45, 82, 19)])[np.where(n > 1, clump, n)]
-        flowers = np.kron(rng.integers(0, 14, (c.h // 2 + 1, c.w // 2 + 1)), np.ones((2, 2), int))[:c.h, :c.w]
-        for k, rgb in enumerate(((200, 40, 40), (228, 200, 60))):
-            greens[flowers == k] = rgb
         inside &= c.code == 0
         c.over[inside] = np.dstack([greens, np.full(inside.shape, 255)])[inside]
+        # Red flowers where the 1x has them: a blossom and a smaller one beside it.
+        for x, y in FLOWERS:
+            for dx, dy, size in ((0, 0, 3), (4, 2, 2)):
+                spot = (c.px >= x * 4 + dx) & (c.px < x * 4 + dx + size) & (c.py >= y * 4 + dy) & (c.py < y * 4 + dy + size)
+                c.over[spot & inside] = (212, 0, 0, 255)
+                c.over[spot & inside & ((c.px > x * 4 + dx) & (c.py < y * 4 + dy + size - 1))] = (252, 0, 0, 255)
     return c
+
+
+# Those of the left bed are moved a little: our front wing hides more of it.
+FLOWERS = [(81, 58), (83, 58), (88, 59), (90, 60), (85, 61), (88, 61), (94, 61), (86, 62), (95, 62), (92, 63), (89, 64), (89, 66),
+           (43, 63), (39, 65), (42, 66), (35, 67), (38, 68), (41, 69)]
 
 
 def floodlight(c, p, q, z0, z1, lamps):

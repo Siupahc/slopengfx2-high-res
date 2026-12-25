@@ -20,12 +20,13 @@ def main():
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "dist"
     out.mkdir(parents=True, exist_ok=True)
     built = root / "baseset"
+    zoom = "32ez" if (built / "ogfx21_base_32ez.grf").exists() else "8ez"  # see build.sh
     lines = ["[metadata]", f"name        = {NAME}", f"shortname   = {SHORTNAME}", f"version     = {number()}", "palette     = DOS",
-             "blitter     = 32bpp", f"url         = {URL}"]
+             f"blitter     = {zoom[:-2]}bpp", f"url         = {URL}"]
     lines += [f"description{'.' + lang if lang else ''} = {text} [{VERSION}]" for lang, text in DESCRIPTION.items()]
     lines += ["", "[files]"] + [f"{kind} = slop2_{kind}.grf" for kind in PARTS] + ["", "[md5s]"]
     for kind, name in PARTS.items():
-        md5 = (built / f"{name}_32ez.md5").read_text().split()[0]
+        md5 = (built / f"{name}_{zoom}.md5").read_text().split()[0]
         assert re.fullmatch("[0-9a-f]{32}", md5), md5
         lines.append(f"slop2_{kind}.grf = {md5}")
     lines += ["", "[origin]", f"default = Download it from {URL}/releases", ""]
@@ -35,7 +36,7 @@ def main():
     pack = out / f"{top}.tar"
     files = {out / "slopengfx2.obg": "slopengfx2.obg", root / "README.md": "readme.txt", root / "LICENSE": "license.txt",
              root / "slop/CHANGELOG.md": "changelog.txt", root / "credits.md": "credits.txt",
-             **{built / f"{name}_32ez.grf": f"slop2_{kind}.grf" for kind, name in PARTS.items()}}
+             **{built / f"{name}_{zoom}.grf": f"slop2_{kind}.grf" for kind, name in PARTS.items()}}
     with tarfile.open(pack, "w", format=tarfile.USTAR_FORMAT) as tar:
         for source, name in files.items():
             info = tar.gettarinfo(source, f"{top}/{name}")

@@ -46,8 +46,8 @@ Sprites at 4x zoom, counted once each:
 | Depots, docks, canals and bridges | 1563 | 145 | 68 |
 | Terrain and water | 4081 | 4 | 0 |
 | User interface | 104 | 0 | 805 |
-| Toyland | 1922 | 182 | 730 |
-| **All** | **9079** | **2197** | **1607** |
+| Toyland | 2046 | 215 | 573 |
+| **All** | **9203** | **2230** | **1450** |
 <!-- /counts -->
 
 "Still 1x" are nearly all icons of the user interface and the Toyland climate, which are out of scope for now, plus a few empty sprites.

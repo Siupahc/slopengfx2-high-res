@@ -11,3 +11,6 @@ base_graphics spr77(77, "../graphics/terrain/64/pygen/toyland_grass_gridline_sho
 
 //85 unused buoy
 base_graphics spr85(85, "../graphics/terrain/64/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 1) }
+#ez alternative_sprites(spr85, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 4) }
+#32 alternative_sprites(spr85, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/terrain/64/universal_bouy_rm32bpp.png", "../graphics/terrain/64/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 1) }
+#32 #ez alternative_sprites(spr85, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/terrain/256/universal_bouy_rm32bpp.png", "../graphics/terrain/256/universal_bouy_8bpp.png") { template_flattile_single(0, 0, 4) }

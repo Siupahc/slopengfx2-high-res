@@ -629,14 +629,16 @@ def rig(stage):
     legs = [(58.5, 106), (25, 123.5), (106, 130), (74, 146.5)]
     for k in ((0, 1), (2, 3)):
         (xa, ya), (xb, yb) = legs[k[0]], legs[k[1]]
-        a, b = c.see(xa, ya - 7.75, -15), c.see(xb, yb - 6.5, -15)
+        # The pipe ends inside the leg in front, not on it.
+        a, b = c.see(xa, ya - 7.75, -15), c.see(xb + 8.5, yb - 6.5 - 4.25, -15)
         c.pipe([a, b], 2.6, "metal", split=.85)
+        c.code[c.code == MATS["metal"][R]] = MATS["metal"][L]  # the overlay of the 1x brings the light
         c.pipe([(a[0], a[1], a[2] + 1.6), (b[0], b[1], b[2] + 1.6)], .3, "metal", split=-2)
     for x, y in legs:
         p, q = c.on(x, y, -26)
         f = Wall("metal").r(-99, 99, -14, -13.75, "metal", R).r(-99, 99, -7, -6.75, "metal", R)
-        c.round(p, q, 8, -26, 0, f, None, ramp=(.7, None)).hole(p, q, 8, 0, "metal", R)
-        c.round(p, q, 8.75, -13, -10, "metal", None, ramp=(.7, None)).ring(p, q, 8.75, -10, "metal", R, .75, back=False)
+        c.round(p, q, 8, -26, 0, f, None, ramp=(2, None)).hole(p, q, 8, 0, "metal", L)
+        c.round(p, q, 8.75, -13, -10, "metal", None, ramp=(2, None)).ring(p, q, 8.75, -10, "metal", R, .75, back=False)
         # Rungs and the mark of the water line.
         x0 = x + 3
         run = (np.abs((c.px + .5) / 4 - x0) < .75) & (c.code == MATS["metal"][L]) & ((c.py // 3) % 2 == 0) & (c.py > (y - 9) * 4)
@@ -662,8 +664,8 @@ def rig(stage):
     bay = (-14, 0, 32, 52)
     c.b(0, 50, 0, 32, 0, 10.5, deck, deck, None).b(0, 1, 52, 64, 0, 10.5, None, deck, None)
     pit = (-12, 2.5, 34, 47)
-    c.wall(*c.at(pit[1] * 4, pit[2] * 4), *c.at(pit[1] * 4, pit[3] * 4), 0, 42, Wall("main").r(0, 99, 9.75, 10.5, "main", T).r(0, 99, 5, 5.25, "main", L), R)
-    c.wall(*c.at(pit[1] * 4, pit[3] * 4), *c.at(pit[0] * 4, pit[3] * 4), 0, 42, Wall("main").r(0, 99, 9.75, 10.5, "main", T).r(0, 99, 5, 5.25, "main", R), L, "back")
+    c.wall(*c.at(pit[1] * 4, pit[2] * 4), *c.at(pit[1] * 4, pit[3] * 4), 13, 42, Wall("main").r(0, 99, 9.75, 10.5, "main", T).r(0, 99, 6.5, 6.75, "main", L), R)
+    c.wall(*c.at(pit[1] * 4, pit[3] * 4), *c.at(pit[0] * 4, pit[3] * 4), 13, 42, Wall("main").r(0, 99, 9.75, 10.5, "main", T).r(0, 99, 6.5, 6.75, "main", R), L, "back")
     c.b(*bay, 0, 10.5, deck, deck, None)
     plates = MATS["roof"][T]
 

@@ -192,7 +192,8 @@ def webp(path, a):
 
 
 def main():
-    table, count = everything(), collections.defaultdict(collections.Counter)
+    # Toyland comes last: what it shares with the other climates belongs to them.
+    table, count = sorted(everything(), key=lambda x: group(x[0]) == 1), collections.defaultdict(collections.Counter)
     seen, shown, blocks = set(), set(), collections.defaultdict(list)
     for b, who in table:
         g = group(b)
@@ -203,7 +204,7 @@ def main():
         if who == "slop":
             blocks[g].append(b)
     keep, index = set(), []
-    for g, (title, name, _) in enumerate(GROUPS):
+    for g, (title, name, _) in sorted(enumerate(GROUPS), key=lambda x: x[0] == 1):
         if not blocks[g]:
             continue
         name = name or title.lower().replace(" ", "-")

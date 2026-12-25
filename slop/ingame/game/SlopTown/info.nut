@@ -10,6 +10,7 @@ class SlopTown extends GSInfo {
 	function GetSettings() {
 		AddSetting({name = "houses", description = "How often the city grows, 0 for no city", default_value = 0, min_value = 0, max_value = 1000, flags = GSInfo.CONFIG_NONE});
 		AddSetting({name = "industries", description = "First type of industry to build, 0 for none", default_value = 0, min_value = 0, max_value = 100, flags = GSInfo.CONFIG_NONE});
+		AddSetting({name = "only", description = "1 to build that type only", default_value = 0, min_value = 0, max_value = 1, flags = GSInfo.CONFIG_NONE});
 	}
 }
 RegisterGS(SlopTown());

@@ -4,7 +4,6 @@ Each page shows the original 1x sprite above and our 4x sprite below. All pages 
 
 | Category | Sprites |
 |---|---|
-| [Toyland](toyland.md) | 182 |
 | [Lorries, buses and trams](road-vehicles.md) | 616 |
 | [Trains](trains.md) | 200 |
 | [Ships](ships.md) | 32 |
@@ -16,3 +15,4 @@ Each page shows the original 1x sprite above and our 4x sprite below. All pages 
 | [Signals](signals.md) | 176 |
 | [Depots, docks, canals and bridges](infrastructure.md) | 145 |
 | [Terrain and water](terrain.md) | 4 |
+| [Toyland](toyland.md) | 215 |

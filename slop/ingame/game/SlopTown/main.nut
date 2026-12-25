@@ -9,7 +9,7 @@ function SlopTown::Industries(first)
 {
 	local types = [];
 	foreach (type, _ in GSIndustryTypeList()) types.append(type);
-	for (local k = 0; k < types.len(); k++) {
+	for (local k = 0; k < (this.GetSetting("only") ? 1 : types.len()); k++) {
 		local n = (first - 1 + k) % types.len() + 1, type = types[n - 1];
 		local best = null;
 		for (local d = 0; d < 10 && best == null; d++) {
@@ -25,7 +25,6 @@ function SlopTown::Industries(first)
 function SlopTown::Start()
 {
 	local first = this.GetSetting("industries");
-	if (first > 0) this.Industries(first);
 	local size = this.GetSetting("houses");
 	if (size > 0) {
 		foreach (name, _ in GSTown) if (name.find("House") != null || name.find("Town") != null) GSLog.Info(name);
@@ -36,5 +35,6 @@ function SlopTown::Start()
 			GSLog.Info("houses: " + GSTown.GetHouseCount(t));
 		}
 	}
+	if (first > 0) this.Industries(first);  // after the town: banks want a large one
 	while (true) this.Sleep(1000);
 }

@@ -10,6 +10,7 @@ class SlopYard extends AIController {
 	function Signals(at);
 	function Waterside(at);
 	function RoadWorks();
+	function Trams(at);
 }
 
 /* One of every model of a generation (1 to 3), or every bus (4). Without orders they just drive around. */
@@ -236,6 +237,40 @@ function SlopYard::RoadWorks()
 	}
 }
 
+/* Fleet 18: tram depots in all four directions round a small ring, with trams on it. Needs a NewGRF with trams. */
+function SlopYard::Trams(at)
+{
+	local type = null;
+	foreach (r, _ in AIRoadTypeList(AIRoad.ROADTRAMTYPES_TRAM)) type = r;
+	if (type == null) { AILog.Error("no trams"); return; }
+	AIRoad.SetCurrentRoadType(type);
+	local ring = [[0, 0], [5, 0], [5, 5], [0, 5]];
+	for (local i = 0; i < 4; i++) {
+		local a = ring[i], b = ring[(i + 1) % 4];
+		if (!AIRoad.BuildRoad(at(a[0], a[1]), at(b[0], b[1]))) AILog.Info("road: " + AIError.GetLastErrorString());
+	}
+	local depots = [];
+	foreach (d in [[2, 1, 2, 0], [4, 3, 5, 3], [3, 4, 3, 5], [1, 2, 0, 2], [2, -1, 2, 0], [6, 3, 5, 3], [3, 6, 3, 5], [-1, 2, 0, 2]]) {
+		local depot = at(d[0], d[1]), front = at(d[2], d[3]);
+		if (!AIRoad.BuildRoadDepot(depot, front)) AILog.Info("depot: " + AIError.GetLastErrorString());
+		AIRoad.BuildRoad(depot, front);
+		depots.append(depot);
+	}
+	AIRoad.BuildDriveThroughRoadStation(at(4, 0), at(5, 0), AIRoad.ROADVEHTYPE_BUS, AIStation.STATION_NEW);
+	AIRoad.BuildDriveThroughRoadStation(at(1, 5), at(0, 5), AIRoad.ROADVEHTYPE_BUS, AIStation.STATION_NEW);
+	foreach (depot in depots) foreach (e, _ in AIEngineList(AIVehicle.VT_ROAD)) {
+		if (AIEngine.GetRoadType(e) != type) continue;
+		local v = AIVehicle.BuildVehicle(depot, e);
+		if (!AIVehicle.IsValidVehicle(v)) { AILog.Info("tram: " + AIError.GetLastErrorString()); break; }
+		AIOrder.AppendOrder(v, at(4, 0), AIOrder.OF_NONE);
+		AIOrder.AppendOrder(v, at(1, 5), AIOrder.OF_NONE);
+		AIVehicle.StartStopVehicle(v);
+		break;
+	}
+	AILog.Info("trams ready");
+	while (true) this.Sleep(1000);
+}
+
 function SlopYard::Start()
 {
 	AICompany.SetPrimaryLiveryColour(AICompany.LS_DEFAULT, this.GetSetting("colour"));
@@ -249,6 +284,7 @@ function SlopYard::Start()
 	if (this.GetSetting("fleet") == 17) this.RoadWorks();
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
 	if (this.GetSetting("fleet") == 16) this.Waterside(at);
+	if (this.GetSetting("fleet") == 18) this.Trams(at);
 	if (this.GetSetting("fleet") == 8) this.Ships(at);
 	if (this.GetSetting("fleet") == 9) this.Planes(at);
 	if (this.GetSetting("fleet") >= 14) this.Signals(at);
