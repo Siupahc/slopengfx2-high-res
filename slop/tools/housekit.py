@@ -321,7 +321,7 @@ class House(Cell):
             c, row, z, code = c[ok], row[ok], z[ok], code[ok]
             front = z >= self.z[row, c]
             self.code[row[front], c[front]], self.z[row[front], c[front]] = code[front], z[front]
-            self.over[row[front], c[front]] = 0
+            self.over[row[front], c[front]], self.marks[row[front], c[front]] = 0, self.mark
             self.tint[row[front], c[front]] = tint(np.full(front.sum(), p / 4), (p + (c[front] + .5 - self.fx)) / 4) if tint else -1
         return self
 

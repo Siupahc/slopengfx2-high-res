@@ -167,6 +167,7 @@ class Cell:
             c, i = columns[ok], row[ok]
             front = z >= self.z[i, c]
             self.code[i[front], c[front]], self.z[i[front], c[front]] = what(p, q[ok])[front], z
+            self.marks[i[front], c[front]] = self.mark
 
     def rim(self, p0, p1, q0, q1, z0, z1, w=4, mat="main"):
         """A parapet: four thin walls, so the inside of the far ones shows."""
@@ -196,7 +197,7 @@ class Cell:
                 for k in range(w):
                     i, j = int(np.floor(y - z)), int(np.floor(x)) + k
                     if 0 <= i < self.h and 0 <= j < self.w and z >= self.z[i, j]:
-                        self.code[i, j], self.z[i, j] = MATS[mat][tone], z
+                        self.code[i, j], self.z[i, j], self.marks[i, j] = MATS[mat][tone], z, self.mark
 
     def result(self):
         code = self.code

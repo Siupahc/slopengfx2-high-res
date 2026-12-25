@@ -9,7 +9,7 @@ class SlopYard extends AIInfo {
 	function GetAPIVersion()  { return "15"; }
 	function GetSettings() {
 		AddSetting({name = "colour", description = "Company colour", default_value = 0, min_value = 0, max_value = 15, flags = CONFIG_NONE});
-		AddSetting({name = "fleet", description = "0 coal lorries, 1-3 one lorry generation, 4 buses, 5 rail, 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 to 12 airports, 13 nothing, 14 and 15 signals", default_value = 0, min_value = 0, max_value = 15, flags = CONFIG_NONE});
+		AddSetting({name = "fleet", description = "0 coal lorries, 1-3 one lorry generation, 4 buses, 5 rail, 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 to 12 airports, 13 nothing, 14 and 15 signals, 16 waterside, 17 road works", default_value = 0, min_value = 0, max_value = 17, flags = CONFIG_NONE});
 	}
 }
 RegisterAI(SlopYard());

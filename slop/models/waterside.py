@@ -141,7 +141,7 @@ def wall(kind, top, low=None, end=None, light=False, water=False):
         far = end == "far"
         if far:
             rail(c, (31.5, .25), (31.5, 5.75), top, first=0)
-        rail(c, (0, q), (32 if kind == "near" else 26, q) if not (kind == "far" and far) else (31.5, q), z, first=first)
+        rail(c, (0, q), (31.5 if kind == "far" and far else 32, q), z, first=first)
         c.b(s0, s0 + 2.75, q - .1, q + .15, z + .75, z + 2.5, sign, "wood", "wood")
         if end == "near":
             rail(c, (.25, .25), (.25, 5.75), top, first=0)

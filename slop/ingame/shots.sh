@@ -6,6 +6,8 @@
 # TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOW=100 puts it in the snow of the arctic climate.
 # INDUSTRY=1 builds one industry of every kind instead, from that number on (FLEET=13); WARM=0 also shows how they are built.
 # FLEET=14 or 15 shows all kinds of signals from two sides, SEMAPHORES=1 as semaphores. SIDE=left gives the British ones, right the German ones.
+# FLEET=16 shows locks, docks, an aqueduct, tunnels and depots on two plateaus (year 2060 for all kinds of track), FLEET=17 TOWN=100 road works.
+# DISASTERS=1 lets them happen.
 # TREES=2 plants trees all over the map (FLEET=13 leaves it empty otherwise); CLIMATE=toyland works too.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
@@ -44,6 +46,7 @@ show_track_reservation = false
 participate_survey = no
 [difficulty]
 max_no_competitors = 1
+disasters = $([ -n "${DISASTERS:-}" ] && echo true || echo false)
 competitors_interval = 0
 number_towns = 0
 industry_density = 0

@@ -51,6 +51,7 @@ def buoys():
     for name in ("universal_bouy", "universal_bouyonly"):
         sheet = frame(load(f"terrain/64/{name}_32bpp.png"))
         cell = sheet[4:131, 4:260]
+        cell[...] = BLANK  # the game reads three rows more than the 1x has, so no white frame there
         if name == "universal_bouy":
             cell[...] = load("terrain/256/universal_watertile_32bpp.png")[4:131, 4:260]
         cell[...] = over(cell, img[:127])
@@ -70,7 +71,7 @@ def detail(tile, s=5.0):
 
 
 def barrier(img, x0, y0, flip):
-    """A trestle 16 pixels (1x) long that climbs to the right: red frame, white and red braces, rubber feet."""
+    """A trestle 16 pixels (1x) long that climbs to the right: red frame and posts, white plates, rubber feet."""
     h, w = img.shape[:2]
     y, x = np.mgrid[0:h, 0:w]
     if flip:
@@ -81,24 +82,23 @@ def barrier(img, x0, y0, flip):
     red = np.array([(128, 0, 0), (160, 0, 0), (196, 0, 0), (224, 0, 0), (252, 0, 0), (252, 52, 52)])
     white = GREY[[7, 9, 11, 13]]
     low = 1 if flip else 0  # this side is turned away from the light
-    k = u % 32
-    # braces: a zigzag between the rails, white up, red down
-    up, down = np.abs(k + (v - 4) * 1.0 - 14) < 3.6, np.abs(k - (v - 4) * 1.0 - 16) < 3.6
-    for where, ramp in ((up, white), (down, red[1:5])):
-        w_ = on & (v >= 4) & (v < 17) & where
-        img[w_] = ramp[2 - low]
-        img[w_ & ~np.roll(w_, 1, 0)] = ramp[3 - low]
-        img[w_ & ~np.roll(w_, -1, 0)] = ramp[0]
+    # as in the 1x: a red post every 6 pixels, a white plate with slanted ends in every bay
+    k = (u - 4) % 24
+    lean = (16 - v) // 4
+    plate = on & (u >= 4) & (v >= 4) & (v < 16) & (k >= lean) & (k < lean + 11)
+    img[plate] = white[2 - low]
+    img[plate & (v < 6)] = white[3 - low]
+    img[plate & (v >= 14)] = white[1 - low]
     for a, b in ((0, 4), (16, 20)):
         rail = on & (v >= a) & (v < b)
         img[rail] = red[3 - low]
         img[on & (v == a)] = red[5 - low]
         img[on & (v == b - 1)] = red[1]
-    for at in (0, 32, 68):
-        post = on & (u >= at) & (u < at + 4) & (v >= 0) & (v < 20)
-        img[post] = red[2 - low]
-        img[post & (u == (at if not flip else at + 3))] = red[4 - low]
-        img[post & (u == (at + 3 if not flip else at))] = red[0]
+    for at, wide in ((0, 4), (20, 7), (44, 7), (67, 5)):
+        post = on & (u >= at) & (u < at + wide) & (v >= 1) & (v < 20)
+        img[post] = red[3 - low]
+        img[post & (u == (at if not flip else at + wide - 1))] = red[4 - low]
+        img[post & (u == (at + wide - 1 if not flip else at))] = red[1 - low]
     foot = on & (v >= 20) & (v < 24) & ((u % 16) < 7)
     img[foot] = GREY[1]
     img[foot & (v == 20)] = GREY[2]
@@ -136,6 +136,7 @@ def roadworks():
     for k, x0 in enumerate((1, 66)):
         small = one[1:32, x0:x0 + 64]
         flip = k == 1
+        sheet[4:131, 4 * x0:4 * x0 + 256] = BLANK
         cell = sheet[4:4 + 124, 4 * x0:4 * x0 + 256]
         tone, brown, x, y = earth(small, crumbs[:124])
         if flip:
@@ -187,7 +188,7 @@ def channel(posts, flip, sea, stone):
         return (cx / 2 - cy + y0 - z) / 2, (cx / 2 + cy - y0 + z) / 2
     edge, top = 2.6, 1.5
     a, b = plane(0)
-    inside = (a >= 0) & (a < 16) & (b >= edge) & (b <= 16 - edge)
+    inside = (a >= -.07) & (a < 16.45) & (b >= edge) & (b <= 16 - edge)
     shift = np.clip(y - int(4 * (y0 - 16)), 0, 126)
     img[inside] = sea[shift, x][inside]
     a1, b1 = plane(top)
@@ -277,11 +278,8 @@ def pier(img, x0, y0, flip):
 def aqueduct():
     one = load("bridges/64/aqueduct_32bpp.png")
     sheet = frame(one)
-    sea = load("terrain/256/universal_watertile_32bpp.png")[4:131, 4:260].copy()
-    dot = np.ones(sea.shape[:2], bool)  # no sparks: they would stand in a row on every tile
-    for c in WATER:
-        dot &= (sea != c).any(-1)
-    sea[dot] = WATER[2]
+    # Like in the 1x, the water is an even mix of the five animated blues: in the game, canals look just like that.
+    sea = np.array(WATER)[np.random.default_rng(39).integers(0, 5, (127, 256))]
     stone = detail(load("terrain/256/general_concretetiles_32bpp.png")[4:131, 4:260])
     rails = [(0, 4, 8), (0, 4, 8), (8, 12, 16), (8, 12, 16), (0, 4, 8, 12, 16), (0, 4, 8, 12, 16)]
     for k, posts in enumerate(rails):
@@ -302,18 +300,6 @@ def aqueduct():
 
 
 # --- legs ---
-def round_leg():
-    """The copper column of the suspension bridge, without the cables that hang on it there."""
-    one, big = load("bridges/64/bridge_suspension_32bpp.png"), load("bridges/256/bridge_suspension_32bpp.png")
-    want = load("bridges/64/extra_legs_32bpp.png")[1 + 258 + 93:1 + 258 + 103, 5:9]
-    on, best = filled(want), None
-    for y in range(one.shape[0] - 10):
-        for x in range(2, one.shape[1] - 6):
-            if (np.abs(one[y:y + 10, x:x + 4] - want).sum(-1)[on] < 12).all():
-                clutter = filled(one[y:y + 10, x - 2:x]).sum() + filled(one[y:y + 10, x + 4:x + 6]).sum()
-                if best is None or clutter < best[0]:
-                    best = clutter, y, x
-    return best, big
 
 
 def legs():

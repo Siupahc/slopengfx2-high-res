@@ -8,6 +8,8 @@ class SlopYard extends AIController {
 	function Ships(at);
 	function Planes(at);
 	function Signals(at);
+	function Waterside(at);
+	function RoadWorks();
 }
 
 /* One of every model of a generation (1 to 3), or every bus (4). Without orders they just drive around. */
@@ -184,6 +186,56 @@ function SlopYard::Signals(at)
 	while (true) this.Sleep(1000);
 }
 
+/* Two plateaus with a valley between them (fleet 16): locks, docks, an aqueduct, ship depots, tunnels in both directions,
+ * a rail waypoint and a depot of every kind of track. */
+function SlopYard::Waterside(at)
+{
+	local say = function (what, ok) { if (!ok) AILog.Info(what + ": " + AIError.GetLastErrorString()); };
+	for (local x = -9; x < 16; x++) for (local y = -6; y < 13; y++) AITile.DemolishTile(at(x, y));
+	foreach (x in [6, -7]) {  // heights belong to the north corners, so the area is one tile larger than the plateau
+		say("raise", AITile.RaiseTile(at(x, -4), AITile.SLOPE_N));
+		say("level", AITile.LevelTiles(at(x, -4), at(x == 6 ? 14 : 0, 4)));
+	}
+	local canal = function (x0, x1, y0, y1) : (at) { for (local x = x0; x <= x1; x++) for (local y = y0; y <= y1; y++) AIMarine.BuildCanal(at(x, y)); };
+	foreach (c in [[5, 0], [0, 0], [8, 4]]) say("lock", AIMarine.BuildLock(at(c[0], c[1])));
+	canal(2, 3, 0, 0); canal(7, 9, 0, 0); canal(-4, -2, 0, 0); canal(8, 8, 1, 2); canal(8, 8, 6, 8);
+	canal(1, 4, -3, -2); canal(10, 12, 5, 8); canal(9, 9, 7, 8);
+	foreach (c in [[5, -2], [0, -2], [11, 4]]) say("dock", AIMarine.BuildDock(at(c[0], c[1]), AIStation.STATION_NEW));
+	say("aqueduct", AIBridge.BuildBridge(AIVehicle.VT_WATER, 0, at(5, 2), at(0, 2)));
+	canal(6, 7, 2, 2); canal(-2, -1, 2, 2);
+	canal(0, 4, 6, 10);
+	say("ship depot", AIMarine.BuildWaterDepot(at(1, 7), at(2, 7)));
+	say("ship depot", AIMarine.BuildWaterDepot(at(4, 8), at(4, 9)));
+	say("buoy", AIMarine.BuildBuoy(at(11, 7)));
+	say("road tunnel", AITunnel.BuildTunnel(AIVehicle.VT_ROAD, at(5, 3)));
+	say("road tunnel", AITunnel.BuildTunnel(AIVehicle.VT_ROAD, at(-6, 4)));
+	local k = 0;
+	foreach (r, _ in AIRailTypeList()) {
+		AIRail.SetCurrentRailType(r);
+		AILog.Info(AIRail.GetName(r));
+		if (k < 3) say("rail tunnel", AITunnel.BuildTunnel(AIVehicle.VT_RAIL, k < 2 ? at(-2 - 2 * k, 4) : at(5, -4)));
+		say("depot", AIRail.BuildRailDepot(at(-7 + 3 * k, 8), at(-6 + 3 * k, 8)));
+		say("depot", AIRail.BuildRailDepot(at(7 + 2 * k, 10), at(7 + 2 * k, 11)));
+		if (k == 0) for (local x = -6; x < 0; x++) AIRail.BuildRail(at(x - 1, 6), at(x, 6), at(x + 1, 6));
+		if (k == 0) for (local x = -5; x < 0; x += 2) say("waypoint", AIRail.BuildRailWaypoint(at(x, 6)));
+		k++;
+	}
+	AILog.Info("waterside ready");
+	while (true) this.Sleep(1000);
+}
+
+/* Fleet 17, with TOWN=100: pay the town to dig up its roads, again and again. */
+function SlopYard::RoadWorks()
+{
+	while (true) {
+		foreach (t, _ in AITownList()) {
+			AITown.PerformTownAction(t, AITown.TOWN_ACTION_BUILD_STATUE);
+			if (!AITown.PerformTownAction(t, AITown.TOWN_ACTION_ROAD_REBUILD)) AILog.Info("road works: " + AIError.GetLastErrorString());
+		}
+		this.Sleep(500);
+	}
+}
+
 function SlopYard::Start()
 {
 	AICompany.SetPrimaryLiveryColour(AICompany.LS_DEFAULT, this.GetSetting("colour"));
@@ -194,7 +246,9 @@ function SlopYard::Start()
 	local road = function (a, b) { if (!AIRoad.BuildRoad(a, b)) AILog.Info("road: " + AIError.GetLastErrorString()); };
 
 	if (this.GetSetting("fleet") == 13) while (true) this.Sleep(1000);  // the city is made by the game script
+	if (this.GetSetting("fleet") == 17) this.RoadWorks();
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
+	if (this.GetSetting("fleet") == 16) this.Waterside(at);
 	if (this.GetSetting("fleet") == 8) this.Ships(at);
 	if (this.GetSetting("fleet") == 9) this.Planes(at);
 	if (this.GetSetting("fleet") >= 14) this.Signals(at);

@@ -121,7 +121,7 @@ def ship(front):
             panel(p)
         side.r(0, 99, 16, 16.25, "base")
         # The far wall: its inner side is what stands behind a ship.
-        c.mark = 2
+        c.mark = 2 if front else 1
         c.b(0, 32, 31, 32, 0, 16, concrete(), None, None)
         c.mark = 1
         c.b(0, 32, 31, 32, 16, 17, "main")
