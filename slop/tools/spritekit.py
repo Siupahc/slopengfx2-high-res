@@ -230,12 +230,12 @@ def stroke_field(h, w, axis, seed):
 
 
 def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, strokes=0.6, outline=0.9, edge=0.7, ao=1.0,
-           guide=None, follow=0.7, lift=0.0):
+           guide=None, follow=0.7, lift=0.0, long_roof=False):
     """Returns (rgb uint8 image, mask) at zoom times the 1x cell size.
 
     guide is the 1x sprite (RGB array of the cell). The light and shade of each 1x pixel then pulls the 4x
     pixels it covers towards it, by the share follow. Shapes and fine detail stay those of the model.
-    lift makes company colour lighter by that many steps.
+    lift makes company colour lighter by that many steps. long_roof lays the strokes of a roof along the vehicle.
 
     There is no random grain. Upstream's surfaces are flat bands of colour broken up by short strokes that
     follow the panel, with clean one pixel lines along creases. So paint returns lines apart from shade.
@@ -324,6 +324,9 @@ def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, strokes=0.6, outline=
     v += lift * (best == RAMP_IDS.index("cc"))
     # Along the vehicle on its sides, across it on roof, front and back.
     flank = np.bincount(pix, np.abs(n[:, 1]) > .6, w * h) / samples > .5
+    if long_roof:
+        roof = np.bincount(pix, n[:, 2] > .6, w * h) / samples > .5
+        flank, size = flank | roof, np.where(roof, .4, np.where(flank, 1, .6)) * size
     calm = np.where(best == RAMP_IDS.index("glass"), 0, np.where(~flank & (view in (2, 6)), .6, 1))
     v += strokes * calm * rough * size * np.where(flank, stroke_field(h, w, a[:, 0], seed).ravel(), stroke_field(h, w, a[:, 1], seed + 50).ravel())
     v = np.rint(v)
@@ -354,4 +357,5 @@ def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, strokes=0.6, outline=
         sel = mask & (best == k)
         table = np.array(RAMPS[name], np.uint8)
         rgb[sel] = table[np.clip(np.rint(v[sel]), 0, len(table) - 1).astype(int)]
+    rgb[(rgb == RAMPS["red"][0]).all(1)] = (64, 20, 8)  # the darkest red is not in the palette
     return rgb.reshape(h, w, 3), mask2

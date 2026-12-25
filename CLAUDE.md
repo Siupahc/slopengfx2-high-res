@@ -46,7 +46,7 @@ includes climate and parameter variants:
 
 | Category | Sprites | 4x 32bpp | 4x 8bpp only | No 4x |
 |---|---|---|---|---|
-| Road vehicles and trams | 912 | 0 | 296 | 616 |
+| Road vehicles and trams | 912 | 0 | 296 | 616 (now all done) |
 | Trees | 2083 | 0 | 1584 | 499 |
 | Industries | 390 | 49 | 0 | 341 |
 | Terrain and water | 6284 | 5977 | 3 | 304 |
@@ -144,6 +144,18 @@ Third generation cab (**not yet reviewed by the owner**): one glass bubble from 
 yellow headlights at its corners, a curved windscreen and a thin dark post at the side window. Same bodies as the second.
 Upstream redrew the older cab behind some loads (rubber, for instance), so comparing rows misses it there: in front of the
 body, anything a loaded sprite adds to the empty one is treated as old cab (`cab_mask`).
+
+Buses (**not yet reviewed by the owner**): `slop/tools/make_buses.py`, shapes in `slop/models/road_buses.py`. Upstream has
+no 4x bus, so bodies are drawn from scratch; only the wheels are upstream's, cut out of the 4x lorries (`stamp_wheels`; at 1x
+they are at the very same place). What it took:
+
+- Keep lengths and widths on the 2:1 lines when fitting a diagonal view, even if the silhouette score drops a little.
+  Keep the side view on whole pixels, or window frames get uneven.
+- A roof needs its own light: bands along the vehicle, lightest near the edge on the right of the screen, with strokes along
+  the vehicle (`long_roof`). Strokes across it look like grain.
+- White lamps next to a dark bumper pull it to light grey through the guide: give such parts a low `follow`.
+- Leave out lamps that 1x does not show from that side (`lamp_sides`).
+- (68, 0, 0) is not in the palette; `render` writes (64, 20, 8) instead.
 
 ## Before any release
 
