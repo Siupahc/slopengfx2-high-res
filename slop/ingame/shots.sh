@@ -4,6 +4,7 @@
 # FLEET=1..3 shows one lorry of every kind of that generation, FLEET=4 the buses; CLIMATE=arctic or tropic.
 # FLEET=5 trains (the 7 newest), 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 modern, 11 old, 12 helicopter airports. Years that work: 2010 for trains, 2060 for 6 to 9.
 # TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOWLINE=2 puts it in the snow of the arctic climate.
+# INDUSTRY=1 builds one industry of every kind instead, from that number on (FLEET=13); WARM=0 also shows how they are built.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
@@ -42,6 +43,7 @@ max_no_competitors = 1
 competitors_interval = 0
 number_towns = 0
 industry_density = 0
+raw_industry_construction = 1
 max_loan = 20000000
 initial_interest = 2
 vehicle_breakdowns = 0
@@ -54,13 +56,14 @@ tree_placer = 0
 snow_line_height = ${SNOWLINE:-15}
 [economy]
 inflation = false
+multiple_industry_per_town = true
 [vehicle]
 never_expire_vehicles = true
 [station]
 never_expire_airports = true
 found_town = 1
 [game_scripts]
-SlopTown = houses=${TOWN:-0}
+SlopTown = houses=${TOWN:-0},industries=${INDUSTRY:-0}
 [ai]
 ai_in_multiplayer = true
 [ai_players]
@@ -72,7 +75,7 @@ game() { HOME="$RUN" XDG_CONFIG_HOME="$RUN" XDG_DATA_HOME="$RUN" ./openttd -X -x
 
 # 1. Play without a screen as fast as possible, saving once a month. The null driver cannot take pictures.
 echo 'schedule on-next-calendar-month scripts/m1.scr' > scripts/game_start.scr
-WARM=4
+WARM=${WARM:-4}
 for ((i = 1; i <= WARM + COUNT; i++)); do
 	{ ((i > WARM)) && echo "save shot$((i - WARM - 1))"
 	  echo "schedule on-next-calendar-month scripts/m$((i + 1)).scr"; } > "scripts/m$i.scr"

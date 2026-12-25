@@ -260,6 +260,40 @@ def lowhall():
     return c
 
 
+def lowhall_shell():
+    """The same hall without roof and glass: the refinery uses it while it is being built."""
+    c = Cell(31, 92.5)
+
+    def wall(n, spans, door=None, inside=False):
+        f = Face()
+        for a, b in spans:
+            f.rect(a, b, 12, 26, None).rect(b - 3, b, 12, 26, "alt", "other").rect(a, b - 1, 12, 14, "main", T)
+        f.rect(0, 200, 26, 30, "alt").rect(0, 200, 29, 30, "alt", T).rect(0, 4, 0, 30, "alt").rect(n - 4, n, 0, 30, "alt")
+        if inside:
+            f.rect(44, 48, 0, 30, "alt")
+        if door:
+            f.rect(door - 4, door, 0, 30, "alt").rect(door, door + 10, 0, 27, None).rect(door, door + 10, 26, 27, "alt", T)
+        return f.rect(0, 200, 38, 40, "main", T)
+    c.box(44, 92, 0, 92, 0, 0, None, None, Face("base", T))
+    c.box(0, 48, 44, 92, 0, 0, None, None, Face("base", T))
+    far = wall(92, ((4, 44), (48, 88)), inside=True)
+    c.wall(*c.at(92, 88), *c.at(0, 88), 0, 40, far, L, "back")
+    c.wall(*c.at(88, 0), *c.at(88, 92), 0, 40, far, R)
+    c.wall(*c.at(92, 0), *c.at(44, 0), 0, 40, wall(48, ((4, 44),)), L, "back")
+    c.wall(*c.at(44, 0), *c.at(44, 44), 0, 40, wall(44, ((4, 40),)), R)
+    c.wall(*c.at(44, 44), *c.at(0, 44), 0, 40, wall(44, ((4, 26),), 30), L, "back")
+    c.wall(*c.at(0, 44), *c.at(0, 92), 0, 40, wall(48, ((4, 44),)), R)
+    for box in ((88, 92, 0, 92), (0, 92, 88, 92), (44, 92, 0, 4), (44, 48, 0, 48), (0, 48, 44, 48), (0, 4, 44, 92)):
+        c.box(*box, 39, 40)
+    return c
+
+
+def lowhall_pit():
+    c = Cell(31, 92.5)
+    c.box(44, 92, 0, 92, 0, 0, None, None, Face("base", T))
+    return c.box(0, 48, 44, 92, 0, 0, None, None, Face("base", T)) or c
+
+
 def transmitter():
     """Lattice mast with three dishes and three stays."""
     c = Cell(32, 84)
@@ -474,7 +508,7 @@ def hangars(old):
 
 BUILDINGS = {(1, 1): terminal, (66, 1): tower, (131, 1): rotunda, (196, 1): lhall, (1, 98): lambda: terminal(True),
              (261, 1): bridge_a, (261, 98): bridge_b, (261, 195): bridge_c, (326, 1): bridge_long, (391, 1): fence, (391, 98): lambda: fence(True),
-             (456, 1): lowhall, (521, 1): transmitter}
+             (456, 1): lowhall, (456, 98): lowhall_shell, (456, 195): lowhall_pit, (521, 1): transmitter}
 
 
 # --- Old airport: planks, one sheet for three tiles ---

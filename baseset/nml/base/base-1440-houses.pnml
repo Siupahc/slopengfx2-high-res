@@ -60,6 +60,8 @@ template template_spr1456(z) {
 	template_house_1x1(65, 0, z, 64) // ANIM
 }
 base_graphics spr1456(1456, "../graphics/terrain/64/temperate_park_8bpp.png") { template_spr1456(1) }
+#ez alternative_sprites(spr1456, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/temperate_park_8bpp.png") { template_spr1456(4) }
+#32 #ez alternative_sprites(spr1456, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/terrain/256/temperate_park_rm32bpp.png", "../graphics/terrain/256/temperate_park_8bpp.png") { template_spr1456(4) }
 #32 alternative_sprites(spr1456, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/terrain/64/temperate_park_rm32bpp.png", "../graphics/terrain/64/temperate_park_8bpp.png") { template_spr1456(1) }
 
 //1458-1460 small offices

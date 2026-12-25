@@ -58,6 +58,8 @@ template template_spr2040(z) {
 	template_animation_frame(20, 20, -10, -10, 4, z)
 }
 base_graphics spr2040(2040, "../graphics/effects/64/industries_copperoremine_smoke_8bpp.png") { template_spr2040(1) }
+#ez alternative_sprites(spr2040, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/industries_copperoremine_smoke_8bpp.png") { template_spr2040(4) }
+#32 #ez alternative_sprites(spr2040, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/industries_copperoremine_smoke_bt32bpp.png") { template_spr2040(4) }
 #32 alternative_sprites(spr2040, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/industries_copperoremine_smoke_bt32bpp.png") { template_spr2040(1) }
 
 //2045-2054 power plant
@@ -87,6 +89,8 @@ template template_spr2055(z) {
 	template_animation_frame(48, 48, -3, 4, 4, z)
 }
 base_graphics spr2055(2055, "../graphics/effects/64/industries_powerstation_sparks_8bpp.png") { template_spr2055(1) }
+#ez alternative_sprites(spr2055, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/effects/256/industries_powerstation_sparks_8bpp.png") { template_spr2055(4) }
+#32 #ez alternative_sprites(spr2055, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/effects/256/industries_powerstation_sparks_bt32bpp.png") { template_spr2055(4) }
 #32 alternative_sprites(spr2055, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/effects/64/industries_powerstation_sparks_bt32bpp.png") { template_spr2055(1) }
 
 //2061-2071 sawmill
@@ -150,6 +154,8 @@ template template_spr2093(z) {
 	template_house_1x1_addoffs(455,  97, z, 96, 0, -7)
 }
 base_graphics spr2093(2093, "../graphics/stations/general/64/pygen/modernairport_8bpp.png") { template_spr2093(1) }
+#ez alternative_sprites(spr2093, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/stations/general/256/pygen/modernairport_8bpp.png") { template_spr2093(4) }
+#32 #ez alternative_sprites(spr2093, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/stations/general/256/pygen/modernairport_bt32bpp.png") { template_spr2093(4) }
 #32 alternative_sprites(spr2093, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/stations/general/64/pygen/modernairport_bt32bpp.png") { template_spr2093(1) }
 //2095 ... shared with modern airport
 base_graphics spr2095(2095, "../graphics/stations/general/64/pygen/modernairport_8bpp.png") { template_airportoilrefinery_building(0, 0, 1) }
