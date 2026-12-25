@@ -35,7 +35,7 @@ AWAY = (0, 1, 7)  # views where the body hides part of the cab
 
 CABS = {"second": lorries.cab_second, "third": getattr(lorries, "cab_third", None)}
 # Steps lighter, so that the cab is on average as light as at 1x.
-LIFT = {"second": {0: .4, 1: .4, 2: .25, 3: .45, 4: .2, 5: .8, 6: .25, 7: .25}, "third": {0: .2, 1: .2, 2: .4, 3: .5, 4: .8, 5: .5, 6: .4}}
+LIFT = {"second": {0: .4, 1: .4, 2: .25, 3: .45, 4: .2, 5: .8, 6: .25, 7: .25}, "third": {0: .2, 1: .3, 2: .4, 3: .15, 4: .35, 5: .4, 6: .4}}
 CAB_FIT = {"second": {  # started from --fit, then set by hand: keep the slopes near the 2:1 lines of the body
     0: {"oy": -1.1, "ky": .08},  # flatter, so that a strip of the back wall shows
     1: {"kz": -.12, "kx": .06, "ox": -1.66, "ky": -.03, "oy": .75, "wx": -.04},

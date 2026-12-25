@@ -85,9 +85,11 @@ def stamp_wheels(img, row, view):
 def draw(args):
     row, view = args
     img = layer(row, view, fit_of(row, view), seed=40 + min(view, 8 - view), guide=cell(row, view), follow=.6,
-                lift=LIFT.get(row, {}).get(view, 0), long_roof=True)[0]
+                lift=LIFT.get(row, {}).get(view, 0), long_roof=True, strokes=.42)[0]
     if view not in (0, 4):
         stamp_wheels(img, row, view)
+    solid = np.pad(~(img == [0, 0, 255]).all(2), 1).astype(int)  # no single pixels on top of the roof
+    img[(solid[1:-1, :-2] + solid[1:-1, 2:] == 0) & (solid[1:-1, 1:-1] > 0)] = (0, 0, 255)
     return img
 
 

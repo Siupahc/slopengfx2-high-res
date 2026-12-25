@@ -140,12 +140,13 @@ and third generation have exactly the same bodies as the first, minus the rounde
 - in the arctic and tropical second generation sheets, upstream's 1x views N, NE and NW still show the *first* generation
   cab. At 4x we use the second generation cab there, like in the other directions and in the temperate sheet.
 
-Third generation cab (**not yet reviewed by the owner**): one glass bubble from a blue roof hoop to a blue bumper, with
-yellow headlights at its corners, a curved windscreen and a thin dark post at the side window. Same bodies as the second.
+Third generation cab (reviewed: first version looked "far too thin", fixed with a deep blue roof, a flatter windscreen and a
+door under the side window in the diagonal views): glass from a blue roof to a blue bumper, with yellow headlights at its
+corners and a thin dark post at the side window. Same bodies as the second.
 Upstream redrew the older cab behind some loads (rubber, for instance), so comparing rows misses it there: in front of the
 body, anything a loaded sprite adds to the empty one is treated as old cab (`cab_mask`).
 
-Buses (**not yet reviewed by the owner**): `slop/tools/make_buses.py`, shapes in `slop/models/road_buses.py`. Upstream has
+Buses (approved 2026-12-25; roofs then made less round, see `RISE`): `slop/tools/make_buses.py`, shapes in `slop/models/road_buses.py`. Upstream has
 no 4x bus, so bodies are drawn from scratch; only the wheels are upstream's, cut out of the 4x lorries (`stamp_wheels`; at 1x
 they are at the very same place). What it took:
 

@@ -302,7 +302,7 @@ def first(kind, view):
 def cab_third(view=2, wheels=True):
     """1990s cab: one glass bubble from the roof hoop down to a blue bumper, yellow headlights at its corners."""
     side = prism(1, [(21.4, 1.5), (21.4, 8.2), (22.0, 8.65), (23.5, 8.65), (26.3, 6.3), (27.0, 4.8), (27.3, 3.0), (27.2, 1.1), (25.6, 1.1)], -3.95, 3.95, .4)
-    bend = 9 if view == 4 else 5.35  # the windscreen is curved
+    bend = 5.35 if view in (2, 6) else 10  # the windscreen is curved; less so where that would hide the side
     plan = intersect(cyl(2, (27.35 - bend, 0, 6), bend, 8), box(21.4, 30, -3.95, 3.95, 0, 12, .3))
     camber = cyl(0, (24, 0, -8.6), 17.4, 9)
     ax = 23.8 if view in (2, 6) else 23.5
@@ -319,7 +319,10 @@ def cab_third(view=2, wheels=True):
         c = Canvas(p, "cc", 3.1)
         c.add(~roof & (z < 3), -.5)
         hoop = 22.55 + np.clip(z - 2.8, 0, 9) * .17  # where the glass starts
-        inside = (x > hoop) & (z > 2.95) & (z < {0: 0, 1: 7.9, 7: 7.9}.get(view, 20))
+        if view not in (2, 6):  # a deep blue roof, so that the cab does not look like a flat board
+            hoop = np.where(flank, 22.75, np.where(z > 6.6, {4: 24.9}.get(view, 24.9), 22.75))
+        door = (view in (3, 5)) & flank & (z < 4.15)
+        inside = (x > hoop) & (z > 2.95) & ~door & (z < {0: 0, 1: 7.9, 7: 7.9}.get(view, 20))
         # Side: seam behind the hoop, light edge along the glass, arch lip.
         c.mark(flank & line(z, 2.75, .14) & (x > hoop - .2), 1.5)
         c.mark(flank & line(x, 21.65, .14) & (z < 7.9), 1)
@@ -327,14 +330,18 @@ def cab_third(view=2, wheels=True):
         c.mark(flank & (np.abs(np.hypot(x - ax, z - 1.75) - 2.25) < .14) & (z < 2.9), 1)
         c.put((np.hypot(x - ax, z - 1.75) < 2.12) & (ay < 3.9), "grey", .6)
         post = 26.1 - np.clip(z - 6, 0, 9) * .95  # corner between the side window and the windscreen
-        side_glass = inside & (flank | (ay > 2.9) & (x < post) if view in (2, 6) else flank | (ay > 3.4))
+        side_glass = inside & (flank | (ay > 2.9) & (x < post) if view in (2, 6) else flank)
         # Glass: dark side windows, lighter windscreen, a thin post at the corner.
         c.put(side_glass, "glass", 1.0 + (x - 23) * .25 + (.5 if view in (5, 7) else 0))
         shine = y * {3: -1, 4: -1, 5: -1}.get(view, 0)  # to the right of the screen
         band = shine + (z - 5.4) * .7
         c.put(inside & ~side_glass, "glass", (2.8 if view == 5 else 2.2) + .4 * band + 1.1 * (between(band, -.2, 1.2) | between(band, 2.0, 2.6)))
         if view in (2, 3, 5, 6):
-            c.draw(inside & (line(x, post, .1) & (ay > 3.2) if view in (2, 6) else line(ay, 3.4, .09) & ~flank), "glass", 0)
+            c.draw(inside & (line(x, post, .1) & (ay > 3.2) if view in (2, 6) else (ay > 3.62) & ~flank), "glass", 0)
+        if view in (3, 5):  # door under the side window
+            c.mark(flank & (x > hoop - .2) & line(z, 4.0, .13), 1.5)
+            c.draw(flank & (x > hoop - .2) & line(z, 4.25, .12), "cc", 1)
+            c.mark(flank & line(x, 25.3, .1) & (z < 4), -1)
         c.draw((x > hoop) & line(z, 2.95, .12) & ahead, "grey", 1)
         c.draw(inside & line(x, hoop + .1, .1) & ~flank & (view in (3, 4, 5)), "cc", 1)
         if view == 4:  # tyres

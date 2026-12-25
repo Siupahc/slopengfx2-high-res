@@ -9,7 +9,15 @@ from road_lorries import R, Canvas, between, chassis, line, rear_bumper, wheel
 W = 4.0
 AXLES = {1: (6.5, 24.4), 2: (6.5, 23.5), 3: (6.5, 22.6)}
 LOCKER = {1: (10, 22), 2: (9, 21), 3: (9, 20)}
+# Rise of the roof from its edges to the middle: barely curved, less and less over the years.
+RISE = {1: .95, 2: .75, 3: .4}
 LENGTH = {1: 28, 2: 27, 3: 28}
+
+
+def camber(gen, edge=8.15):
+    rise = RISE[gen]
+    radius = (W * W + rise * rise) / (2 * rise)
+    return cyl(0, (14, 0, edge + rise - radius), radius, 16)
 
 
 def lamp_sides(shape, view):
@@ -135,9 +143,8 @@ def windscreen(c, win, frame, y, z, view, z0, base):
 def bus_first(view):
     """1930s: rounded, with a short bonnet, a wide grille and yellow headlights."""
     side = prism(1, [(0, 1.35), (0, 8.4), (.7, 9.5), (23.6, 9.5), (24.5, 8.9), (25.0, 6.6), (25.3, 1.5)], -W, W, .5)
-    camber = cyl(0, (14, 0, 2.9), 6.5, 16)
     hood = prism(1, [(23.5, 1.6), (23.5, 6.7), (26.0, 6.4), (27.3, 5.7), (27.6, 1.6)], -3.0, 3.0, .8)
-    shape = smooth_union(1.0, intersect(side, camber), hood)
+    shape = smooth_union(1.0, intersect(side, camber(1)), hood)
     ax = AXLES[1]
     shape = cut(shape, mirror_y(union(*[cyl(1, (a, 3.6, 1.75), 2.05, 1.1) for a in ax])))
     fender = cut(union(cyl(1, (ax[1], 3.1, 1.8), 2.6, 1.0, .35), box(25, 27.4, 2.4, 4.0, 2.0, 3.3, .5)),
@@ -223,8 +230,7 @@ def bus_second(view):
     """1960s: flat front with a raked wrap-round windscreen, white headlights in a dark bumper."""
     side = prism(1, [(0, 1.35), (0, 8.4), (.5, 9.4), (24.2, 9.4), (25.0, 9.0), (26.5, 4.6), (26.6, 1.5)], -W, W, .4)
     plan = prism(2, [(0, -W), (25.8, -W), (26.6, -3.0), (26.6, 3.0), (25.8, W), (0, W)], 0, 12, .2)
-    camber = cyl(0, (14, 0, 2.9), 6.5, 16)
-    shape = cut(intersect(side, plan, camber), mirror_y(union(*[cyl(1, (a, 3.6, 1.75), 2.05, 1.1) for a in AXLES[2]])))
+    shape = cut(intersect(side, plan, camber(2)), mirror_y(union(*[cyl(1, (a, 3.6, 1.75), 2.05, 1.1) for a in AXLES[2]])))
 
     def paint(p, n, view):
         x, y, z = p.T
@@ -246,10 +252,9 @@ def bus_second(view):
 
 def bus_third(view):
     """1990s: square, one dark glass band with black posts, tall windscreen, pale yellow lamps."""
-    side = prism(1, [(0, 1.3), (0, 8.7), (.5, 9.4), (26.9, 9.4), (27.6, 8.8), (27.9, 4.6), (27.9, 1.3)], -W, W, .3)
+    side = prism(1, [(0, 1.3), (0, 8.7), (.5, 9.4), (26.9, 9.4), (27.7, 8.8), (27.9, 4.6), (27.9, 1.3)], -W, W, .3)
     plan = prism(2, [(0, -W), (27.4, -W), (28, -3.1), (28, 3.1), (27.4, W), (0, W)], 0, 12, .2)
-    camber = cyl(0, (14, 0, 2.9), 6.5, 16)
-    shape = cut(intersect(side, plan, camber), mirror_y(union(*[cyl(1, (a, 3.6, 1.75), 2.05, 1.1) for a in AXLES[3]])))
+    shape = cut(intersect(side, plan, camber(3)), mirror_y(union(*[cyl(1, (a, 3.6, 1.75), 2.05, 1.1) for a in AXLES[3]])))
 
     def paint(p, n, view):
         x, y, z = p.T
