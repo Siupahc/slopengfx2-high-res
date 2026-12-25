@@ -188,7 +188,7 @@ def channel(posts, flip, sea, stone):
         return (cx / 2 - cy + y0 - z) / 2, (cx / 2 + cy - y0 + z) / 2
     edge, top = 2.6, 1.5
     a, b = plane(0)
-    inside = (a >= -.07) & (a < 16.45) & (b >= edge) & (b <= 16 - edge)
+    inside = (a >= -.07) & (a < 16.8) & (b >= edge) & (b <= 16 - edge)
     shift = np.clip(y - int(4 * (y0 - 16)), 0, 126)
     img[inside] = sea[shift, x][inside]
     a1, b1 = plane(top)

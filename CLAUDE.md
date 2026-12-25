@@ -49,28 +49,23 @@ includes climate and parameter variants:
 | Road vehicles and trams | 912 | 0 | 296 | 616 (now all done) |
 | Trees | 2083 | 0 | 1584 | 499 (all done: only the 9 Toyland trees were missing, counted once per climate and option) |
 | Industries | 390 | 49 | 0 | 341 (now all done) |
-| Terrain and water | 6284 | 5977 | 3 | 304 |
+| Terrain and water | 6284 | 5977 | 3 | 304 (done; the rest is empty or Toyland) |
 | Signals | 320 | 80 | 16 | 224 (all done; the 48 still listed are empty) |
 | Houses | 379 | 167 | 1 | 211 (now all done) |
 | Trains | 520 | 0 | 320 | 200 (now all done) |
-| Aircraft | 183 | 0 | 0 | 183 (19 left: disasters) |
-| Roads, rails, tunnels | 1131 | 969 | 18 | 144 |
+| Aircraft | 183 | 0 | 0 | 183 (now all done) |
+| Roads, rails, tunnels | 1131 | 969 | 18 | 144 (now all done) |
 | Airports | 74 | 0 | 0 | 74 (now all done) |
-| Headquarters, objects | 62 | 1 | 0 | 61 (headquarters done) |
+| Headquarters, objects | 62 | 1 | 0 | 61 (now all done) |
 | Ships | 33 | 0 | 0 | 33 (done) |
 | Smoke, explosions | 59 | 0 | 28 | 31 (now all done, but 2 icons) |
-| Bridges | 300 | 48 | 236 | 16 |
+| Bridges | 300 | 48 | 236 | 16 (now all done) |
 
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: vehicles, airports, houses, headquarters, the park, industries, signals and trees are drawn. Left, checked block by block:
-
-- canals, locks and docks (`docksandlocks*`), aqueduct (upstream has an unused `bridges/256/aqueduct_32bpp.png`), buoy
-- depots for ships, trams, monorail and maglev; the rail waypoint of the menus
-- tunnel portals of rail, road, monorail and maglev on arctic and tropical grass (the temperate ones exist at 4x)
-- catenary and its masts (upstream has an unused `elrail_catenary_32bpp.png`), road works, one rocky ground tile
-- disaster aircraft (19), extra bridge legs, the tropical passenger wagon `spr57`
+**Outside Toyland and the user interface, nothing is left** (2026-12-25). `coverage_blocks.py` names every block without 4x: only icons, cursors,
+empty sprites and Toyland variants remain. Not everything has been reviewed by the owner yet: see "Water, depots, disasters" below.
 
 A count of sprites says nothing about the work: look at which sheets they come from before promising anything.
 
@@ -276,6 +271,21 @@ The only trees upstream has not at 4x: 9 shapes, 7 stages, in three sheets (comp
   where that helps (`smooth`). Edges stay crisp and all versions, snow included, come for free. Good method for any other simple shape.
 - Upstream's stepped ribbon on the kite is drawn as one that tapers.
 
+### Water, depots, disasters (drawn 2026-12-25, waiting for the owner's review)
+
+- `make_stations.py` (depots, docks, locks, rail waypoint; shapes in `depots.py`, `waterside.py`), `make_oddments.py` (buoy, road works, aqueduct, bridge legs),
+  `make_disasters.py` (`--look OUT CELLS ZOOM`; `disasters.py`).
+- Several items were not missing at all: catenary exists upstream, tunnels on arctic and tropical grass and wagon `spr57` only needed `#ez` lines.
+- Region mask 2 marks what stands *behind* a vehicle inside a depot. Every painting function must reset it (`marks`), or the roof gets holes in the game.
+- `add_ez.py` also knows `spriteset(...)`. Blocks of several lines need `#ez ` in front of every line, the closing brace included.
+- Water of the aqueduct is an even mix of the five animated blues, without any pattern: that is how canals look in the game. It runs `.8` of a unit past the
+  end of the tile, or a green line shows.
+- Blinking lamps and water need exact palette colours and a `_palmask.png` with the same ones.
+- Three styles of bridge legs are cut out of upstream's 4x bridges; the round copper one is drawn.
+- Additions: signal box door, blind arch at the back of the tram depot, legs of its transformer, joints between panels, a real bulldozer.
+- Fighter, Skyranger and helicopter overlap the 1x by only 0.68: these 1x sprites are hard to read, so their shapes are partly guesses.
+- Not seen in the running game: tram depot (the original vehicles have no trams) and all disaster vehicles.
+
 ## Before any release
 
 Give the set its own identity, or it collides with upstream's: name, `shortname` (upstream High Def is `ogFX`; idea:
@@ -331,6 +341,8 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
   under construction. Some kinds refuse to stand together, so use several n (1, 2, 5, 10).
 - `FLEET=13 TREES=2` plants trees everywhere, also with `CLIMATE=toyland`. `PARAMS="0 0 ..."` sets the parameters of the set (number 22, counted from 0,
   is the arctic trees: 3 gives Toyland trees, `SNOW=100` their snowy version).
+- `FLEET=16` builds a waterside (locks, docks, aqueduct, buoy, tunnels, waypoints, all depots but trams; temperate and arctic; on a tropical map a town is in
+  the way), `FLEET=17 TOWN=100` road works. `DISASTERS=1` switches disasters on, untested.
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 
 Results so far are in `slop/docs/results/`.
