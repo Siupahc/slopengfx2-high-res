@@ -1,0 +1,91 @@
+#!/bin/bash
+# Screenshots of a real, offscreen OpenTTD at 4x zoom. Runs in WSL, with its own config and data folder.
+# Usage: shots.sh OUTDIR [COUNT] [YEAR] [COLOUR]   (BASESET=file.tar for another set than our last build)
+# Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
+set -eu
+OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
+TAR=$(realpath "${BASESET:-$(ls -t "$HOME"/slopengfx2/work/baseset/OpenGFX2_HighDef-*.tar | head -1)}")
+HERE=$(cd "$(dirname "$0")" && pwd)
+GAME=${OTTD:-$HOME/slopengfx2/openttd}
+PY=${PYTHON:-$HOME/slopengfx2/tools/venv/bin/python}
+mkdir -p "$OUT"; OUT=$(realpath "$OUT")
+RUN=$(mktemp -d); trap 'rm -rf "$RUN"' EXIT
+# A copy of the game with nothing but our set in it.
+cp -r "$GAME/." "$RUN/"
+cp "$TAR" "$RUN/baseset/"
+mkdir -p "$RUN/ai" "$RUN/scripts" "$RUN/screenshot"
+for d in "$HERE"/ai/*/; do mkdir -p "$RUN/ai/$(basename "$d")"; for f in "$d"*.nut; do tr -d '\r' < "$f" > "$RUN/ai/$(basename "$d")/$(basename "$f")"; done; done
+SET=$(tar xOf "$TAR" --wildcards '*.obg' | tr -d '\r' | sed -n 's/^name *= *//p' | head -1)
+"$PY" -c "from PIL import Image; import sys; Image.new('L', (64, 64), 60).save(sys.argv[1])" "$RUN/flat.png"
+cat > "$RUN/openttd.cfg" <<C
+[misc]
+display_opt = FULL_ANIMATION|FULL_DETAIL
+graphicsset = "$SET"
+soundsset = NoSound
+musicset = NoMusic
+resolution = 2800,1200
+language = english.lng
+[gui]
+autosave_interval = 0
+zoom_min = 0
+show_track_reservation = false
+[network]
+participate_survey = no
+[difficulty]
+max_no_competitors = 1
+competitors_interval = 0
+number_towns = 0
+industry_density = 0
+max_loan = 2000000
+initial_interest = 2
+vehicle_breakdowns = 0
+[game_creation]
+map_x = 6
+map_y = 6
+landscape = temperate
+starting_year = $YEAR
+tree_placer = 0
+snow_line_height = 15
+[economy]
+inflation = false
+[vehicle]
+never_expire_vehicles = true
+[ai]
+ai_in_multiplayer = true
+[ai_players]
+SlopYard = colour=$COLOUR
+SlopYard = colour=$COLOUR
+C
+cd "$RUN"
+game() { HOME="$RUN" XDG_CONFIG_HOME="$RUN" XDG_DATA_HOME="$RUN" ./openttd -X -x -c "$RUN/openttd.cfg" -I "$SET" -s null -m null "$@"; }
+
+# 1. Play without a screen as fast as possible, saving once a month. The null driver cannot take pictures.
+echo 'schedule on-next-calendar-month scripts/m1.scr' > scripts/game_start.scr
+WARM=4
+for ((i = 1; i <= WARM + COUNT; i++)); do
+	{ ((i > WARM)) && echo "save shot$((i - WARM - 1))"
+	  echo "schedule on-next-calendar-month scripts/m$((i + 1)).scr"; } > "scripts/m$i.scr"
+done
+game -v null:ticks=$(( (WARM + COUNT + 2) * 31 * 74 )) -G ${SEED:-5} -g "$RUN/flat.png" -d script=4 > "$OUT/openttd.log" 2>&1 || true
+
+# 2. Load every save offscreen and take one picture. scrollto would only act on the next frame, too late
+#    for the picture; the view opens on the middle of the map, so the AI builds there.
+#    "quit" would end the game before the file is written.
+for ((i = 0; i < COUNT; i++)); do
+	SAVE=$(find "$RUN" -name "shot$i.sav" | head -1)
+	[ -n "$SAVE" ] || { echo "no save $i, see $OUT/openttd.log"; exit 1; }
+	echo "screenshot big shot$i" > scripts/game_start.scr
+	SDL_VIDEODRIVER=offscreen game -v sdl -b 32bpp-anim -r 2800x1200 -g "$SAVE" >> "$OUT/openttd.log" 2>&1 &
+	PID=$!
+	for ((t = 0; t < 120; t++)); do
+		PIC=$(find "$RUN" -name "shot$i.png" -size +0 | head -1)
+		[ -n "$PIC" ] && break
+		sleep .5
+	done
+	sleep .5
+	pkill -9 -P $PID 2>/dev/null || true
+	kill -9 $PID 2>/dev/null || true
+	wait $PID 2>/dev/null || true
+	[ -n "$PIC" ] && cp "$PIC" "$OUT/"
+done
+ls "$OUT"

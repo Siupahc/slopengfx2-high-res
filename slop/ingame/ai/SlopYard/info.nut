@@ -1,0 +1,14 @@
+class SlopYard extends AIInfo {
+	function GetAuthor()      { return "SLOPenGFX"; }
+	function GetName()        { return "SlopYard"; }
+	function GetDescription() { return "Builds a small road circuit and fills it with lorries, for sprite screenshots"; }
+	function GetVersion()     { return 1; }
+	function GetDate()        { return "2026-12-24"; }
+	function CreateInstance() { return "SlopYard"; }
+	function GetShortName()   { return "SLPY"; }
+	function GetAPIVersion()  { return "15"; }
+	function GetSettings() {
+		AddSetting({name = "colour", description = "Company colour", default_value = 0, min_value = 0, max_value = 15, flags = CONFIG_NONE});
+	}
+}
+RegisterAI(SlopYard());

@@ -91,8 +91,27 @@ See `slop/docs/refs/lorries-gen1-1x-gen1-4x-gen2-1x.png`: rows 1-3 are first gen
 
 So a perfect match is not the goal: similar numbers are. These cover whole sheets, some of which may be partly empty at 4x.
 
-The production method is still open: a script that composes and paints pixels, simple 3D models used only for shape and
-shading and then reduced to the palette, or a mix. Let the calibration decide. Do not use an image generator.
+**Method (chosen by the calibration, style not yet approved by the owner):** `slop/tools/spritekit.py`, a small
+renderer in numpy, no Blender. Simple 3D shapes are painted straight into palette ramps, and three things keep it faithful:
+
+- Every view has its own projection (`view_matrix`), fitted to the 1x silhouettes. Upstream's vehicles follow no single
+  perspective: lengths, widths and heights are squashed differently per view.
+- The 1x sprite guides light and shade (`guide`). So the RGB score is partly circular: it says "faithful to 1x",
+  not "well drawn". Judge by eye.
+- Upstream's own pixels are reused wherever the 1x sprites agree. A cab is cut out of upstream's 4x sheet by comparing
+  rows: pixels that are equal in most rows belong to the cab.
+
+`slop/tools/calibrate.py OUTDIR` redraws the first generation coal, mail and oil lorries this way, next to upstream's.
+`slop/tools/make_lorries_second.py [--preview DIR]` makes the second generation sheet (only rows listed in `ROWS`).
+Shapes live in `slop/models/road_lorries.py`. These run on Windows Python too (Pillow and numpy).
+
+Learned on the second generation coal lorry:
+
+- Its body is pixel-identical at 1x **except the rear mudguards**: rounded blue ones in the first generation, one flat blue
+  panel in the second. `PANEL` holds the panel's columns; check them for every other row.
+- The front wheel sits 1 pixel (4 at 4x) further back in views E and W.
+- The windscreen is one pane; the bumper is dark with white headlights at the corners.
+- Pixels outside a 1x sprite's cell are cut off: wheels already touch the lower edge in the diagonal views.
 
 ## Before any release
 
@@ -114,6 +133,33 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 ## Environment
 
 - Windows 11, RTX 5080 (16 GB), Ubuntu under WSL2 with 28 threads. Python 3.12, make and git are there.
-- Missing in WSL on 24 December 2026: git-lfs, NML, grfcodec, Blender.
-- Building on `/mnt/c` may be slow. A clone inside WSL is fine for building, but this folder stays the reference.
+- Everything needed is in `~/slopengfx2` inside WSL, installed without sudo: `tools/bin` (git-lfs, zip, grfcodec),
+  `tools/venv` (NML 0.9, Pillow, numpy, scikit-image, blend-modes, tqdm), `openttd` (official 16.0 Linux build).
+  Put `tools/bin` and `tools/venv/bin` first on PATH. No Blender: not needed so far.
+- `~/slopengfx2/build` is the untouched reference build of upstream, `~/slopengfx2/work` is ours.
+- From Git Bash, run WSL scripts as files: `MSYS_NO_PATHCONV=1 wsl.exe bash /mnt/c/.../script.sh`. Inline
+  `wsl.exe bash -c '...$VAR...'` expands the variables too early.
 - OpenTTD on Windows (Steam): `C:\Program Files (x86)\Steam\steamapps\common\OpenTTD\openttd.exe`.
+
+## Build and screenshots
+
+    R=/mnt/c/.../Documents/GitHub/SLOPenGFX2-HighRes
+    MSYS_NO_PATHCONV=1 wsl.exe bash $R/slop/tools/build.sh
+    MSYS_NO_PATHCONV=1 wsl.exe bash $R/slop/ingame/shots.sh /mnt/c/.../OUTDIR [COUNT] [YEAR] [COLOUR]
+
+- `build.sh` copies the last `slop` commit plus uncommitted changes to the WSL clone and runs `make baseset_highdef`.
+- `shots.sh` plays a real game with its own copy of OpenTTD, config and data (`-X -c`), in a temporary folder. The AI in
+  `slop/ingame/ai/SlopYard` builds two straights and two staircase roads, so all 8 directions show up, and mixes both
+  lorry generations. It first plays without a screen (null driver, a few seconds) and saves once a month, then loads each
+  save with SDL's `offscreen` driver and takes one 2800x1200 picture at 4x.
+- `scrollto` acts one frame too late for a screenshot in the same script. The view opens on the middle of the map, so test
+  scenes must be built there. Seed 5 keeps the town away. Scripts called by `schedule` need the `scripts/` prefix.
+- `slop/ingame/find_views.py SHEET_4X ROW SHOTS OUT.png [REFERENCE_SHOTS]` finds all 8 directions in the pictures by exact
+  match and crops them, next to the same spot in the reference build (`BASESET=... shots.sh`). Same seed, same ticks.
+- A first build takes about two hours: `generate_graphics.py` is mostly one plain Python loop. `prewarm_graphics.sh` does
+  part of it in parallel. After that, a changed sheet takes a minute or two. For a new clone, `cp -a` an existing one.
+- A background command here is killed after 2 hours; `make` simply carries on when started again.
+- The md5 values in the `.obg` differ from `md5sum`: OpenTTD hashes only the data part of a GRF. Compare with `grfid -m`.
+- `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
+
+Results so far are in `slop/docs/results/`.
