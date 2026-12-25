@@ -12,6 +12,7 @@ Everything else is a normal three-way merge from the commit in slop/release/UPST
 is not carried over, only its result; the commit message names the authors.
 """
 import io
+import os
 import re
 import subprocess
 import sys
@@ -135,15 +136,17 @@ def main():
     if subprocess.run(["git", "merge-base", "--is-ancestor", new, old], cwd=ROOT).returncode == 0:
         print("Nothing new upstream.")
         sys.exit(10)
-    changed = [f for f in git("diff", "--name-only", old, new).split("\n") if f]
+    base = git("merge-base", old, new).strip()  # differs from old only when REF is a side branch, for a rehearsal
+    rehearsal = base != old
+    changed = [f for f in git("diff", "--name-only", base, new).split("\n") if f]
     images = [f for f in changed if f.endswith(".png")]
     if images:
         subprocess.run(["git", "lfs", "fetch", "upstream", new, "--include", ",".join(images)], cwd=ROOT, check=True)
-    head, was, now = Tree("HEAD"), Tree(old), Tree(new)
+    head, was, now = Tree("HEAD"), Tree(base), Tree(new)
     help_wanted, notes = [], []
 
     # what happens to every block that we filled
-    before = {b.key: b for b in blocks(was)}
+    before = {b.key: b for b in blocks(Tree(old))}
     added = sl.added_sheets()
     after = {b.key: b for b in blocks(now)}
     replaced, kept, enlargements = [], [], set()
@@ -162,22 +165,21 @@ def main():
             kept.append(b)
 
     # merge
-    run = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", f"--merge-base={old}", "HEAD", new],
+    run = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", f"--merge-base={base}", "HEAD", new],
                          cwd=ROOT, capture_output=True, text=True)
     if run.returncode > 1:
         sys.exit(run.stderr)
     tree, *clashes = run.stdout.split("\n")
     clashes = sorted({c for c in clashes if c})
-    env_skip = {"GIT_LFS_SKIP_SMUDGE": "1"}
-    import os
-    subprocess.run(["git", "read-tree", "-m", "-u", "HEAD", tree], cwd=ROOT, check=True, env={**os.environ, **env_skip})
+    subprocess.run(["git", "read-tree", "-m", "-u", "HEAD", tree], cwd=ROOT, check=True, env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"})
+
+    files = {"HEAD": head.files, new: now.files}
 
     def take(commit, path):
-        if path in Tree_files[commit]:
+        if path in files[commit]:
             subprocess.run(["git", "checkout", "-q", commit, "--", path], cwd=ROOT, check=True)
         else:
             subprocess.run(["git", "rm", "-q", "-f", "--ignore-unmatch", "--", path], cwd=ROOT, check=True)
-    Tree_files = {"HEAD": head.files, new: now.files}
 
     for path in sorted({*clashes, *(f for f in changed if f.startswith(OURS))}):
         if path.startswith(OURS):
@@ -267,19 +269,21 @@ def main():
         if b.big() and key not in enlargements and not (have.get(key) and have[key].big()):
             help_wanted.append(f"{key}: upstream's 4x version did not arrive")
 
-    authors = sorted({a for a in git("log", "--format=%an", f"{old}..{new}").split("\n") if a})
+    authors = sorted({a for a in git("log", "--format=%an", f"{base}..{new}").split("\n") if a})
     count = sum(sum(not empty(s) for s in b.one) for b, _ in replaced)
     major, minor, patch = (int(v) for v in (HERE / "VERSION").read_text().split("."))
     version = f"{major}.{minor}.{patch + 1}"
     (HERE / "VERSION").write_text(version + "\n", newline="\n")
-    (HERE / "UPSTREAM").write_text(new + "\n", newline="\n")
+    if not rehearsal:
+        (HERE / "UPSTREAM").write_text(new + "\n", newline="\n")
     log = ROOT / "slop/CHANGELOG.md"
     title, _, rest = log.read_text(encoding="utf-8").partition("\n## ")
     log.write_text(f"{title}\n## {version} ({date.today()})\n\n- Brought up to OpenGFX2 `{new[:7]}` ({', '.join(authors)})\n"
                    + (f"- {count} AI sprites replaced by the ones the OpenGFX2 team has drawn\n" if count else "") + f"\n## {rest}", encoding="utf-8", newline="\n")
 
-    lines = [f"OpenGFX2 moved from `{old[:7]}` to `{new[:7]}`. This would become version **{version}**.", "",
-             "Changes upstream:", *(f"- {s}" for s in git("log", "--format=%s (%an)", f"{old}..{new}").split("\n")[:40] if s), ""]
+    lines = ["**Rehearsal** with a side branch, do not merge.", ""] if rehearsal else []
+    lines += [f"OpenGFX2 moved from `{old[:7]}` to `{new[:7]}`. This would become version **{version}**.", "",
+             "Changes upstream:", *(f"- {s}" for s in git("log", "--format=%s (%an)", f"{base}..{new}").split("\n")[:40] if s), ""]
     lines += [f"## {count} of our sprites replaced by the team's", ""] + [f"- `{b.name}` in `{b.file.rpartition('/')[2]}`" for b, _ in replaced] + [""]
     if stale:
         lines += ["## The 1x changed, ours may need a new drawing", ""] + [f"- `{b.name}` in `{b.file.rpartition('/')[2]}`" for b in stale] + [""]
@@ -297,7 +301,7 @@ def main():
         lines += [f"Original 1x, ours, the team's: `{path.relative_to(ROOT).as_posix()}`", ""]
     report = "\n".join(lines)
     (report_file.write_text(report, encoding="utf-8") if report_file else print(report))
-    subprocess.run(["git", "add", "-A", "baseset", "templates", "graphics", "slop", "docs"], cwd=ROOT, check=True)
+    subprocess.run(["git", "-c", "core.safecrlf=false", "add", "-A", "baseset", "templates", "graphics", "slop", "docs"], cwd=ROOT, check=True)
     if "--no-commit" not in sys.argv:
         message = f"Update to OpenGFX2 {new[:7]}, version {version}\n\nUpstream authors: {', '.join(authors)}\n{count} of our sprites replaced by theirs."
         subprocess.run(["git", "commit", "-q", "-m", message], cwd=ROOT, check=True)
