@@ -23,7 +23,5 @@ git.exe -C "$(wslpath -w "$SRC")" status --porcelain -uall | tr -d '\r' | while 
 		*) tr -d '\r' < "$SRC/$f" > /tmp/slop_sync; cmp -s /tmp/slop_sync "$f" || cp /tmp/slop_sync "$f" ;;
 	esac
 done
-ls graphics/vehicles/64/*_8bpp.png > /dev/null 2>&1 || bash slop/tools/prewarm_graphics.sh "$CLONE" > /dev/null 2>&1
-rm -f baseset/OpenGFX2_HighDef-*
-make baseset_highdef > build.log 2>&1 || { tail -30 build.log; exit 1; }
-ls -l baseset/*32ez.grf baseset/*.obg baseset/OpenGFX2_HighDef-*
+bash slop/release/build.sh > build.log 2>&1 || { tail -30 build.log; exit 1; }
+ls -l dist

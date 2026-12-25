@@ -12,7 +12,7 @@
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
-TAR=$(realpath "${BASESET:-$(ls -t "$HOME"/slopengfx2/work/baseset/OpenGFX2_HighDef-*.tar | head -1)}")
+TAR=$(realpath "${BASESET:-$(ls -t "$HOME"/slopengfx2/work/dist/*.tar | head -1)}")
 HERE=$(cd "$(dirname "$0")" && pwd)
 GAME=${OTTD:-$HOME/slopengfx2/openttd}
 PY=${PYTHON:-$HOME/slopengfx2/tools/venv/bin/python}
