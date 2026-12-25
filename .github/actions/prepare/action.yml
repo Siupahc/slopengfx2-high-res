@@ -35,4 +35,13 @@ runs:
     shell: bash
     env:
       GH_TOKEN: ${{ inputs.token }}
-    run: gh release download build-cache --pattern generated.tar --dir "$RUNNER_TEMP" || echo "::warning::no build cache, this will take hours"
+    run: |
+      # every archive has its own name, so that a build that saves a new one does not pull it away from under us
+      for try in 1 2 3; do
+        name=$(gh release view build-cache --json assets --jq '[.assets[] | select(.name | startswith("generated"))] | sort_by(.createdAt) | last | .name // empty' || true)
+        [ -n "$name" ] || break
+        gh release download build-cache --pattern "$name" --output "$RUNNER_TEMP/generated.tar" --clobber && exit 0
+        sleep 20
+      done
+      rm -f "$RUNNER_TEMP/generated.tar"
+      echo "::warning::no build cache, this will take hours"

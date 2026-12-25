@@ -55,6 +55,10 @@ jobs:
     - name: Keep the generated images for the next build
       run: |
         if [ -f "$RUNNER_TEMP/restored" ] && grep -q "^0 sources" "$RUNNER_TEMP/restored"; then exit 0; fi
-        python slop/release/cache.py save "$RUNNER_TEMP/generated.tar"
+        new="generated-$GITHUB_RUN_ID.tar"
+        python slop/release/cache.py save "$RUNNER_TEMP/$new"
         gh release view build-cache > /dev/null 2>&1 || gh release create build-cache --draft --title "Build cache" --notes "Generated images for the build. Not a version to install."
-        gh release upload build-cache "$RUNNER_TEMP/generated.tar" --clobber
+        gh release upload build-cache "$RUNNER_TEMP/$new" --clobber
+        for old in $(gh release view build-cache --json assets --jq '.assets[].name'); do
+          [ "$old" = "$new" ] || gh release delete-asset build-cache "$old" --yes
+        done
