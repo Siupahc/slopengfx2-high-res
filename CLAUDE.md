@@ -14,7 +14,8 @@ The owner speaks French: reply in French, casually, using "tu". Repository text 
 - **Never change 1x sprites.** They are the reference.
 - **Nothing goes upstream:** no issues, no pull requests, no pushes. OpenTTD's `CONTRIBUTING.md` refuses AI-generated
   submissions. The push URL of `upstream` is disabled on purpose.
-- **Nothing public without the owner's explicit OK:** no GitHub fork, no BaNaNaS upload.
+- **Nothing public without the owner's explicit OK:** our repository `Siupahc/slopengfx2-high-res` (remote `origin`) is private until the
+  owner says otherwise. No GitHub fork, no BaNaNaS upload for now. Releases are published by the owner.
 - License is GPL v2 or later, as upstream states. Keep `LICENSE` and `credits.md`, and be open about AI use.
 - Do not touch the owner's OpenTTD install, saves or config. Test with a separate config and data folder.
 - `*_8bpp.png`, `*_bt32bpp.png`, `*_rm32bpp.png` and `pygen/` are generated. Edit the sources only.
@@ -22,8 +23,10 @@ The owner speaks French: reply in French, casually, using "tu". Repository text 
 
 ## Branches
 
-- `main` mirrors upstream, no own commits. `slop` holds our work.
-- Our own files live in `slop/`, so that merging upstream stays easy.
+- `slop` holds our work and is the default branch on GitHub. `main` mirrors upstream, only locally.
+- **Never merge upstream by hand.** `slop/release/sync_upstream.py` does it: it replaces our sprites by the team's new ones, and
+  keeps the commit it is based on in `slop/release/UPSTREAM`. See "Releases" below.
+- Our own files live in `slop/`, `.github/` and `README.md`; `slop/CHANGES.md` lists what we change elsewhere (the GPL asks for it).
 
 ## How the build handles 4x
 
@@ -286,11 +289,27 @@ The only trees upstream has not at 4x: 9 shapes, 7 stages, in three sheets (comp
 - Fighter, Skyranger and helicopter overlap the 1x by only 0.68: these 1x sprites are hard to read, so their shapes are partly guesses.
 - Not seen in the running game: tram depot (the original vehicles have no trams) and all disaster vehicles.
 
-## Before any release
+## Releases
 
-Give the set its own identity, or it collides with upstream's: name, `shortname` (upstream High Def is `ogFX`; idea:
-`SLOP`), file names, URL and origin in `baseset/baseset_generate_obg.py`, GRF ids, and texts in `baseset/lang`.
-Start at version 0.x.
+Everything is in `slop/release/`:
+
+- `identity.py`: name, `shortname` (`SLOP`), texts. `package.py` makes our own `.obg` from it; the package of upstream's makefile still says
+  OpenGFX2, so never publish that one. The GRF id of the extra file is `FF SLP`. `VERSION` holds the version.
+- `build.sh` builds and packages, here and on GitHub. `cache.py save|restore` moves the generated images between machines: with them a
+  fresh clone builds in a minute instead of hours. On GitHub they are in the draft release `build-cache`.
+- `sync_upstream.py [REF] [--report FILE]` takes in upstream's news. Ends with 0 when done, 10 when nothing is new, 3 when a person has to look. A side
+  branch as REF is a rehearsal: `upstream/4x-lorries-2` (Zephyris' own second generation lorries, not merged yet) is a good one.
+- `gallery.py [BUILD_DIR]` and `poster.py` make the pictures in `slop/gallery/` and the counts in `README.md`. `poster.txt` is the choice.
+- `spritelist.py` tells for every sprite who drew its 4x version. The other scripts build on it.
+
+On GitHub: `build.yml` runs on every push that changes the set, and makes a release when `VERSION` has none yet (a draft while the repository is
+private). `sync.yml` runs on Mondays and opens a pull request here. To release: raise `VERSION`, write the changelog, push.
+
+- **The team's sprite wins, always.** Once theirs has replaced one of ours, do not run our `make_*.py` for that sheet again: it would
+  write ours back. Check with `git diff` before a commit.
+- Upstream keeps 1x sprites merely enlarged in its unfinished sheets. The sync recognises them and keeps ours.
+- Pictures: `slop/docs/` and `slop/gallery/` are webp in plain git. LFS traffic is limited to 10 GB a month, so no large png there.
+- The robot does not look at the game. A person should, before merging: the draft release "Preview" has the set to try.
 
 ## Lessons from SovietGFX
 
@@ -316,11 +335,11 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 
 ## Build and screenshots
 
-    R=/mnt/c/.../Documents/GitHub/SLOPenGFX2-HighRes
+    R=/mnt/c/.../SLOPenGFX2-HighRes        # this checkout, seen from WSL
     MSYS_NO_PATHCONV=1 wsl.exe bash $R/slop/tools/build.sh
     MSYS_NO_PATHCONV=1 wsl.exe bash $R/slop/ingame/shots.sh /mnt/c/.../OUTDIR [COUNT] [YEAR] [COLOUR]
 
-- `build.sh` copies the last `slop` commit plus uncommitted changes to the WSL clone and runs `make baseset_highdef`.
+- `build.sh` copies the last `slop` commit plus uncommitted changes to the WSL clone and runs `slop/release/build.sh`. The set is then in `~/slopengfx2/work/dist`.
 - `shots.sh` plays a real game with its own copy of OpenTTD, config and data (`-X -c`), in a temporary folder. The AI in
   `slop/ingame/ai/SlopYard` builds two straights and two staircase roads, so all 8 directions show up, and mixes both
   lorry generations. It first plays without a screen (null driver, a few seconds) and saves once a month, then loads each

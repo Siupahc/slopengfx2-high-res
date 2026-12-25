@@ -18,7 +18,6 @@ base spr1421 2
 base spr1470 2
 base spr1473 2
 base spr1558 1
-base spr2045 0
 base spr2078 1
 base spr2657 0
 base spr1227 1
@@ -27,13 +26,8 @@ base spr2727 4
 base spr4420 2
 base spr4464 0
 base spr4435 2
-base spr2347 0
 base spr2344 1
-base spr4588 0
 tram-tracks tramway_spr113 1
 signals presignalsemaphorepbs_64 0,2
-base spr4481 1
-base spr2173 0
 base spr3829 1
-base spr4070 4
 base spr1414 0,3

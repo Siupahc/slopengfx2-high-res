@@ -1,0 +1,103 @@
+name: News from OpenGFX2
+
+# Once a week: takes in what is new in OpenTTD/OpenGFX2, where the team's 4x sprites replace ours, builds the result and
+# opens a pull request here. Merging it makes the release (build.yml). Never writes to upstream.
+on:
+  schedule:
+  - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch of OpenGFX2. Another one than main is only a rehearsal, not to be merged.
+        default: main
+
+concurrency: sync
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REF: ${{ inputs.ref || 'main' }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Anything new?
+      id: news
+      run: |
+        git remote add upstream https://github.com/OpenTTD/OpenGFX2.git
+        git remote set-url --push upstream DISABLED
+        git fetch -q --no-tags upstream "+refs/heads/$REF:refs/remotes/upstream/$REF"
+        new=$(git rev-parse "upstream/$REF")
+        echo "branch=sync/$REF-${new:0:7}" >> "$GITHUB_OUTPUT"
+        if git merge-base --is-ancestor "$new" "$(cat slop/release/UPSTREAM)"; then
+          echo "Nothing new: OpenGFX2 is still at ${new:0:7}." | tee -a "$GITHUB_STEP_SUMMARY"
+        elif git ls-remote --exit-code origin "refs/heads/sync/$REF-${new:0:7}" > /dev/null; then
+          echo "The branch for ${new:0:7} is there already." | tee -a "$GITHUB_STEP_SUMMARY"
+        else
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+        fi
+    - uses: ./.github/actions/prepare
+      if: steps.news.outputs.go
+      with:
+        token: ${{ github.token }}
+    - name: Take it in
+      if: steps.news.outputs.go
+      id: sync
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        code=0; python slop/release/sync_upstream.py "upstream/$REF" --report "$RUNNER_TEMP/report.md" || code=$?
+        [ $code = 0 ] || [ $code = 3 ] || exit $code
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+        cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+        git lfs checkout > /dev/null
+        git push origin "HEAD:refs/heads/${{ steps.news.outputs.branch }}"
+    - name: Build
+      if: steps.news.outputs.go
+      id: build
+      continue-on-error: true
+      run: |
+        [ ! -f "$RUNNER_TEMP/generated.tar" ] || python slop/release/cache.py restore "$RUNNER_TEMP/generated.tar"
+        rm -f "$RUNNER_TEMP/generated.tar"
+        bash slop/release/build.sh > build.log 2>&1 || { tail -50 build.log; exit 1; }
+        tail -5 build.log
+        python slop/tools/check_frames.py .
+    - name: Pictures and counts
+      if: steps.build.outcome == 'success'
+      run: |
+        python slop/release/gallery.py . > /dev/null
+        python slop/release/poster.py .
+        git add README.md slop/gallery
+        git diff --cached --quiet || git commit -q -m "Gallery and counts"
+        git push origin "HEAD:refs/heads/${{ steps.news.outputs.branch }}"
+        gh release view preview > /dev/null 2>&1 || gh release create preview --draft --title "Preview" --notes "The set as the newest pull request would make it, to try out before merging."
+        for old in $(gh release view preview --json assets --jq '.assets[].name'); do gh release delete-asset preview "$old" --yes; done
+        gh release upload preview dist/*.tar
+    - name: Pull request
+      if: steps.news.outputs.go
+      env:
+        BRANCH: ${{ steps.news.outputs.branch }}
+      run: |
+        report="$RUNNER_TEMP/report.md"
+        picture="slop/docs/sync/$(cat slop/release/VERSION).webp"
+        [ ! -f "$picture" ] || printf '\n[Before and after](../blob/%s/%s)\n' "$BRANCH" "$picture" >> "$report"
+        if [ "${{ steps.build.outcome }}" = success ]; then
+          printf '\nThe build works. To try it before merging: draft release "Preview".\n' >> "$report"
+        else
+          printf '\n**The build failed**, see [the run](%s/%s/actions/runs/%s).\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$report"
+        fi
+        title="OpenGFX2 $(git rev-parse --short "upstream/$REF")"
+        [ "$REF" = main ] || title="Rehearsal with $REF, do not merge: $title"
+        [ "${{ steps.sync.outputs.code }}" = 0 ] && [ "${{ steps.build.outcome }}" = success ] || title="Needs a person: $title"
+        gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "$title" --body-file "$report"

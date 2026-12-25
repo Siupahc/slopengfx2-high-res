@@ -70,3 +70,9 @@ OpenGFX was created by the following people (in reverse alphabetical order):
 | AndersI           | Anders Isaksson       |
 | Ammler            | Marcel Gmür           |
 | 2006TTD           | Anthony Lam           |
+
+---
+
+**SLOPenGFX 2 High Res** is an unofficial fork of OpenGFX2 and not the work of the people above. The 4x sprites it adds were made by
+an AI, Claude (Anthropic), directed and reviewed by Siupahc, after the 1x sprites and the style of OpenGFX2. All other
+sprites are the work of the OpenGFX2 and OpenGFX authors.

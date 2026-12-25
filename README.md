@@ -1,50 +1,96 @@
-# OpenGFX2
-# ![opengfx2_titletext](https://github.com/OpenTTD/OpenGFX2/assets/2762690/1adabdf4-baf8-48b2-ae35-279c3d808d0e)
+# SLOPenGFX 2 High Res
 
-"OpenGFX2" graphics base set for [OpenTTD](https://github.com/OpenTTD/OpenTTD). It is drawn in a classic 8-bit pixel art style and tries to capture the feel of the original Transport Tycoon graphics by using similar colour schemes, building and object designs, etc. There are two variants:
-* `OpenGFX2 Classic`: An original graphics-style base set, 8-bit at 1x zoom (64 px wide tiles).
-* `OpenGFX2 High Def`: An enhanced base set, using 32-bit images for smoother shading at 4x zoom (256 px wide tiles) for more detail when zooming in.
+**An unofficial, AI-made filler for [OpenGFX2](https://github.com/OpenTTD/OpenGFX2)**, the graphics base set for
+[OpenTTD](https://github.com/OpenTTD/OpenTTD) by Zephyris and contributors.
 
-OpenGFX2 is a spiritual successor to [OpenGFX](https://github.com/OpenTTD/OpenGFX). Think of it as "OpenGFX version 2", or maybe that should be "OpenGFX director's edition", "refactored OpenGFX", or perhaps "OpenGFX extra zoom" or "OpenGFX 32-bit". Or some combination of all of them. OpenGFX2 is derived from OpenGFX, but extensively redrawn or revised from original 32-bit sources. Almost all sprites have been updated or revised. It features far better organisation of sprites, extensive use of automated composite sprite generation (using Python of dubious quality) and is drawn and coded with extra zoom levels and 32-bit in mind.
+"OpenGFX2 High Def" has beautiful art for 4x zoom, drawn by hand, but it is not finished: many vehicles and buildings only exist
+at 1x and turn into large pixels when you zoom in. This fork fills those gaps with sprites made by an AI (Claude), so that the
+game looks even at 4x **until the real team gets there**.
 
-OpenGFX2 is a totally separate graphics set to zBase.
+- The team's art always wins. As soon as OpenGFX2 has a 4x sprite of its own, it replaces ours in the next version here.
+- The 1x sprites are never touched. They are the reference that ours have to match.
+- This is not a redesign, and it is not endorsed by the OpenGFX2 team or by OpenTTD. The name says what it is.
 
-## Current Status
+**If you like what you see, the credit belongs to [OpenGFX2](https://github.com/OpenTTD/OpenGFX2).** Go there for the real thing,
+and please do not report problems with our sprites to them.
 
-`OpenGFX2 Classic` is complete and ready to use. There might be bugs though, please post any you find [on GitHub](https://github.com/OpenTTD/OpenGFX2/issues).
+![1x sprites of OpenGFX2 next to the 4x sprites of this fork](slop/gallery/poster.webp)
 
-`OpenGFX2 High Def` isn't complete, but can be used. The landscape (grass, water, trees) and infrastructure (road, rail, bridges) are mostly complete, but the vehicles and houses are generally not. Please post any bugs [to GitHub](https://github.com/OpenTTD/OpenGFX2/issues), except for missing 4x zoom sprites - we know which are missing!
+**[See every sprite this fork adds, 1x above 4x](slop/gallery/README.md)**
 
-## Quick start
+## In the game
 
-### In-game content downloader / BaNaNaS
-It is easiest to use the in-game content downloader (`Check Online Content` in the OpenTTD main menu).
+Left: OpenGFX2 High Def. Right: the same place with this set. What looks sharp on both sides is the team's own work.
 
-To install, search for `OpenGFX2`, tick the checkbox next to "OpenGFX2 Classic" Base graphics, and hit `Download`.
+![A town](slop/gallery/ingame-town.webp)
+![A power station and oil wells](slop/gallery/ingame-industry.webp)
+![An airport](slop/gallery/ingame-airport.webp)
 
-To set as the base graphics set, go to `Game Options > (Graphics) > Base Graphics` from the OpenTTD main menu. Select `OpenGFX2 Classic`, then close the `Game Options` window.
+## Who drew what
 
-### Manual download
-Download a release from [the prebuilt GRF releases](https://github.com/OpenTTD/OpenGFX2/tags) and install using the instructions below.
+Sprites at 4x zoom, counted once each:
 
-These are early release previews not available in the in-game content downloader. This includes base set versions (the "High Def" 32-bit 4x zoom version) and NewGRFs not yet available through the in-game downloader.
+<!-- counts -->
+| | Drawn by the OpenGFX2 team | AI filler | Still 1x |
+|---|---:|---:|---:|
+| Lorries, buses and trams | 296 | 616 | 0 |
+| Trains | 320 | 200 | 0 |
+| Ships | 0 | 32 | 1 |
+| Aircraft and disasters | 0 | 183 | 0 |
+| Airports | 31 | 23 | 0 |
+| Industries | 49 | 314 | 0 |
+| Houses, headquarters and objects | 97 | 268 | 0 |
+| Smoke, explosions and effects | 28 | 54 | 2 |
+| Trees | 476 | 0 | 1 |
+| Signals | 112 | 176 | 0 |
+| Depots, docks, canals and bridges | 1563 | 145 | 68 |
+| Terrain and water | 4081 | 4 | 0 |
+| User interface | 104 | 0 | 805 |
+| Toyland | 1922 | 182 | 730 |
+| **All** | **9079** | **2197** | **1607** |
+<!-- /counts -->
 
-### Installation
-Install the baseset by copying `opengfx2_8.tar` and/or `opengfx2_32ez.tar` into the `baseset` directory for your OpenTTD installation.
+"Still 1x" are nearly all icons of the user interface and the Toyland climate, which are out of scope for now, plus a few empty sprites.
 
-Install the newgrfs by copying each `.grf` file into the `NewGRF` directory for your OpenTTD installation.
+## Install
 
-To set as the base graphics set, go to `Game Options>(Graphics)>Base Graphics` Set and select `OpenGFX2 Classic` (8-bit 1x zoom version) or `OpenGFX2 High Def` (32-bit 4x zoom version).
+1. Download the `.tar` file from the [releases](https://github.com/Siupahc/slopengfx2-high-res/releases). Do not unpack it.
+2. Put it into the `baseset` folder of your OpenTTD folder (on Windows: `Documents\OpenTTD\baseset`).
+3. Start OpenTTD, go to *Game Options > Graphics* and choose *SLOPenGFX 2 High Res*.
+4. To see the difference, zoom in all the way. If the game stops before 4x, change *Maximum zoom in level* and *Highest resolution
+   sprites to use* in the settings.
 
-OpenGFX2 has graphical user preferences. These can be configured in `Game Options>(Graphics)>Base graphics set>Set parameters`. These settings are local graphical changes only. You can freely change them and use them with any save-game, use any server, etc.
+It lives next to OpenGFX2 without conflict, can be changed at any time from the main menu, and works with every savegame and server. It needs about
+450 MB on disk. Made and tested with OpenTTD 16.
 
-If you instead want for force a game or server to use OpenGFX2 graphics you can use the OpenGFX2 NewGRFs.
+## How the sprites are made
 
-Install NewGRFs as normal using `NewGRF settings`.
+By programs, not by an image generator. An AI wrote small Python programs that describe each vehicle or building as a few simple
+shapes, and paint them with the palette, the light and the habits of the original 4x art: flat bands of colour, thin dark
+outlines, no blur. Measures and colours are read off the 1x sprites. Buildings are then coloured by the project's own
+scripts. A person looked at the results, in boards and in the running game, and sent many of them back.
 
-## Building
-If you wish to build your own version of OpenGFX2 instead of using our prebuilt version, you can follow [these instructions](docs/building-opengfx2.md).
+It is still filler. Details that 1x does not show are guesses, some shapes are simpler than a person would draw them, and the far future
+aircraft and the disasters are the weakest.
 
-## Credits
+The programs are in [`slop/`](slop), with notes in [`CLAUDE.md`](CLAUDE.md).
 
-Tramway bell sound derived from [Boxing Bell Signals by Mateusz_Chenc](https://freesound.org/s/520998/) under Creative Commons 0 license.
+## How it stays up to date
+
+Once a week, [`sync_upstream.py`](slop/release/sync_upstream.py) looks at OpenGFX2. If there is news, it takes it in, removes every sprite
+of ours that the team has drawn in the meantime, builds the set and proposes a new version with a picture of what changed. A person
+reads that before it is released. See the [changelog](slop/CHANGELOG.md).
+
+## Build it yourself
+
+You need Linux or WSL with git-lfs, make, Python 3.12 or newer and network access. The first build takes hours, later ones minutes.
+
+    pip install -r slop/release/requirements.txt
+    bash slop/release/build.sh
+
+The result is in `dist/`. More about the build: [building OpenGFX2](docs/building-opengfx2.md).
+
+## Licence and credits
+
+GPL version 2 or later, like OpenGFX2; see [LICENSE](LICENSE). The authors of OpenGFX2 and OpenGFX are listed in [credits.md](credits.md), and
+the original README is kept [here](docs/README-OpenGFX2.md). This fork changes the sprites and code named in [slop/CHANGES.md](slop/CHANGES.md).

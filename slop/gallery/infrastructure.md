@@ -1,6 +1,6 @@
 # Depots, docks, canals and bridges
 
-110 sprites. Above: the original 1x sprite, enlarged four times. Below: our 4x sprite.
+145 sprites. Above: the original 1x sprite, enlarged four times. Below: our 4x sprite.
 
 [All categories](README.md)
 

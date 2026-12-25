@@ -1,0 +1,38 @@
+name: Prepare
+description: Images, Python packages and the generated images of an earlier build
+inputs:
+  token:
+    description: Token that can read the draft release with the cache
+    required: true
+runs:
+  using: composite
+  steps:
+  # LFS traffic is limited, so keep the images between runs. The large drawing files (.pdn and so on) are not needed for a build.
+  - name: Which images
+    shell: bash
+    run: |
+      git config lfs.fetchexclude "*.pdn,*.ase,*.blend"
+      git lfs install --local
+      echo "LFS_KEY=$(git lfs ls-files -l | sha256sum | cut -c1-16)" >> "$GITHUB_ENV"
+  - uses: actions/cache@v4
+    with:
+      path: .git/lfs
+      key: lfs-${{ env.LFS_KEY }}
+      restore-keys: lfs-
+  - name: Images
+    shell: bash
+    run: git lfs pull
+  - uses: actions/setup-python@v5
+    with:
+      python-version: "3.12"
+      cache: pip
+      cache-dependency-path: slop/release/requirements.txt
+  - name: Python packages
+    shell: bash
+    run: pip install -q -r slop/release/requirements.txt
+  # A build from zero takes hours. The draft release "build-cache" holds what the last one generated.
+  - name: Generated images
+    shell: bash
+    env:
+      GH_TOKEN: ${{ inputs.token }}
+    run: gh release download build-cache --pattern generated.tar --dir "$RUNNER_TEMP" || echo "::warning::no build cache, this will take hours"

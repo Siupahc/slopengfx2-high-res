@@ -54,7 +54,7 @@ def main():
     text = "\n".join(p.read_text(encoding="utf8") for p in [*(ROOT / "templates").glob("*.pnml"), *(ROOT / "baseset").rglob("*.pnml")])
     known = {m[1]: (split(m[2]), m[3]) for m in re.finditer(r"template (\w+)\s*\(([^)]*)\)\s*\{(.*?)\n\}", text, re.S)}
     known |= {m[1]: (split(m[2]), m[3]) for m in re.finditer(r"template (\w+)\s*\(([^)]*)\)\s*\{([^\n}]*)\}", text)}
-    pictures, seen = {}, set()
+    pictures, seen, bad = {}, set(), 0
     for m in re.finditer(r'^#ez alternative_sprites\s*\((\w+),[^"]*"\.\./([^"]+)"\s*\)\s*\{(.*)\}', text, re.M):
         source = m[2]
         if source not in pictures:
@@ -69,8 +69,10 @@ def main():
                 seen.add((source, x, y))
                 rows, columns = np.flatnonzero(cell.mean(1) > .9), np.flatnonzero(cell.mean(0) > .9)
                 if len(rows) or len(columns):
+                    bad += 1
                     print(f"{m[1]:8} {source[9:]:60} {x},{y} {w}x{h}: rows {rows[:4]} columns {columns[:4]}")
     print(len(seen), "cells of", len(pictures), "sheets")
+    sys.exit(1 if bad else 0)
 
 
 if __name__ == "__main__":

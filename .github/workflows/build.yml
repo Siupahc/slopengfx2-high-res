@@ -1,0 +1,60 @@
+name: Build and release
+
+# Builds the set. When slop/release/VERSION names a version that has no release yet, makes one:
+# as a draft while the repository is private, public otherwise.
+on:
+  push:
+    branches: [slop]
+    paths: [baseset/**, graphics/**, templates/**, slop/release/**, makefile, .github/**]
+  workflow_dispatch:
+
+concurrency: build
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: ./.github/actions/prepare
+      with:
+        token: ${{ github.token }}
+    - name: Build
+      run: |
+        [ ! -f "$RUNNER_TEMP/generated.tar" ] || python slop/release/cache.py restore "$RUNNER_TEMP/generated.tar" | tee "$RUNNER_TEMP/restored"
+        rm -f "$RUNNER_TEMP/generated.tar"
+        bash slop/release/build.sh > build.log 2>&1 || { tail -50 build.log; exit 1; }
+        tail -5 build.log
+    - name: Look for white frames inside sprites
+      run: python slop/tools/check_frames.py .
+    - name: Release
+      env:
+        PRIVATE: ${{ github.event.repository.private }}
+      run: |
+        version=$(cat slop/release/VERSION)
+        state=$(gh release view "v$version" --json isDraft --jq .isDraft || echo none)
+        awk -v v="## $version" 'index($0, "## ") == 1 { on = ($0 == v || index($0, v " ") == 1); next } on' slop/CHANGELOG.md > notes.md
+        if [ "$state" = false ]; then
+          echo "Version $version is out already. Raise slop/release/VERSION for a new one." >> "$GITHUB_STEP_SUMMARY"
+        elif [ "$state" = true ]; then
+          gh release upload "v$version" dist/*.tar --clobber
+        else
+          gh release create "v$version" dist/*.tar --title "SLOPenGFX 2 High Res $version" --notes-file notes.md \
+            --target "$GITHUB_SHA" $([ "$PRIVATE" = true ] && echo --draft)
+        fi
+    - name: Keep the generated images for the next build
+      run: |
+        if [ -f "$RUNNER_TEMP/restored" ] && grep -q "^0 sources" "$RUNNER_TEMP/restored"; then exit 0; fi
+        python slop/release/cache.py save "$RUNNER_TEMP/generated.tar"
+        gh release view build-cache > /dev/null 2>&1 || gh release create build-cache --draft --title "Build cache" --notes "Generated images for the build. Not a version to install."
+        gh release upload build-cache "$RUNNER_TEMP/generated.tar" --clobber

@@ -139,9 +139,10 @@ def main():
     base = git("merge-base", old, new).strip()  # differs from old only when REF is a side branch, for a rehearsal
     rehearsal = base != old
     changed = [f for f in git("diff", "--name-only", base, new).split("\n") if f]
-    images = [f for f in changed if f.endswith(".png")]
-    if images:
-        subprocess.run(["git", "lfs", "fetch", "upstream", new, "--include", ",".join(images)], cwd=ROOT, check=True)
+    # every changed file in LFS, sources too: we could not push a commit without them
+    stored = [f for f in changed if f.endswith((".png", ".gif", ".pdn", ".ase", ".blend"))]
+    for i in range(0, len(stored), 400):
+        subprocess.run(["git", "lfs", "fetch", "upstream", new, "--include", ",".join(stored[i:i + 400]), "--exclude", ""], cwd=ROOT, check=True)
     head, was, now = Tree("HEAD"), Tree(base), Tree(new)
     help_wanted, notes = [], []
 
