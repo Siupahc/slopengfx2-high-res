@@ -221,14 +221,14 @@ def main():
         if not (ROOT / path).exists():
             continue
         text = (ROOT / path).read_bytes().decode("utf-8").replace("\r\n", "\n")
-        theirs = {k: {same(s) for s in v} for k, v in by_block(show(now, path) or "").items()}
-        cut, seen = [], set()
+        theirs = {k: [same(s) for s in v] for k, v in by_block(show(now, path) or "").items()}
+        cut, seen = [], []
         for name, order, a, b in statements(text):
             key, line = (path, name, order), same(text[a:b])
-            upstream = line in theirs.get((name, order), ())
-            if (key in gone and not upstream) or (key in enlargements and upstream) or (key, line) in seen:
+            upstream = theirs.get((name, order), []).count(line)
+            if (key in gone and not upstream) or (key in enlargements and upstream) or seen.count((key, line)) >= max(upstream, 1):  # upstream has a few lines twice
                 cut.append((a, b))
-            seen.add((key, line))
+            seen.append((key, line))
         for a, b in reversed(cut):
             text = text[:a] + text[b:]
         for name, order, a, b in reversed(statements(text)):
@@ -284,11 +284,11 @@ def main():
     lines = ["**Rehearsal** with a side branch, do not merge.", ""] if rehearsal else []
     lines += [f"OpenGFX2 moved from `{old[:7]}` to `{new[:7]}`. This would become version **{version}**.", "",
              "Changes upstream:", *(f"- {s}" for s in git("log", "--format=%s (%an)", f"{base}..{new}").split("\n")[:40] if s), ""]
-    lines += [f"## {count} of our sprites replaced by the team's", ""] + [f"- `{b.name}` in `{b.file.rpartition('/')[2]}`" for b, _ in replaced] + [""]
+    lines += [f"## {count} of our sprites replaced by the team's", ""] + listing(b for b, _ in replaced)
     if stale:
-        lines += ["## The 1x changed, ours may need a new drawing", ""] + [f"- `{b.name}` in `{b.file.rpartition('/')[2]}`" for b in stale] + [""]
+        lines += ["## The 1x changed, ours may need a new drawing", ""] + listing(stale)
     if enlargements:
-        lines += ["## Upstream only has the 1x enlarged, ours stays", ""] + [f"- `{k[1]}` in `{k[0].rpartition('/')[2]}`" for k in sorted(enlargements)] + [""]
+        lines += ["## Upstream only has the 1x enlarged, ours stays", ""] + listing(b for b in kept if b.key in enlargements)
     if notes:
         lines += ["## Done on the way", ""] + [f"- {n}" for n in notes] + [""]
     if help_wanted:
@@ -306,6 +306,14 @@ def main():
         message = f"Update to OpenGFX2 {new[:7]}, version {version}\n\nUpstream authors: {', '.join(authors)}\n{count} of our sprites replaced by theirs."
         subprocess.run(["git", "commit", "-q", "-m", message], cwd=ROOT, check=True)
     sys.exit(3 if help_wanted else 0)
+
+
+def listing(some):
+    """Block names per file, so that hundreds of them stay readable."""
+    files = {}
+    for b in some:
+        files.setdefault(b.file.rpartition("/")[2], []).append(f"`{b.name}`")
+    return [f"- {f}: {', '.join(names[:12])}{f' and {len(names) - 12} more' if len(names) > 12 else ''}" for f, names in files.items()] + [""]
 
 
 def before_after(replaced, head, now, limit=24):
