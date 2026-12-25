@@ -2,6 +2,29 @@
  * which is the only time the game shows the N, E, S and W sprites. */
 class SlopYard extends AIController {
 	function Start();
+	function Parade(depot, fleet);
+}
+
+/* One of every model of a generation (1 to 3), or every bus (4). Without orders they just drive around. */
+function SlopYard::Parade(depot, fleet)
+{
+	/* Road vehicles start at engine 116: four buses, then three generations for each cargo. */
+	local engines = [];
+	local all = AIEngineList(AIVehicle.VT_ROAD);
+	all.Sort(AIList.SORT_BY_ITEM, true);
+	foreach (e, _ in all) {
+		if (fleet == 4 ? e < 120 : e >= 120 && (e - 120) % 3 == fleet - 1) engines.append(e);
+	}
+	foreach (e in engines) AILog.Info(AIEngine.GetName(e));
+	local count = engines.len() == 0 ? 0 : max(18, engines.len());
+	for (local n = 0; n < count; n++) {
+		local v = AIVehicle.BuildVehicle(depot, engines[n % engines.len()]);
+		if (!AIVehicle.IsValidVehicle(v)) { AILog.Error("vehicle: " + AIError.GetLastErrorString()); continue; }
+		AIVehicle.StartStopVehicle(v);
+		this.Sleep(25);
+	}
+	AILog.Info("parade ready");
+	while (true) this.Sleep(1000);
 }
 
 function SlopYard::Start()
@@ -39,6 +62,11 @@ function SlopYard::Start()
 	AIRoad.BuildRoadDepot(at(1, 6), at(0, 6));
 	road(at(1, 6), at(0, 6));
 
+	local fleet = this.GetSetting("fleet");
+	if (fleet > 0) {
+		this.Parade(at(1, 6), fleet);
+		return;
+	}
 	local names = ["Uhl Coal", "Balogh Coal"];
 	local engines = [];
 	foreach (name in names) {

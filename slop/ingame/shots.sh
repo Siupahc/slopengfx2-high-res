@@ -1,6 +1,7 @@
 #!/bin/bash
 # Screenshots of a real, offscreen OpenTTD at 4x zoom. Runs in WSL, with its own config and data folder.
 # Usage: shots.sh OUTDIR [COUNT] [YEAR] [COLOUR]   (BASESET=file.tar for another set than our last build)
+# FLEET=1..3 shows one lorry of every kind of that generation, FLEET=4 the buses; CLIMATE=arctic or tropic.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
@@ -42,7 +43,7 @@ vehicle_breakdowns = 0
 [game_creation]
 map_x = 6
 map_y = 6
-landscape = temperate
+landscape = ${CLIMATE:-temperate}
 starting_year = $YEAR
 tree_placer = 0
 snow_line_height = 15
@@ -53,8 +54,8 @@ never_expire_vehicles = true
 [ai]
 ai_in_multiplayer = true
 [ai_players]
-SlopYard = colour=$COLOUR
-SlopYard = colour=$COLOUR
+SlopYard = colour=$COLOUR,fleet=${FLEET:-0}
+SlopYard = colour=$COLOUR,fleet=${FLEET:-0}
 C
 cd "$RUN"
 game() { HOME="$RUN" XDG_CONFIG_HOME="$RUN" XDG_DATA_HOME="$RUN" ./openttd -X -x -c "$RUN/openttd.cfg" -I "$SET" -s null -m null "$@"; }

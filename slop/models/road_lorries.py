@@ -297,8 +297,3 @@ def cab_second(view=2, wheels=True):
 def first(kind, view):
     body, wheels, lights = {"coal": (coal_box, (6.5, 10.5), 2.4), "mail": (mail_body, (7.4,), 2.4), "oil": (oil_body, (6.4,), 1.9)}[kind]
     return body() + [wheel(x, view) for x in wheels + (23.6,)] + [chassis(), rear_bumper(), tail_lights(lights)] + cab_first()
-
-
-def second_body(kind, view):
-    """Body without the rounded mudguards of the first generation."""
-    return {"coal": lambda: coal_box(False)}[kind]() + [wheel(x, view) for x in (6.5, 10.5)] + [chassis(), rear_bumper(), tail_lights()]

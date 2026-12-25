@@ -9,6 +9,7 @@ class SlopYard extends AIInfo {
 	function GetAPIVersion()  { return "15"; }
 	function GetSettings() {
 		AddSetting({name = "colour", description = "Company colour", default_value = 0, min_value = 0, max_value = 15, flags = CONFIG_NONE});
+		AddSetting({name = "fleet", description = "0 coal lorries, 1-3 one lorry generation, 4 buses", default_value = 0, min_value = 0, max_value = 4, flags = CONFIG_NONE});
 	}
 }
 RegisterAI(SlopYard());
