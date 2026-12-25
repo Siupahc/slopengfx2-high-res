@@ -35,14 +35,19 @@ AWAY = (0, 1, 7)  # views where the body hides part of the cab
 
 CABS = {"second": lorries.cab_second, "third": getattr(lorries, "cab_third", None)}
 # Steps lighter, so that the cab is on average as light as at 1x.
-LIFT = {"second": {0: .4, 1: .4, 2: .25, 3: .45, 4: .2, 5: .8, 6: .25, 7: .25}, "third": {}}
+LIFT = {"second": {0: .4, 1: .4, 2: .25, 3: .45, 4: .2, 5: .8, 6: .25, 7: .25}, "third": {0: .2, 1: .2, 2: .4, 3: .5, 4: .8, 5: .5, 6: .4}}
 CAB_FIT = {"second": {  # started from --fit, then set by hand: keep the slopes near the 2:1 lines of the body
     0: {"oy": -1.1, "ky": .08},  # flatter, so that a strip of the back wall shows
     1: {"kz": -.12, "kx": .06, "ox": -1.66, "ky": -.03, "oy": .75, "wx": -.04},
     2: {"ox": -.3, "wy": -.08},
     3: {"kz": -.15, "kx": .05, "ox": -1.35, "ky": .025, "oy": -.6},
     4: {"oy": .8}}}
-CAB_FIT["third"] = dict(CAB_FIT["second"])
+CAB_FIT["third"] = {
+    0: {"oy": .745},
+    1: {"kz": -.113, "oy": .712, "ox": -3.159, "kx": .111},
+    2: {"kz": .05, "oy": .25, "ox": -1.952, "kx": .068, "wy": -.024},
+    3: {"kz": -.138, "ky": .058, "oy": -1.405},
+    4: {"oy": .539, "ky": .019}}
 for _f in CAB_FIT.values():
     _f.update({5: _f[3], 6: _f[2], 7: _f[1]})
 # Upstream's front wheel is reused: centre and radii in the older sheet, and how far it moves (1x pixels).
@@ -146,6 +151,11 @@ def cab_mask(zoom, generation, sprite, view):
                 rim = widen(part, 1) & ~part
                 if (rim & same).sum() + .5 * (rim & ~filled(a)).sum() > .55 * rim.sum() and (rim & same).any():
                     same |= part
+            if sprite[1] and view:  # in front of the body, a load adds nothing: the rest is an older cab redrawn there
+                x, _ = grid(view)
+                empty = (sprite[0], 0, sprite[2])
+                body = filled(cell(zoom, generation, empty, view)) & ~cab_mask(zoom, generation, empty, view)
+                same |= ((x > 16.6) if view == 1 else (x < 5.4)) & filled(a) & ~body
     return same
 
 
@@ -356,6 +366,11 @@ def draw_body(sprite, view, generation, new_cab):
     img = np.full_like(old4, 0)
     img[...] = (0, 0, 255)
     img[body] = old4[body]
+    if sprite[2] in (7, 8) and view in (1, 7):  # ends of planks that used to show under the older cab
+        x, _ = grid(view)
+        scrap = body & ((x > 15.9) if view == 1 else (x < 6.1)) & (old4[..., 0] > old4[..., 2] + 20)
+        img[scrap] = (0, 0, 255)
+        body &= ~scrap
     if view in PANEL:
         colour, guard = shared_mudguard(view, sprite[2] in TANDEM)
         guard = guard & body & (old4 == colour).all(2)

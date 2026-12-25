@@ -297,3 +297,64 @@ def cab_second(view=2, wheels=True):
 def first(kind, view):
     body, wheels, lights = {"coal": (coal_box, (6.5, 10.5), 2.4), "mail": (mail_body, (7.4,), 2.4), "oil": (oil_body, (6.4,), 1.9)}[kind]
     return body() + [wheel(x, view) for x in wheels + (23.6,)] + [chassis(), rear_bumper(), tail_lights(lights)] + cab_first()
+
+
+def cab_third(view=2, wheels=True):
+    """1990s cab: one glass bubble from the roof hoop down to a blue bumper, yellow headlights at its corners."""
+    side = prism(1, [(21.4, 1.5), (21.4, 8.2), (22.0, 8.65), (23.5, 8.65), (26.3, 6.3), (27.0, 4.8), (27.3, 3.0), (27.2, 1.1), (25.6, 1.1)], -3.95, 3.95, .4)
+    bend = 9 if view == 4 else 5.35  # the windscreen is curved
+    plan = intersect(cyl(2, (27.35 - bend, 0, 6), bend, 8), box(21.4, 30, -3.95, 3.95, 0, 12, .3))
+    camber = cyl(0, (24, 0, -8.6), 17.4, 9)
+    ax = 23.8 if view in (2, 6) else 23.5
+    arch = mirror_y(cyl(1, (ax, 3.6, 1.75), 2.05, 1.1))
+    shape = cut(intersect(side, plan, camber), arch)
+    if view != 4:
+        shape = cut(shape, mirror_y(box(24, 28, 2.95, 5, 0, 1.5)))
+
+    def paint(p, n, view):
+        x, y, z = p.T
+        ay = np.abs(y)
+        flank, back, roof = np.abs(n[:, 1]) > .75, n[:, 0] < -.6, n[:, 2] > .8
+        ahead = ~flank & ~back & (x > 23.3)
+        c = Canvas(p, "cc", 3.1)
+        c.add(~roof & (z < 3), -.5)
+        hoop = 22.55 + np.clip(z - 2.8, 0, 9) * .17  # where the glass starts
+        inside = (x > hoop) & (z > 2.95) & (z < {0: 0, 1: 7.9, 7: 7.9}.get(view, 20))
+        # Side: seam behind the hoop, light edge along the glass, arch lip.
+        c.mark(flank & line(z, 2.75, .14) & (x > hoop - .2), 1.5)
+        c.mark(flank & line(x, 21.65, .14) & (z < 7.9), 1)
+        c.mark(line(x, hoop - .16, .14) & (z > 2.75) & ~back, 1.6)
+        c.mark(flank & (np.abs(np.hypot(x - ax, z - 1.75) - 2.25) < .14) & (z < 2.9), 1)
+        c.put((np.hypot(x - ax, z - 1.75) < 2.12) & (ay < 3.9), "grey", .6)
+        post = 26.1 - np.clip(z - 6, 0, 9) * .95  # corner between the side window and the windscreen
+        side_glass = inside & (flank | (ay > 2.9) & (x < post) if view in (2, 6) else flank | (ay > 3.4))
+        # Glass: dark side windows, lighter windscreen, a thin post at the corner.
+        c.put(side_glass, "glass", 1.0 + (x - 23) * .25 + (.5 if view in (5, 7) else 0))
+        shine = y * {3: -1, 4: -1, 5: -1}.get(view, 0)  # to the right of the screen
+        band = shine + (z - 5.4) * .7
+        c.put(inside & ~side_glass, "glass", (2.8 if view == 5 else 2.2) + .4 * band + 1.1 * (between(band, -.2, 1.2) | between(band, 2.0, 2.6)))
+        if view in (2, 3, 5, 6):
+            c.draw(inside & (line(x, post, .1) & (ay > 3.2) if view in (2, 6) else line(ay, 3.4, .09) & ~flank), "glass", 0)
+        c.draw((x > hoop) & line(z, 2.95, .12) & ahead, "grey", 1)
+        c.draw(inside & line(x, hoop + .1, .1) & ~flank & (view in (3, 4, 5)), "cc", 1)
+        if view == 4:  # tyres
+            c.put((ay > 3.05) & (z < 1.6), "grey", .8)
+        # Bumper: light upper edge, a seam, an air slot between the lamps.
+        c.mark(ahead & line(z, 2.65, .14), 1.5)
+        c.mark(ahead & line(z, 1.62, .11) & (ay < 1.9), -2)
+        c.mark(ahead & line(z, 1.42, .11) & (ay < 1.9), 1)
+        # Back wall: shadow under the roof edge, pressed seams.
+        c.mark(back & line(z, 7.95, .13), -1)
+        c.mark(back & (line(ay, .45, .12) | line(ay, 2.6, .12)) & (z < 7.6), -1)
+        c.mark(back & (line(ay, .72, .12) | line(ay, 2.87, .12)) & (z < 7.6), 1)
+        rim = line(x, 22.05, .16) & (ay < 3.55) & (view in (2, 6)) | line(ay, 3.5, .13) & between(x, 22, 23.2)
+        c.mark(roof & rim, 1)
+        return c.out()
+
+    def lamp(p, n, view):
+        c = Canvas(p, "yellow", 4.1)
+        c.draw(line(np.abs(p[:, 1]), 2.75, .45) & between(p[:, 2], 1.75, 2.25) | (view in (2, 6)) & between(p[:, 2], 1.8, 2.4), "yellow", 5)
+        return c.out()
+
+    lamps = [Part(mirror_y(box(26.0, 27.15, 2.2, 3.35, 1.6, 2.4, .15)), lamp, 0, .3)] if view in (2, 3, 4, 5, 6) else []
+    return [Part(shape, paint)] + lamps + ([wheel(23.5, view)] if wheels else [])

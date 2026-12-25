@@ -140,6 +140,11 @@ and third generation have exactly the same bodies as the first, minus the rounde
 - in the arctic and tropical second generation sheets, upstream's 1x views N, NE and NW still show the *first* generation
   cab. At 4x we use the second generation cab there, like in the other directions and in the temperate sheet.
 
+Third generation cab (**not yet reviewed by the owner**): one glass bubble from a blue roof hoop to a blue bumper, with
+yellow headlights at its corners, a curved windscreen and a thin dark post at the side window. Same bodies as the second.
+Upstream redrew the older cab behind some loads (rubber, for instance), so comparing rows misses it there: in front of the
+body, anything a loaded sprite adds to the empty one is treated as old cab (`cab_mask`).
+
 ## Before any release
 
 Give the set its own identity, or it collides with upstream's: name, `shortname` (upstream High Def is `ogFX`; idea:
