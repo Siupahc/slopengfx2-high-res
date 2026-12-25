@@ -16,7 +16,7 @@ for argument in sys.argv[1:]:
     argument, _, only = argument.partition("@")
     name, _, big = argument.partition("=")
     NAMES[name], ONLY[name] = big or name, set(only.split(",")) - {""}
-HEAD = re.compile(r'\s*(?:base_graphics|replacenew|replace)\s+(\w+)\(\s*\w+\s*,\s*"([^"]*/)64/((?:\w+/)?)(\w+)_8bpp\.png"\s*(?:,\s*\d+\s*)?\)'
+HEAD = re.compile(r'\s*(?:(?:base_graphics|replacenew|replace)\s+(\w+)\(\s*\w+|spriteset\s*\(\s*(\w+))\s*,\s*"([^"]*/)64/((?:\w+/)?)(\w+)_8bpp\.png"\s*(?:,\s*\d+\s*)?\)'
                   r'\s*\{\s*(\w+)\(((?:[^)]*,)?)\s*1\s*(,\s*\d+\s*)?\)\s*\}')  # template_house_1x1 has the height after the zoom
 for path in sorted((ROOT / "baseset/nml").rglob("*.pnml")):
     if "toyland" in path.parent.name:
@@ -27,6 +27,7 @@ for path in sorted((ROOT / "baseset/nml").rglob("*.pnml")):
     for i, text in enumerate(lines):
         out.append(text)
         m = HEAD.match(text)
+        m = m and [m[0], m[1] or m[2], *m.groups()[2:]]  # a spriteset has its name inside the brackets
         if not m or m[4] not in NAMES or ONLY[m[4]] and m[1] not in ONLY[m[4]]:
             continue
         after = [s.strip() for s in lines[i + 1:i + 4]]

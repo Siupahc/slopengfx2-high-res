@@ -36,3 +36,4 @@ base_graphics spr4023(4023, "../graphics/terrain/64/pygen/temperate_groundtiles_
 
 //4042-4060 fully rocky ground (not used in OpenTTD or even TTD)
 base_graphics spr4042(4042, "../graphics/terrain/64/pygen/temperate_groundtiles_rocks_alt_gridline_8bpp.png") { template_groundtiles(0, 0, 1) } // temperate rocky terrain used for unused sprites
+#ez alternative_sprites(spr4042, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/terrain/256/pygen/temperate_groundtiles_rocks_alt_gridline_8bpp.png") { template_groundtiles(0, 0, 4) }
