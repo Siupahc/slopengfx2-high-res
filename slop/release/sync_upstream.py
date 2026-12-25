@@ -235,8 +235,8 @@ def main():
             if (path, name, order) in stay:
                 part = text[a:b]
                 for one, two in move.items():
-                    folder, _, base = one.rpartition("/")
-                    part = re.sub(rf"({re.escape(folder)}/(?:pygen/)?){re.escape(base)}(?=_\w+\.png)", rf"\g<1>{two.rpartition('/')[2]}", part)
+                    folder, _, tail = one.rpartition("/")
+                    part = re.sub(rf"({re.escape(folder)}/(?:pygen/)?){re.escape(tail)}(?=_\w+\.png)", rf"\g<1>{two.rpartition('/')[2]}", part)
                 text = text[:a] + part + text[b:]
         (ROOT / path).write_bytes(text.encode("utf-8"))
 
