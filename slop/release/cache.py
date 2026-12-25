@@ -24,7 +24,7 @@ def tracked():
 
 def save(archive):
     out = subprocess.run(["git", "ls-files", "-oi", "--exclude-standard", "-z", "graphics", "baseset"], capture_output=True, check=True).stdout.decode()
-    keep = [p for p in out.split("\0") if p and "__pycache__" not in p and not p.endswith((".tar", ".zip", ".obg"))
+    keep = [p for p in out.split("\0") if p and "__pycache__" not in p and not p.endswith((".tar", ".zip", ".obg", ".grf", ".log"))
             and not p.startswith(FONTS.as_posix())]
     keep += [p for p in ("graphics_4.tmp",) if os.path.exists(p)]
     LIST.write_text(json.dumps(tracked()))

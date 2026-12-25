@@ -7,7 +7,6 @@ Upstream's makefile stays as it is, so the package it makes itself still says Op
 import re
 import sys
 import tarfile
-import zipfile
 from pathlib import Path
 
 from identity import DESCRIPTION, FILE, NAME, SHORTNAME, URL, VERSION, number
@@ -45,10 +44,7 @@ def main():
             info.mode = 0o644
             with open(source, "rb") as f:
                 tar.addfile(info, f)
-    with zipfile.ZipFile(out / f"{top}.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        z.write(pack, pack.name)
-    for p in (pack, out / f"{top}.zip"):
-        print(p, f"{p.stat().st_size / 1e6:.0f} MB")
+    print(pack, f"{pack.stat().st_size / 1e6:.0f} MB")
 
 
 if __name__ == "__main__":
