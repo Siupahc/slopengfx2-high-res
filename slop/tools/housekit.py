@@ -124,6 +124,7 @@ class House(Cell):
             self.box(v[0], v[1], v[2], v[2] + w, *v[4:], mat)
         if "R" in sides:
             self.box(v[0], v[0] + w, *v[2:], mat)
+        return self
 
     def body(self, p0, p1, q0, q1, z0, z1, left, right, mat="alt", roof="roof", rim=1, drop=1, sides="LRlr", inner=None, floor=True):
         """Four walls. Finished: a flat roof `drop` under the edge of the wall. Frame: open to the sky, far walls seen from inside."""

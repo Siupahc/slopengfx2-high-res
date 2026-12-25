@@ -281,6 +281,8 @@ def saw_shed_b(stage):
     c.pipe([(21.75, -.25, 10.75), (21.75, -.25, .25)], .5)
     stack(c, 8.5, 64.5, 8.5, 16, 7.5)
     stack(c, 23, 69.5, 8, 15.5, 8)
+    c.layer()  # offcuts and sawdust
+    melt(c, "industries/temperate/64/sawmill", (66, 1), (45, 48, 14, 15), 1.1)
     return c
 
 
@@ -489,6 +491,8 @@ def distillery(stage):
     a, b = c.on(26.5, 110.5), c.on(31, 111)
     c.pipe([(*a, 64.5), (*a, 72.5)], .95).pipe([(*b, 65), (*b, 77)], .95, "wood")
     c.round(*b, 1.3, 77, 82, "steel")
+    c.layer()
+    melt(c, "industries/temperate/64/oil_refinery", (131, 1), (26, 4, 14, 25), 1.3, skip=((148, 148, 148), (116, 116, 116), (64, 64, 64), (16, 16, 16), (168, 168, 168)))
     v = c.on(22.7, 115)
     c.pipe([(*v, .5), (*v, 62.5)], .95, "wood")
     for z in (62, 48, 36.5, 23):
@@ -997,10 +1001,10 @@ FARM = [farmhouse, cattle_barns, hay_barn, silos, pig_pen]
 
 
 # --- iron ore mine ---
-def trestle(c, p0, p1, q0, q1, z0, z1, step=5, sides="LR", w=1.2):
-    """Steel legs with crosses along the two near sides (and the far ones, seen through)."""
+def trestle(c, p0, p1, q0, q1, z0, z1, step=5, sides="LR", w=1.2, rows=()):
+    """Steel legs with crosses along the two near sides (and the far ones, seen through), and along `rows` of their own."""
     n, m = max(int(round((p1 - p0) / step)), 1), max(int(round((q1 - q0) / step)), 1)
-    rows = []
+    rows = [[(a + (b - a) * k / n, u + (v - u) * k / n) for k in range(n + 1)] for a, u, b, v, n in rows]
     if "R" in sides:
         rows += [[(p1 - w, q0 + (q1 - q0 - w) * k / m) for k in range(m, -1, -1)], [(p0, q0 + (q1 - q0 - w) * k / m) for k in range(m, -1, -1)]]
     if "L" in sides:
@@ -1026,9 +1030,11 @@ def mill_wall(us, zs, extra=(), w=2.25, h=2.75, mat="alt", frame="pale"):
 
 
 def iron_mine(stage):
-    if stage == 2:
-        return None
     c = Works(stage, 128, 147, 147.75, 256)
+    if stage == 2:  # the trestles alone, round their pits
+        trestle(c, 73, 91, 47, 65, -7, 0, 4.5)
+        trestle(c, 0, 0, 0, 0, -9.5, 0, sides="", rows=[(62.8, 23, 47, 23, 4), (47, 28.8, 47, 23, 1)])
+        return trestle(c, 0, 0, 0, 0, -8, 0, sides="", rows=[(38.3, 77.3, 38.3, 52.5, 5), (38.3, 52.5, 21.5, 52.5, 4), (21.5, 64.3, 21.5, 52.5, 3)])
     # The ore bin.
     p, q = 73, 47
     trestle(c, p, p + 18, q, q + 18, -7, 0, 4.5)
