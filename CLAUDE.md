@@ -48,15 +48,15 @@ includes climate and parameter variants:
 |---|---|---|---|---|
 | Road vehicles and trams | 912 | 0 | 296 | 616 (now all done) |
 | Trees | 2083 | 0 | 1584 | 499 |
-| Industries | 390 | 49 | 0 | 341 |
+| Industries | 390 | 49 | 0 | 341 (now all done) |
 | Terrain and water | 6284 | 5977 | 3 | 304 |
 | Signals | 320 | 80 | 16 | 224 |
-| Houses | 379 | 167 | 1 | 211 |
+| Houses | 379 | 167 | 1 | 211 (now all done) |
 | Trains | 520 | 0 | 320 | 200 (now all done) |
 | Aircraft | 183 | 0 | 0 | 183 (19 left: disasters) |
 | Roads, rails, tunnels | 1131 | 969 | 18 | 144 |
-| Airports | 74 | 0 | 0 | 74 (done, not reviewed yet) |
-| Headquarters, objects | 62 | 1 | 0 | 61 |
+| Airports | 74 | 0 | 0 | 74 (now all done) |
+| Headquarters, objects | 62 | 1 | 0 | 61 (headquarters done) |
 | Ships | 33 | 0 | 0 | 33 (done) |
 | Smoke, explosions | 59 | 0 | 28 | 31 |
 | Bridges | 300 | 48 | 236 | 16 |
@@ -64,7 +64,8 @@ includes climate and parameter variants:
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: all vehicles and the airports are drawn. Next, once the owner has reviewed the airports: houses and industries.
+Order: vehicles, airports, houses, headquarters, the park and industries are drawn. Left: trees, signals, smoke and explosions, canals and locks,
+some rail and road pieces, disaster aircraft.
 
 ## Calibration: Zephyris' own 1x/4x pairs
 
@@ -204,7 +205,7 @@ Ships and aircraft (drawn 2026-12-25; ships approved, aircraft accepted as a fir
 
 ### Buildings: `shapekit.py`
 
-Drawn 2026-12-25, first case: airports. `slop/tools/make_airports.py` (10 seconds) writes all sources, shapes are in
+First case: airports (style approved 2026-12-25; the owner asked for less smooth concrete, so it got some grain). `slop/tools/make_airports.py` (10 seconds) writes all sources, shapes are in
 `slop/models/airports.py`, windsock and radar in `airfield_effects.py`. The way of working:
 
 - We draw only what upstream draws by hand: flat `*_shape.png`, three tones per material. Upstream's own `shapeproc.py` then
@@ -222,6 +223,21 @@ Drawn 2026-12-25, first case: airports. `slop/tools/make_airports.py` (10 second
 - The building of the oil refinery (2095) and the transmitter (2601) are in the airport sheet and done; its construction
   stages (2093, 2094) are not.
 - Still 1x: airport previews in the build window, everything in Toyland.
+
+### Houses and industries: `housekit.py`, `workskit.py`
+
+Drawn after the owner's go of 2026-12-25 ("tu peux y aller"). Models in `slop/models/{houses,blocks,industries}_*.py`, `headquarters.py`.
+Order of the scripts, a few minutes in all: `make_houses.py`, `make_bases.py`, `make_rocks.py`, then `make_effects.py` and `make_park.py`.
+
+- `make_houses.py --look OUT.png --zoom N --stage 012 i-tropical/watertower:0` draws one cell next to the 1x, in seconds, and prints the overlap.
+  `preview.sh` runs upstream's colouring on a sheet without the build. `unroll.py` reads the measures of a wall.
+- A building is written once and drawn in its three stages. Units are 1x pixels, quarters are 4x pixels. p goes to the upper left, q to the
+  upper right, u counts from the near corner of a box. At one pixel the greatest z wins; `c.layer()` puts what follows in front.
+- Round things (tanks, chimneys, balls) get their shade from the 1x `_overlayshading`, smoothly enlarged, or from `c.tint`.
+- Grounds: `groundkit.py` redraws the `*_base_shape.png`. Tracks and soil get wavy borders, lots and roads straight ones.
+- Mine rocks: `make_rocks.py` takes the detail from upstream's own 1x/4x pairs of rocky terrain.
+- Plants (`cut_plants.py`, `make_park.py`): upstream pasted its 1x trees, so an exact match finds the place in its 4x trees.
+- Big buildings need their 1x `_tilemask` redrawn (`enlarge_tilemask.py`), not multiplied by 4: a tile is 127 rows high, not 128.
 
 ## Before any release
 
@@ -273,6 +289,8 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 - `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains (the 7 newest, more jam the ring), 6 monorail,
   7 maglev, 8 ships (in a basin of canals), 9 aircraft, 10 modern airports, 11 old airport and heliport, 12 helicopters only, `CLIMATE=arctic|tropic` the others.
   Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
+- `FLEET=13 TOWN=150 [SNOWLINE=2]` grows a city, `FLEET=13 INDUSTRY=n` builds one industry of every kind from number n on; `WARM=0` shows them
+  under construction. Some kinds refuse to stand together, so use several n (1, 2, 5, 10).
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 
 Results so far are in `slop/docs/results/`.
