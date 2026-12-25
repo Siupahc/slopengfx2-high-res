@@ -10,9 +10,9 @@ VERSION = (Path(__file__).parent / "VERSION").read_text().strip()
 DESCRIPTION = {
     "": "Unofficial fork of OpenGFX2 High Def by Zephyris. AI-made filler for the 4x zoom sprites that the OpenGFX2 team "
         "has not drawn yet; theirs replace ours as they come out. Not made or endorsed by the OpenGFX2 team. GPL v2+.",
-    "fr_FR": "Fork non officiel d'OpenGFX2 High Def de Zephyris. Remplissage fait par IA pour les sprites en zoom 4x que l'équipe "
-             "d'OpenGFX2 n'a pas encore dessinés ; les siens remplacent les nôtres dès qu'ils sortent. Ni fait ni approuvé par "
-             "l'équipe d'OpenGFX2. GPL v2+.",
+    "fr_FR": "Fork non officiel d'OpenGFX2 High Def de Zephyris. Remplissage fait par IA pour les sprites en zoom 4x que l'Ã©quipe "
+             "d'OpenGFX2 n'a pas encore dessinÃ©s ; les siens remplacent les nÃ´tres dÃ¨s qu'ils sortent. Ni fait ni approuvÃ© par "
+             "l'Ã©quipe d'OpenGFX2. GPL v2+.",
 }
 
 
