@@ -227,8 +227,11 @@ def sheet(source, cells, swap=False):
         for x in np.where(~frame[2] & frame[2][np.r_[0, :len(frame[2]) - 1]])[0]:
             blue[0, x + 1:x + 4], blue[0, x + 4:x + 7] = small[0, x + 4:x + 7], small[0, x + 1:x + 4]
     out = np.kron(blue, np.ones((4, 4, 1), np.uint8))
+    # The templates read three rows more than a cell has: they must not be white, not even under an empty cell.
+    for y in np.flatnonzero((blue == 255).all(2).mean(1) > .5):
+        if y > 1:
+            out[y * 4:y * 4 + 3] = out[y * 4 - 1]
     for (x, y), cell in cells.items():
-        # The templates read three rows more than a cell has: they must not be white.
         out[y * 4 + cell.h:(y * 4 + cell.h) // 4 * 4 + 3, x * 4:x * 4 + cell.w] = RGB[0]
         out[y * 4:y * 4 + cell.h, x * 4:x * 4 + cell.w] = rgb(cell.result())
     return Image.fromarray(out)

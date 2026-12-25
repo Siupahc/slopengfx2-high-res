@@ -51,6 +51,8 @@ def main():
         cell = (slice(1, 65), slice(1 + 65 * k, 65 + 65 * k))
         big = tuple(slice(s.start * 4, s.stop * 4) for s in cell)
         out[big], mask[big] = BLUE, BLUE
+        below = slice(260, 263), big[1]  # the game reads three rows further than the cell
+        out[below], mask[below] = BLUE, BLUE
         tile = [np.full((64 * z, 64 * z, 3), BLUE, np.uint8) for z in (1, 4)]
         tile[0][32:63], tile[1][128:255] = grass[0][1:32, 1:65], grass[1][4:131, 4:260]
         inside = [(t != BLUE).any(2) for t in tile]

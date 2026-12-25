@@ -3,7 +3,7 @@
 # Usage: shots.sh OUTDIR [COUNT] [YEAR] [COLOUR]   (BASESET=file.tar for another set than our last build)
 # FLEET=1..3 shows one lorry of every kind of that generation, FLEET=4 the buses; CLIMATE=arctic or tropic.
 # FLEET=5 trains (the 7 newest), 6 monorail, 7 maglev, 8 ships, 9 aircraft, 10 modern, 11 old, 12 helicopter airports. Years that work: 2010 for trains, 2060 for 6 to 9.
-# TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOWLINE=2 puts it in the snow of the arctic climate.
+# TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOW=100 puts it in the snow of the arctic climate.
 # INDUSTRY=1 builds one industry of every kind instead, from that number on (FLEET=13); WARM=0 also shows how they are built.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
@@ -23,7 +23,8 @@ for d in "$HERE"/ai/*/ "$HERE"/game/*/; do
 	for f in "$d"*.nut; do tr -d '\r' < "$f" > "$to/$(basename "$f")"; done
 done
 SET=$(tar xOf "$TAR" --wildcards '*.obg' | tr -d '\r' | sed -n 's/^name *= *//p' | head -1)
-"$PY" -c "from PIL import Image; import sys; Image.new('L', (64, 64), 60).save(sys.argv[1])" "$RUN/flat.png"
+# Flat land. With snow a high plain with a low rim: the game puts the snow line at the lowest land.
+"$PY" -c "from PIL import Image; import sys; snow = bool('${SNOW:-}'); i = Image.new('L', (64, 64), 60); i.paste(120 if snow else 60, (12, 12, 52, 52)); i.save(sys.argv[1])" "$RUN/flat.png"
 cat > "$RUN/openttd.cfg" <<C
 [misc]
 display_opt = FULL_ANIMATION|FULL_DETAIL
@@ -53,7 +54,7 @@ map_y = 6
 landscape = ${CLIMATE:-temperate}
 starting_year = $YEAR
 tree_placer = 0
-snow_line_height = ${SNOWLINE:-15}
+snow_coverage = ${SNOW:-0}
 [economy]
 inflation = false
 multiple_industry_per_town = true

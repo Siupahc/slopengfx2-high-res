@@ -492,7 +492,7 @@ def distillery(stage):
     c.pipe([(*a, 64.5), (*a, 72.5)], .95).pipe([(*b, 65), (*b, 77)], .95, "wood")
     c.round(*b, 1.3, 77, 82, "steel")
     c.layer()
-    melt(c, "industries/temperate/64/oil_refinery", (131, 1), (26, 4, 14, 25), 1.3, skip=((148, 148, 148), (116, 116, 116), (64, 64, 64), (16, 16, 16), (168, 168, 168)))
+    melt(c, "industries/temperate/64/oil_refinery", (131, 1), (26, 4, 14, 25), 1.6, outline=2.4, skip=((148, 148, 148), (116, 116, 116), (64, 64, 64), (16, 16, 16), (168, 168, 168)))
     v = c.on(22.7, 115)
     c.pipe([(*v, .5), (*v, 62.5)], .95, "wood")
     for z in (62, 48, 36.5, 23):
@@ -754,7 +754,7 @@ def rig(stage):
     mast(13.5, 20.5, 3, 79, 92.5, 4.5, .9)
     house(13, 20, 4, 4, 92.5, 99.5)
     c.pipe([(15, 22, 60), (15, 22, 96)], .5)  # the drill string
-    melt(c, "industries/temperate/64/oilrig", (1, 1), (146, 52, 14, 32), 1.3, skip=((148, 148, 148), (116, 116, 116), (64, 64, 64), (16, 16, 16), (168, 168, 168)))
+    melt(c, "industries/temperate/64/oilrig", (1, 1), (146, 52, 14, 32), 1.6, outline=2.4, skip=((148, 148, 148), (116, 116, 116), (64, 64, 64), (16, 16, 16), (168, 168, 168)))
     return foam(c, stage)
 
 

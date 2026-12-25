@@ -229,10 +229,11 @@ def blur(a, s):
     return a
 
 
-def melt(c, sheet, cell, box, s=1.5, skip=(), where=None):
+def melt(c, sheet, cell, box, s=1.5, skip=(), where=None, outline=None):
     """Enlarges painted spots without shape of their own (flames, foam, smoke, soil): every colour of the 1x overlay keeps its
     place and its exact value, only the borders become round. sheet: "industries/temperate/64/oilrig", cell: its corner in the
-    sheet, box: x, y, w, h within the cell. skip: colours to leave out."""
+    sheet, box: x, y, w, h within the cell. skip: colours to leave out.
+    outline: blur of the outer edge, for flames, where every pixel has its own colour."""
     from pathlib import Path
 
     from PIL import Image
@@ -246,6 +247,8 @@ def melt(c, sheet, cell, box, s=1.5, skip=(), where=None):
     level = np.stack([blur(np.kron(key == k, np.ones((4, 4))).astype(float), s) for k in kinds])
     level[0] -= .08  # small spots would vanish
     best = kinds[level.argmax(0)]
+    if outline:
+        best = np.where(blur(np.kron(key > 0, np.ones((4, 4))).astype(float), outline) > .4, kinds[1:][level[1:].argmax(0)], 0)
     ys, xs = np.nonzero(best)
     ok = (ys + y * 4 < c.h) & (xs + x * 4 < c.w)
     ys, xs = ys[ok], xs[ok]

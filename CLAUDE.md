@@ -58,13 +58,13 @@ includes climate and parameter variants:
 | Airports | 74 | 0 | 0 | 74 (now all done) |
 | Headquarters, objects | 62 | 1 | 0 | 61 (headquarters done) |
 | Ships | 33 | 0 | 0 | 33 (done) |
-| Smoke, explosions | 59 | 0 | 28 | 31 |
+| Smoke, explosions | 59 | 0 | 28 | 31 (now all done, but 2 icons) |
 | Bridges | 300 | 48 | 236 | 16 |
 
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: vehicles, airports, houses, headquarters, the park and industries are drawn. Left: trees, signals, smoke and explosions, canals and locks,
+Order: vehicles, airports, houses, headquarters, the park and industries are drawn. Left: trees, signals, canals and locks,
 some rail and road pieces, disaster aircraft.
 
 ## Calibration: Zephyris' own 1x/4x pairs
@@ -237,6 +237,11 @@ Order of the scripts, a few minutes in all: `make_houses.py`, `make_bases.py`, `
 - Grounds: `groundkit.py` redraws the `*_base_shape.png`. Tracks and soil get wavy borders, lots and roads straight ones.
 - Mine rocks: `make_rocks.py` takes the detail from upstream's own 1x/4x pairs of rocky terrain.
 - Plants (`cut_plants.py`, `make_park.py`): upstream pasted its 1x trees, so an exact match finds the place in its 4x trees.
+- Smoke and steam follow upstream's own 1x/4x explosions: smooth outline, mottled inside with the colours of the 1x ramp.
+- A finished sheet is not a finished sprite. Three checks found what the boards did not show: `find_missing.py` (parts the 1x has and we
+  lack), `coverage.py` (a missing `#ez` line), and in WSL `check_frames.py ~/slopengfx2/work` (white frame inside a cell).
+- Upstream's tropical statue template passed a fixed 1 as zoom; fixed, since it only matters at 4x.
+- Not seen in the running game yet: oil rig, arctic bank and farm, lumber mill, water supply. Industries get no snow, as in the 1x.
 - Big buildings need their 1x `_tilemask` redrawn (`enlarge_tilemask.py`), not multiplied by 4: a tile is 127 rows high, not 128.
 
 ## Before any release
@@ -289,7 +294,7 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
 - `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains (the 7 newest, more jam the ring), 6 monorail,
   7 maglev, 8 ships (in a basin of canals), 9 aircraft, 10 modern airports, 11 old airport and heliport, 12 helicopters only, `CLIMATE=arctic|tropic` the others.
   Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
-- `FLEET=13 TOWN=150 [SNOWLINE=2]` grows a city, `FLEET=13 INDUSTRY=n` builds one industry of every kind from number n on; `WARM=0` shows them
+- `FLEET=13 TOWN=150 [SNOW=100]` grows a city (`CLIMATE=arctic SNOW=100`: all in snow), `FLEET=13 INDUSTRY=n` builds one industry of every kind from number n on; `WARM=0` shows them
   under construction. Some kinds refuse to stand together, so use several n (1, 2, 5, 10).
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 

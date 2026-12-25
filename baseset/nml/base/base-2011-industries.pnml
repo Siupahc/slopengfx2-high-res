@@ -187,6 +187,8 @@ base_graphics spr2106(2106, "../graphics/industries/temperate/64/pygen/farm_base
 #32 #ez alternative_sprites(spr2106, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 4, 80) template_house_1x1( 65, 0, 4, 80) }
 #32 alternative_sprites(spr2106, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_base_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
 base_graphics spr2108(2108, "../graphics/industries/temperate/64/pygen/farm_tiles_8bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
+#ez alternative_sprites(spr2108, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_8bpp.png") { template_house_1x1(  0, 0, 4, 80) template_house_1x1( 65, 0, 4, 80) }
+#32 #ez alternative_sprites(spr2108, ZOOM_LEVEL_IN_4X, BIT_DEPTH_32BPP, "../graphics/industries/temperate/256/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 4, 80) template_house_1x1( 65, 0, 4, 80) }
 #32 alternative_sprites(spr2108, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "../graphics/industries/temperate/64/pygen/farm_tiles_bt32bpp.png") { template_house_1x1(  0, 0, 1, 80) template_house_1x1( 65, 0, 1, 80) }
 base_graphics spr2110(2110, "../graphics/industries/temperate/64/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(130, 0, 1, 80) }
 #ez alternative_sprites(spr2110, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/industries/temperate/256/pygen/farm_base_tiles_8bpp.png") { template_house_1x1(130, 0, 4, 80) }
