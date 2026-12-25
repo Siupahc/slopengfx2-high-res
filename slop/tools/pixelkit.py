@@ -22,7 +22,8 @@ OLIVE = [(32, 24, 0), (48, 44, 4), (64, 60, 12), (80, 76, 20)]  # ship decks
 BOAT = [(92, 0, 0), (128, 0, 0), (160, 0, 0), (196, 0, 0), (224, 0, 0), (252, 0, 0), (252, 52, 52)]
 CRANE = [(96, 44, 4), (128, 68, 8), (156, 96, 16), (204, 136, 8), (252, 136, 0), (252, 156, 0)]
 STEEL = [(52, 60, 72), (68, 76, 92), (88, 96, 112), (108, 116, 132), (132, 140, 152), (156, 160, 172), (176, 184, 196), (204, 208, 220)]
-RAMPS = {"cc": CC, "glass": GLASS, "grey": GREY, "yellow": YELLOW, "red": RED, "olive": OLIVE, "boat": BOAT, "crane": CRANE, "steel": STEEL}
+SAND = [(104, 80, 44), (124, 104, 72), (152, 132, 92), (184, 160, 120), (212, 188, 148), (244, 220, 176)]
+RAMPS = {"cc": CC, "glass": GLASS, "grey": GREY, "yellow": YELLOW, "red": RED, "olive": OLIVE, "boat": BOAT, "crane": CRANE, "steel": STEEL, "sand": SAND}
 IDS = list(RAMPS)
 TABLE = np.zeros((len(IDS), 16, 3), int)
 for _k, _n in enumerate(IDS):

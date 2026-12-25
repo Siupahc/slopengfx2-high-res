@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The temperate engines that upstream has not drawn at 4x: steam, diesel, electric, monorail and maglev.
+"""The engines that upstream has not drawn at 4x: temperate, arctic and tropical rail, monorail and maglev.
 
 Usage: python slop/tools/make_trains.py                      writes the sheets in graphics/vehicles/256
        python slop/tools/make_trains.py --board OUT.png      also draws 1x and 4x of everything, labelled
@@ -15,14 +15,17 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "slop/tools"), str(ROOT / "slop/models")]
 from PIL import ImageDraw, ImageFont  # noqa: E402
 import engines  # noqa: E402
+import overseas  # noqa: E402
 import steam  # noqa: E402
 import upstream  # noqa: E402
 from pixelkit import BLANK, CELLS  # noqa: E402
 
 V = ROOT / "graphics/vehicles"
-SHEETS = {"rail": ("rail_engines_temperate", "rail_engines_temperate_slop"), "mono": ("monorail_engines",) * 2, "maglev": ("maglev_engines",) * 2}
-MODELS = {**engines.ENGINES, **steam.STEAM}
-FOUR_VIEWS = {("rail", 3), ("rail", 4), ("rail", 5), ("mono", 0), ("maglev", 0), ("maglev", 1)}  # same at both ends
+SHEETS = {"rail": ("rail_engines_temperate", "rail_engines_temperate_slop"), "mono": ("monorail_engines",) * 2, "maglev": ("maglev_engines",) * 2,
+          "arctic": ("rail_engines_arctictropic",) * 2, "tropic": ("rail_engines_tropical",) * 2}
+MODELS = {**engines.ENGINES, **steam.STEAM, **overseas.OVERSEAS}
+FOUR_VIEWS = {("rail", 3), ("rail", 4), ("rail", 5), ("mono", 0), ("maglev", 0), ("maglev", 1),
+              ("arctic", 4), ("arctic", 6), ("tropic", 4), ("tropic", 6)}  # same at both ends
 
 
 def one(kind):
@@ -53,15 +56,17 @@ def strip(cells):
 NAMES = {("rail", 0): "Jubilee", ("rail", 1): "A4", ("rail", 2): "Tank engine", ("rail", 3): "Hendry 25", ("rail", 4): "UU 37",
          ("rail", 5): "SH 30 / 40", ("rail", 7): "Manley-Morel", ("rail", 9): "Asia Star", ("rail", 10): "T.I.M.",
          ("mono", 0): "X2001", ("mono", 1): "Millennium Z1", ("maglev", 0): "Lev1 Leviathan", ("maglev", 1): "Lev2 Cyclops",
-         ("maglev", 2): "Lev3 Pegasus", ("maglev", 3): "Lev4 Chimaera"}
+         ("maglev", 2): "Lev3 Pegasus", ("maglev", 3): "Lev4 Chimaera",
+         **{(k, r): n for r, n in enumerate(("CS 2400", "Centennial", "CS 4000", "Wills 2-8-0", "Kelling 3100", "Turner Turbo", "MJS 1000", "MJS 250"))
+            for k in ("arctic", "tropic")}}
 WHO = {"1x": ((60, 60, 60), "1x, original"), "up": ((150, 95, 0), "4x, Zephyris"), "ours": ((20, 90, 160), "4x, ours")}
 
 
-def board(done, out, zoom=3):
+def board(done, out, kinds, zoom=3):
     """Always 8 views a row, one kind of picture a row, with a coloured label that says whose it is."""
     rows = [("SH 125", "up", [upstream.cell(upstream.SH125, v) for v in range(8)], []),
             ("Dash", "up", [upstream.cell(upstream.DASH, v) for v in range(8)], [])]
-    for key in sorted(MODELS, key=lambda k: (list(SHEETS).index(k[0]), k[1])):
+    for key in sorted((k for k in MODELS if k[0] in kinds), key=lambda k: (list(SHEETS).index(k[0]), k[1])):
         kind, row = key
         of = [v % 4 if key in FOUR_VIEWS else v for v in range(8)]
         rows += [(NAMES[key], "1x", [np.kron(cell(one(kind), row, v, 1), np.ones((4, 4, 1), int)) for v in of], []),
@@ -104,4 +109,6 @@ if __name__ == "__main__":
                     cell(sheet, row, view, 4)[...] = BLANK
         Image.fromarray(sheet.astype(np.uint8)).save(V / f"256/{name}_32bpp.png")
     if "--board" in sys.argv:
-        board(done, sys.argv[sys.argv.index("--board") + 1])
+        out = Path(sys.argv[sys.argv.index("--board") + 1])
+        board(done, out, ("rail", "mono", "maglev"))
+        board(done, out.with_stem(out.stem + "-overseas"), ("arctic", "tropic"))

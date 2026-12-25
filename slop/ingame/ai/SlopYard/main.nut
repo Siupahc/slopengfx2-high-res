@@ -39,6 +39,7 @@ function SlopYard::Trains(at, fleet)
 	foreach (r, _ in AIRailTypeList()) {
 		if (AIRail.GetName(r).tolower().find(want) != null) type = r;
 	}
+	if (type == null && fleet == 5) type = 0;  // no electric engines in arctic and tropic
 	if (type == null) { AILog.Error("no rail type " + want); return; }
 	AIRail.SetCurrentRailType(type);
 	local ring = [], x = 3, y = 0;

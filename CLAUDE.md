@@ -52,7 +52,7 @@ includes climate and parameter variants:
 | Terrain and water | 6284 | 5977 | 3 | 304 |
 | Signals | 320 | 80 | 16 | 224 |
 | Houses | 379 | 167 | 1 | 211 |
-| Trains | 520 | 0 | 320 | 200 (temperate done, 104 left: arctic and tropical) |
+| Trains | 520 | 0 | 320 | 200 (now all done) |
 | Aircraft | 183 | 0 | 0 | 183 (19 left: disasters) |
 | Roads, rails, tunnels | 1131 | 969 | 18 | 144 |
 | Airports | 74 | 0 | 0 | 74 |
@@ -64,7 +64,7 @@ includes climate and parameter variants:
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: lorries, buses, temperate trains, ships and aircraft are drawn. Next: arctic and tropical trains, industries, houses, airports.
+Order: all vehicles are drawn. Next: airports, then houses and industries.
 
 ## Calibration: Zephyris' own 1x/4x pairs
 
@@ -185,6 +185,10 @@ Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too sq
 - A version of the T.I.M. with a dead straight outline and one flat tone up to the corner was "far too straight": keep the
   slightly rounded tip.
 - `--board` labels every row: original 1x, upstream's 4x, ours. The owner could not read the unlabelled one.
+- Arctic and tropical engines are in `slop/models/overseas.py`; most come from one builder, `hood_unit`. The owner cares less
+  about these climates. The tropical Wills 2-8-0 uses the arctic sprite. Test in game with `CLIMATE=tropic SEED=1` (no town in the way).
+- An outline for `prism` must be convex: a nose with a step takes two.
+- Set `p.ends` to `None` on the side of a round nose, or slivers of upstream's Dash show beside it.
 - Details that 1x cannot show (headcode box, louvres, handrails) are guesses from the real British engines.
 
 Ships and aircraft (drawn 2026-12-25; ships approved, aircraft accepted as a first version): `make_ships.py` and `make_aircraft.py`, shapes in `ships.py` and `aircraft.py`,
