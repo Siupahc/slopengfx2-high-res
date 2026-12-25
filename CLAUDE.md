@@ -47,7 +47,7 @@ includes climate and parameter variants:
 | Category | Sprites | 4x 32bpp | 4x 8bpp only | No 4x |
 |---|---|---|---|---|
 | Road vehicles and trams | 912 | 0 | 296 | 616 (now all done) |
-| Trees | 2083 | 0 | 1584 | 499 |
+| Trees | 2083 | 0 | 1584 | 499 (all done: only the 9 Toyland trees were missing, counted once per climate and option) |
 | Industries | 390 | 49 | 0 | 341 (now all done) |
 | Terrain and water | 6284 | 5977 | 3 | 304 |
 | Signals | 320 | 80 | 16 | 224 (all done; the 48 still listed are empty) |
@@ -64,8 +64,15 @@ includes climate and parameter variants:
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: vehicles, airports, houses, headquarters, the park, industries and signals are drawn. Left: trees, canals and locks,
-some rail and road pieces, disaster aircraft.
+Order: vehicles, airports, houses, headquarters, the park, industries, signals and trees are drawn. Left, checked block by block:
+
+- canals, locks and docks (`docksandlocks*`), aqueduct (upstream has an unused `bridges/256/aqueduct_32bpp.png`), buoy
+- depots for ships, trams, monorail and maglev; the rail waypoint of the menus
+- tunnel portals of rail, road, monorail and maglev on arctic and tropical grass (the temperate ones exist at 4x)
+- catenary and its masts (upstream has an unused `elrail_catenary_32bpp.png`), road works, one rocky ground tile
+- disaster aircraft (19), extra bridge legs, the tropical passenger wagon `spr57`
+
+A count of sprites says nothing about the work: look at which sheets they come from before promising anything.
 
 ## Calibration: Zephyris' own 1x/4x pairs
 
@@ -259,6 +266,16 @@ ones with signs or two aspects: 11 sheets of 16 sprites, 8bpp lines only, like u
 - British arms are thin slabs in space. Only the face one sees is drawn: end planes left dotted edges.
 - The pull wire is an addition (upstream's German semaphore has one). A wire that touches no arm looks like dirt.
 
+### Toyland trees: `make_candy.py`
+
+The only trees upstream has not at 4x: 9 shapes, 7 stages, in three sheets (company colours, fixed colours, snow). `--board OUT ROW...`
+
+- Outlines are exact solids (a sphere seen from 30 degrees, cones, drums) with measures read off upstream's flat `_palmask.png`. Only mushrooms and
+  bitten lollies are traced from the 1x (`spread`), with ellipses fitted to the spots.
+- Colour comes from the 1x: each 4x pixel takes the mean of the 1x pixels of its own material nearby (`mean`), along the surface
+  where that helps (`smooth`). Edges stay crisp and all versions, snow included, come for free. Good method for any other simple shape.
+- Upstream's stepped ribbon on the kite is drawn as one that tapers.
+
 ## Before any release
 
 Give the set its own identity, or it collides with upstream's: name, `shortname` (upstream High Def is `ogFX`; idea:
@@ -312,6 +329,8 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
   Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
 - `FLEET=13 TOWN=150 [SNOW=100]` grows a city (`CLIMATE=arctic SNOW=100`: all in snow), `FLEET=13 INDUSTRY=n` builds one industry of every kind from number n on; `WARM=0` shows them
   under construction. Some kinds refuse to stand together, so use several n (1, 2, 5, 10).
+- `FLEET=13 TREES=2` plants trees everywhere, also with `CLIMATE=toyland`. `PARAMS="0 0 ..."` sets the parameters of the set (number 22, counted from 0,
+  is the arctic trees: 3 gives Toyland trees, `SNOW=100` their snowy version).
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 
 Results so far are in `slop/docs/results/`.

@@ -6,6 +6,7 @@
 # TOWN=100 builds a city instead that grows that many times (FLEET=13), SNOW=100 puts it in the snow of the arctic climate.
 # INDUSTRY=1 builds one industry of every kind instead, from that number on (FLEET=13); WARM=0 also shows how they are built.
 # FLEET=14 or 15 shows all kinds of signals from two sides, SEMAPHORES=1 as semaphores. SIDE=left gives the British ones, right the German ones.
+# TREES=2 plants trees all over the map (FLEET=13 leaves it empty otherwise); CLIMATE=toyland works too.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
@@ -55,7 +56,7 @@ map_x = 6
 map_y = 6
 landscape = ${CLIMATE:-temperate}
 starting_year = $YEAR
-tree_placer = 0
+tree_placer = ${TREES:-0}
 snow_coverage = ${SNOW:-0}
 [economy]
 inflation = false
@@ -74,8 +75,16 @@ ai_in_multiplayer = true
 SlopYard = colour=$COLOUR,fleet=${FLEET:-0}
 SlopYard = colour=$COLOUR,fleet=${FLEET:-0}
 C
+# Parameters of the set (extra-header.pnml), e.g. PARAMS="0 0 0": numbers from parameter 0 on. OpenTTD only reads them without -I.
+CHOICE=(-I "$SET")
+if [ -n "${PARAMS:-}" ]; then
+	SHORT=$(tar xOf "$TAR" --wildcards '*.obg' | tr -d '\r' | sed -n 's/^shortname *= *//p' | head -c 4 | od -An -tx1 | tr -d ' \n' | tr a-f A-F)
+	sed -i '/^graphicsset = /d' "$RUN/openttd.cfg"
+	printf '[graphicsset]\nname = %s\nshortname = %s\nextra_version = 0\nextra_params = %s\n' "$SET" "$SHORT" "$PARAMS" >> "$RUN/openttd.cfg"
+	CHOICE=()
+fi
 cd "$RUN"
-game() { HOME="$RUN" XDG_CONFIG_HOME="$RUN" XDG_DATA_HOME="$RUN" ./openttd -X -x -c "$RUN/openttd.cfg" -I "$SET" -s null -m null "$@"; }
+game() { HOME="$RUN" XDG_CONFIG_HOME="$RUN" XDG_DATA_HOME="$RUN" ./openttd -X -x -c "$RUN/openttd.cfg" "${CHOICE[@]}" -s null -m null "$@"; }
 
 # 1. Play without a screen as fast as possible, saving once a month. The null driver cannot take pictures.
 echo 'schedule on-next-calendar-month scripts/m1.scr' > scripts/game_start.scr
@@ -98,7 +107,7 @@ for ((i = 0; i < COUNT; i++)); do
 	PID=$!
 	for ((t = 0; t < 120; t++)); do
 		PIC=$(find "$RUN" -name "shot$i.png" -size +0 | head -1)
-		[ -n "$PIC" ] && break
+		[ -n "$PIC" ] && tail -c 12 "$PIC" | grep -qa IEND && break  # a complete PNG
 		sleep .5
 	done
 	sleep .5
