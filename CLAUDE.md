@@ -171,15 +171,15 @@ randomness, no 1x guide. A `Pen` holds the canvas of one view; masks plus `put`,
   Wide windscreens get a few long strokes, not a carpet of dots.
 - Lines across the vehicle must go through `Pen.seam`, or stray dots appear in some views.
 
-Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too square at the tip" and got new noses, those **not reviewed yet**): `slop/tools/make_trains.py [--board OUT]`, shapes in
+Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too square at the tip", then too round; the third nose is **not reviewed yet**): `slop/tools/make_trains.py [--board OUT]`, shapes in
 `slop/models/engines.py` and `steam.py`, pieces of upstream's Dash, A4 and monorail wagons in `upstream.py`.
 
 - All temperate wagons already exist at 4x upstream. Only engines were missing.
 - `graphics/vehicles/256/rail_engines_temperate_32bpp.png` is upstream's and holds enlarged 1x sprites in its unfinished
   rows. Never write into it: ours are in `rail_engines_temperate_slop_32bpp.png`, added with `add_ez.py SHEET=4X_NAME`.
-- High-speed noses are swept (`swept_hull`): one profile pushed back towards the sides, so the nose is round from above and
-  from the front, with a small windscreen with cut corners (`windscreen`). A sloped flat face with a full-width pane looks square.
-  Upstream's SH 125 is the model to compare with.
+- High-speed noses (`swept_hull`), third version, halfway between "too square" and "windscreen too round": the face is nearly flat
+  in the middle and only its corners turn away, as on upstream's SH 125, the model to compare with. The windscreen is a
+  trapezium with straight edges. Lamps are small, with darker paint round them: a black ring makes them look like eyes.
 - `--board` labels every row: original 1x, upstream's 4x, ours. The owner could not read the unlabelled one.
 - Details that 1x cannot show (headcode box, louvres, handrails) are guesses from the real British engines.
 

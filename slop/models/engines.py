@@ -359,7 +359,7 @@ def nose_hull(points, top=8.0, floor=1.25, rise=.95, plan=None):
 PLAN = [(-3, -4), (-3, 4), (21, 4), (24.5, 3.75), (26.6, 3.2), (27, 2.2), (27, -2.2), (26.6, -3.2), (24.5, -3.75), (21, -4)]
 
 
-SWEEP = .17  # how far the nose falls back towards the sides: x at the edge is 16 times this behind the tip
+SWEEP, TURN = 1.7, 3.2  # how far the edges of the nose lie behind its middle, and how late it turns: flat face, round corners
 
 
 def swept_hull(profile, view, reach=1.0, floor=1.25):
@@ -368,7 +368,7 @@ def swept_hull(profile, view, reach=1.0, floor=1.25):
     reach stretches it: some diagonal 1x noses stick out further than the side view says.
     Returns the shape and a function that gives, for a Pen, the position along the middle line."""
     def along(x, y):
-        x = x + SWEEP * np.minimum(np.abs(y), W + .3) ** 2  # rays start far outside the train
+        x = x + SWEEP * (np.minimum(np.abs(y), W + .3) / W) ** TURN  # rays start far outside the train
         return np.where(x > 18, 18 + (x - 18) / reach, x)
     body = prism(1, [(-1, .3), (-1, 11)] + list(profile), -99, 99, .4)
 
@@ -399,24 +399,29 @@ def ring(where, front):
 
 
 def windscreen(p, front, z0, z1, wide, narrow, shift=0):
-    """One wide pane with cut corners that follows the curve of the nose, narrower at the top."""
+    """One wide pane with straight edges after the SH 125: a trapezium, narrower at the top."""
     half = wide + (narrow - wide) * (p.z - z0) / (z1 - z0) - np.abs(p.y)
-    glass = front & between(p.z, z0, z1) & (half > 0) & (np.minimum(p.z - z0, z1 - p.z) + half > .5)
+    glass = front & between(p.z, z0, z1) & (half > 0)
     p.put(ring(glass, front), "grey", 0)
     p.pane(glass, shift)
 
 
-def headlight(p, front, y, z, wide=.72, high=.42):
-    """Lamp in a dark frame."""
-    lamp_ = front & (np.abs(np.abs(p.y) - y) < wide) & (np.abs(p.z - z) < high)
-    p.put(ring(lamp_, front), "grey", 1)
+def headlight(p, front, y0, y1, z, high=.42):
+    """A low white lamp on each side, set into the nose: the paint round it is darker, not black, or it looks like an eye."""
+    if p.view in (1, 7):  # from behind it would be a stray pixel
+        return
+    if p.view in (2, 6):  # seen from the side only its edge would show
+        y0, high, front = y0 - .6, high + .1, front & (p.y * p.flank > 0)
+    lamp_ = front & between(np.abs(p.y), y0, y1) & (np.abs(p.z - z) < high)
+    p.add(ring(lamp_, front), -2)
     p.put(lamp_, "grey", 14)
+    p.put(lamp_ & p.border(lamp_, "b"), "grey", 11)
 
 
 def asia_star(view):
     """Asia Star, after the Eurostar: black roof, orange nose with a small windscreen, blue below, orange stripe low."""
     nose = [(19.6, 11), (19.9, 9.0), (21.2, 8.5), (22.6, 7.6), (24.0, 6.3), (25.4, 5.2), (26.5, 4.3), (27.1, 3.4), (27.2, 2.6), (26.8, 1.5), (25.8, .3)]
-    shape, along = swept_hull(nose, view, {1: 1.2, 7: 1.2, 3: 1.05, 5: 1.05}.get(view, 1.0))
+    shape, along = swept_hull(nose, view, {1: 1.15, 7: 1.15, 3: .97, 5: .97}.get(view, 1.0))
     p = Pen([shape], view)
     u = along(p)
     roof, flank, front, end = nose_masks(p, u, nose, 20.4)
@@ -445,13 +450,16 @@ def asia_star(view):
     p.shade(front, "cc", 2.6, 2.4, .8)
     rim = flank & (u > 17.5) & (p.z > line)
     p.put(rim, "yellow", y0 + 1)
-    p.put(p.border(rim, "b") & (p.z - line < .5), "yellow", y0 - 1)
+    p.put(p.border((flank | front) & (p.z > line), "b") & rim, "yellow", y0 - 1)
     hood = front & (p.z > line)
     p.shade(hood, "yellow", 4.0, 3.6, 2.0)
+    if view in (1, 2, 3):  # the crease at the corner faces nowhere in particular and came out as dark stitches
+        p.val[hood] = np.maximum(p.val[hood], y0)
     if view == 0:  # from behind, 1x shows no orange over the roof
         roof_bands(p, front)
-    windscreen(p, front, 5.7, 8.2, 2.95, 2.4, shift={5: 4, 6: 4}.get(view, -4))
-    headlight(p, front, 1.75, 3.85)
+    windscreen(p, front, 5.75, 8.15, 3.0, 2.5, shift={5: 4, 6: 4}.get(view, -4))
+    p.put(front & (np.abs(p.y) < 2.95) & between(p.z, 5.0, 5.7), "grey", 1)  # dark cowl right below the windscreen, as in 1x
+    headlight(p, front, 1.5, 2.8, 3.95)
     p.put((front | flank) & (p.z < 1.25), "grey", 1)
     if p.end < 0:
         upstream.gangway(p, end)
@@ -463,7 +471,7 @@ def asia_star(view):
 def tim(view):
     """T.I.M.: grey roof, ribbed grey panel, light blue nose."""
     nose = [(19.2, 11), (19.5, 9.0), (21.0, 8.5), (22.3, 7.7), (23.4, 6.6), (24.9, 5.7), (26.2, 4.8), (27.0, 3.8), (27.2, 2.8), (26.9, 1.5), (26.0, .3)]
-    shape, along = swept_hull(nose, view, 1.2 if view % 2 else 1.0)
+    shape, along = swept_hull(nose, view, 1.15 if view % 2 else 1.0)
     p = Pen([shape], view)
     u = along(p)
     roof, flank, front, end = nose_masks(p, u, nose, 20.2)
@@ -498,9 +506,9 @@ def tim(view):
     side_window(p, flank, 17.0, 19.2, 6.0, 7.2, None)
     p.shade(front, "cc", 3.6, 3.0, .9)
     p.shade(front & (p.z > line), "grey", 5.0, 3.6, 1.8)
-    windscreen(p, front, 6.15, 8.05, 3.0, 2.5, shift={5: 3, 6: 3}.get(view, -3))
-    p.put(front & (np.abs(p.y) < .6) & between(p.z, 8.42, 8.75), "grey", 14)
-    headlight(p, front, 1.95, 3.9)
+    windscreen(p, front, 6.15, 8.0, 3.1, 2.6, shift={5: 3, 6: 3}.get(view, -3))
+    p.put(front & (view != 0) & (np.abs(p.y) < .6) & between(p.z, 8.42, 8.75), "grey", 14)
+    headlight(p, front, 1.5, 2.9, 3.9)
     p.put(front & (p.z < 1.8), "grey", 2)
     if p.end < 0:
         upstream.gangway(p, end)
