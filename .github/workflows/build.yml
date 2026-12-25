@@ -7,6 +7,10 @@ on:
     branches: [slop]
     paths: [baseset/**, graphics/**, templates/**, slop/release/**, makefile, .github/**]
   workflow_dispatch:
+    inputs:
+      save_cache:
+        description: Save the generated images again, even if nothing changed
+        type: boolean
 
 concurrency: build
 
@@ -55,7 +59,7 @@ jobs:
         fi
     - name: Keep the generated images for the next build
       run: |
-        if [ -f "$RUNNER_TEMP/restored" ] && grep -q "^0 sources" "$RUNNER_TEMP/restored"; then exit 0; fi
+        if [ "${{ inputs.save_cache }}" != true ] && [ -f "$RUNNER_TEMP/restored" ] && grep -q "^0 sources" "$RUNNER_TEMP/restored"; then exit 0; fi
         new="generated-$GITHUB_RUN_ID.tar"
         python slop/release/cache.py save "$RUNNER_TEMP/$new"
         gh release view build-cache > /dev/null 2>&1 || gh release create build-cache --draft --title "Build cache" --notes "Generated images for the build. Not a version to install."
