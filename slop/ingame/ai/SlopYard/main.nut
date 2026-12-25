@@ -4,6 +4,8 @@ class SlopYard extends AIController {
 	function Start();
 	function Parade(depot, fleet);
 	function Trains(at, fleet);
+	function Ships(at);
+	function Planes(at);
 }
 
 /* One of every model of a generation (1 to 3), or every bus (4). Without orders they just drive around. */
@@ -78,6 +80,57 @@ function SlopYard::Trains(at, fleet)
 	while (true) this.Sleep(1000);
 }
 
+/* Buy two of every engine of a kind and send them round the given stations. */
+function SlopYard::Send(kind, depots, stops, times)
+{
+	local all = AIEngineList(kind);
+	all.Sort(AIList.SORT_BY_ITEM, true);
+	local n = 0;
+	for (local t = 0; t < times; t++) foreach (e, _ in all) {
+		local v = AIVehicle.BuildVehicle(depots[n % depots.len()], e);
+		if (!AIVehicle.IsValidVehicle(v)) { AILog.Error(AIEngine.GetName(e) + ": " + AIError.GetLastErrorString()); continue; }
+		if (t == 0) AILog.Info(AIEngine.GetName(e));
+		foreach (s in stops) AIOrder.AppendOrder(v, s, AIOrder.OF_NONE);
+		AIOrder.SkipToOrder(v, n % stops.len());
+		AIVehicle.StartStopVehicle(v);
+		n++;
+		this.Sleep(15);
+	}
+	AILog.Info("on their way: " + n);
+	while (true) this.Sleep(1000);
+}
+
+/* Ships (fleet 8) go round eight buoys, in a basin made of canals. A map of open sea has no place for the town
+ * that every map needs. */
+function SlopYard::Ships(at)
+{
+	for (local x = -4; x < 13; x++) for (local y = -4; y < 13; y++) {
+		if (!AIMarine.BuildCanal(at(x, y))) AILog.Info("canal: " + AIError.GetLastErrorString());
+	}
+	local stops = [];
+	foreach (c in [[1, -2], [7, -2], [10, 1], [10, 7], [7, 10], [1, 10], [-2, 7], [-2, 1]]) {
+		if (!AIMarine.BuildBuoy(at(c[0], c[1]))) AILog.Info("buoy: " + AIError.GetLastErrorString());
+		stops.append(at(c[0], c[1]));
+	}
+	AIMarine.BuildWaterDepot(at(4, 4), at(5, 4));
+	this.Send(AIVehicle.VT_WATER, [at(4, 4)], stops, 5);
+}
+
+/* Aircraft (fleet 9) fly between two airports next to each other. */
+function SlopYard::Planes(at)
+{
+	local type = null;
+	foreach (t in [AIAirport.AT_INTERNATIONAL, AIAirport.AT_LARGE, AIAirport.AT_SMALL]) {
+		if (type == null && AIAirport.IsValidAirportType(t)) type = t;
+	}
+	local w = AIAirport.GetAirportWidth(type), stops = [at(4 - w, 0), at(5, 1)], depots = [];
+	foreach (s in stops) {
+		if (!AIAirport.BuildAirport(s, type, AIStation.STATION_NEW)) AILog.Error("airport: " + AIError.GetLastErrorString());
+		depots.append(AIAirport.GetHangarOfAirport(s));
+	}
+	this.Send(AIVehicle.VT_AIR, depots, stops, 1);
+}
+
 function SlopYard::Start()
 {
 	AICompany.SetPrimaryLiveryColour(AICompany.LS_DEFAULT, this.GetSetting("colour"));
@@ -88,6 +141,8 @@ function SlopYard::Start()
 	local road = function (a, b) { if (!AIRoad.BuildRoad(a, b)) AILog.Info("road: " + AIError.GetLastErrorString()); };
 
 	for (local x = -5; x < 11; x++) for (local y = -3; y < 15; y++) AITile.DemolishTile(at(x, y));
+	if (this.GetSetting("fleet") == 8) this.Ships(at);
+	if (this.GetSetting("fleet") == 9) this.Planes(at);
 	if (this.GetSetting("fleet") >= 5) {
 		this.Trains(at, this.GetSetting("fleet"));
 		return;

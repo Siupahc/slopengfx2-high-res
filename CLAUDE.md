@@ -52,19 +52,19 @@ includes climate and parameter variants:
 | Terrain and water | 6284 | 5977 | 3 | 304 |
 | Signals | 320 | 80 | 16 | 224 |
 | Houses | 379 | 167 | 1 | 211 |
-| Trains | 520 | 0 | 320 | 200 |
-| Aircraft | 183 | 0 | 0 | 183 |
+| Trains | 520 | 0 | 320 | 200 (temperate done, 104 left: arctic and tropical) |
+| Aircraft | 183 | 0 | 0 | 183 (19 left: disasters) |
 | Roads, rails, tunnels | 1131 | 969 | 18 | 144 |
 | Airports | 74 | 0 | 0 | 74 |
 | Headquarters, objects | 62 | 1 | 0 | 61 |
-| Ships | 33 | 0 | 0 | 33 |
+| Ships | 33 | 0 | 0 | 33 (done) |
 | Smoke, explosions | 59 | 0 | 28 | 31 |
 | Bridges | 300 | 48 | 236 | 16 |
 
 Not in the table, and out of scope for now: user interface (950 without 4x) and Toyland (775).
 "4x 8bpp only" is upstream's own high-resolution art in 256 colours. Leave it alone.
 
-Order: lorries and buses, then trains, industries, houses, airports, aircraft, ships.
+Order: lorries, buses, temperate trains, ships and aircraft are drawn. Next: arctic and tropical trains, industries, houses, airports.
 
 ## Calibration: Zephyris' own 1x/4x pairs
 
@@ -158,14 +158,37 @@ they are at the very same place). What it took:
 - Leave out lamps that 1x does not show from that side (`lamp_sides`).
 - (68, 0, 0) is not in the palette; `render` writes (64, 20, 8) instead.
 
-Trains: **trial only, nothing in the set**. `slop/tools/trial_trains.py OUT.png` draws SH/Hendry 25, UU/37 and the
-Manley-Morel railcar next to upstream's own 4x Dash (`slop/docs/results/trains-trial.png`). Shapes in `slop/models/trains.py`.
+Third generation cabs (deeper roof and side) and bus roofs (flatter) were reworked on 2026-12-25 after the owner's review.
 
-- Upstream's 4x SH 125 and Dash are the yardstick. Their roofs and bogies are reused pixel by pixel; the rest is drawn.
+### Trains, ships, aircraft: `pixelkit.py`
+
+The owner's verdict on the first train trial: roofs a *little* too round, façades with "noise" that Zephyris does not have,
+windows much better on the Dash. So these use a second painter, `slop/tools/pixelkit.py`: one ray per pixel, no blending, no
+randomness, no 1x guide. A `Pen` holds the canvas of one view; masks plus `put`, `add`, `shade`, `seam`, `border`, `pane`, `wire`.
+
+- A roof is crisp bands along the vehicle with one light line. Sides are flat; soft reflections only under the belt line.
+- `Pen.pane` draws windows after the Dash: dark at the top left, a staircase border, dashed diagonals, light right edge and sill.
+  Wide windscreens get a few long strokes, not a carpet of dots.
+- Lines across the vehicle must go through `Pen.seam`, or stray dots appear in some views.
+
+Trains (drawn 2026-12-25, method follows the owner's feedback, **result not reviewed yet**): `slop/tools/make_trains.py [--board OUT]`, shapes in
+`slop/models/engines.py` and `steam.py`, pieces of upstream's Dash, A4 and monorail wagons in `upstream.py`.
+
+- All temperate wagons already exist at 4x upstream. Only engines were missing.
 - `graphics/vehicles/256/rail_engines_temperate_32bpp.png` is upstream's and holds enlarged 1x sprites in its unfinished
-  rows. Do not write into it: our engines need a sheet of their own.
-- Trains use the whole orange range, so the trial swaps the `yellow` ramp for a longer one.
-- Details that 1x cannot show (headcode box, louvres, handrails, nameplate) are guesses from the real British engines.
+  rows. Never write into it: ours are in `rail_engines_temperate_slop_32bpp.png`, added with `add_ez.py SHEET=4X_NAME`.
+- Details that 1x cannot show (headcode box, louvres, handrails) are guesses from the real British engines.
+
+Ships and aircraft (drawn 2026-12-25, **not reviewed yet**): `make_ships.py` and `make_aircraft.py`, shapes in `ships.py` and `aircraft.py`,
+`cellboard.py` for the square cells. `--look OUT ...` draws a few sprites enlarged in seconds and writes no sheet.
+
+- Both use a true 2:1 projection (`dimetric`). `place` moves each drawing to where it overlaps the 1x sprite best.
+- Overlap with 1x: ships 0.85 to 0.97, aircraft 0.62 to 0.89. Thin wings and tails cost a lot of overlap for one pixel.
+- Upstream has no 4x ship or aircraft, so there is no yardstick for the style. The mottled 1x decks became a few flat stains.
+- A hull outline must not repeat its bow point: `prism` divides by the length of every edge.
+- Window rows go through `portholes`: every window gets the same shape, and diagonal rows climb in even steps.
+- Doors, panel lines and flaps on aircraft, windows on the futuristic ones, are additions that 1x does not show.
+- Airliners come from one builder (`liner`): fuselage, wing, tail plane, fin, engines. The far-future ones are drawn one by one.
 
 ## Before any release
 
@@ -214,8 +237,9 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
   part of it in parallel. After that, a changed sheet takes a minute or two. For a new clone, `cp -a` an existing one.
 - A background command here is killed after 2 hours; `make` simply carries on when started again.
 - The md5 values in the `.obg` differ from `md5sum`: OpenTTD hashes only the data part of a GRF. Compare with `grfid -m`.
-- `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, `CLIMATE=arctic|tropic` the others.
-  Years that work: 1990 for the second generation, 2010 for the third.
+- `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains, 6 monorail,
+  7 maglev, 8 ships (in a basin of canals), 9 aircraft, `CLIMATE=arctic|tropic` the others.
+  Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 
 Results so far are in `slop/docs/results/`.

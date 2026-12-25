@@ -2,6 +2,7 @@
 # Screenshots of a real, offscreen OpenTTD at 4x zoom. Runs in WSL, with its own config and data folder.
 # Usage: shots.sh OUTDIR [COUNT] [YEAR] [COLOUR]   (BASESET=file.tar for another set than our last build)
 # FLEET=1..3 shows one lorry of every kind of that generation, FLEET=4 the buses; CLIMATE=arctic or tropic.
+# FLEET=5 trains, 6 monorail, 7 maglev, 8 ships, 9 aircraft. Years that work: 2010 for trains, 2060 for 6 to 9.
 # Never touches an installed OpenTTD: -X and -c keep every file inside a temporary folder.
 set -eu
 OUT=$1; COUNT=${2:-6}; YEAR=${3:-1976}; COLOUR=${4:-0}
@@ -37,7 +38,7 @@ max_no_competitors = 1
 competitors_interval = 0
 number_towns = 0
 industry_density = 0
-max_loan = 2000000
+max_loan = 20000000
 initial_interest = 2
 vehicle_breakdowns = 0
 [game_creation]
@@ -51,6 +52,8 @@ snow_line_height = 15
 inflation = false
 [vehicle]
 never_expire_vehicles = true
+[station]
+never_expire_airports = true
 [ai]
 ai_in_multiplayer = true
 [ai_players]
