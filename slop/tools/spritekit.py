@@ -210,12 +210,35 @@ def guide_shift(guide, ramp4, v4, mask4, zoom):
     return np.clip(shift, -4, 5)
 
 
-def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, noise=0.6, speckle=0.45, outline=1.1, edge=1.3, ao=1.15,
-           guide=None, follow=0.7):
+def stroke_field(h, w, axis, seed):
+    """Short pixel strokes along a direction on screen, -1..1, constant within a stroke."""
+    y, x = np.mgrid[0:h, 0:w]
+    dx, dy = axis
+    if abs(dx) < abs(dy):  # upright strokes
+        x, y, dx, dy = y, x, dy, dx
+    slope = dy / dx
+    slope = np.sign(slope) * .5 if abs(slope) > .2 else 0  # the 2:1 pixel lines
+    row = np.floor(y - slope * x + .25).astype(np.int64) + 500
+
+    def hashed(a, b):
+        k = (a * 73856093 ^ b * 19349663 ^ (seed + 3) * 83492791) & 0xffffffff
+        k = ((k ^ (k >> 13)) * 1274126177) & 0xffffffff
+        return ((k ^ (k >> 16)) & 0xffff) / 65535
+    length = 4 + np.floor(hashed(row, 0 * row) * 5)
+    run = np.floor((x + hashed(row, 0 * row + 1) * 9) / length).astype(np.int64)
+    return hashed(row, run + 7) * 2 - 1
+
+
+def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, strokes=0.6, outline=0.9, edge=0.7, ao=1.0,
+           guide=None, follow=0.7, lift=0.0):
     """Returns (rgb uint8 image, mask) at zoom times the 1x cell size.
 
     guide is the 1x sprite (RGB array of the cell). The light and shade of each 1x pixel then pulls the 4x
     pixels it covers towards it, by the share follow. Shapes and fine detail stay those of the model.
+    lift makes company colour lighter by that many steps.
+
+    There is no random grain. Upstream's surfaces are flat bands of colour broken up by short strokes that
+    follow the panel, with clean one pixel lines along creases. So paint returns lines apart from shade.
     """
     _, w1, h1 = CELLS[view]
     w, h = w1 * zoom, h1 * zoom
@@ -258,10 +281,14 @@ def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, noise=0.6, speckle=0.
     val = np.zeros(len(q))
     grain = np.zeros(len(q))
     keep = np.zeros(len(q))
+    line = np.zeros(len(q))
+    ink = np.full((len(q), 2), -1.0)
     for k, part in enumerate(parts):
         sel = owner == k
         if sel.any():
-            r, v = part.paint(q[sel], n[sel], view)
+            r, v, *drawn = part.paint(q[sel], n[sel], view)
+            if drawn:
+                line[sel], ink[sel] = drawn
             ramp[sel], val[sel], grain[sel], keep[sel] = r, v, part.noise, part.follow
     # Light comes from the right of the screen and from above, whatever way the vehicle faces.
     (fe, fs), (re, rs) = HEADING[view]
@@ -274,7 +301,6 @@ def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, noise=0.6, speckle=0.
     val -= ao * occ * wide
     ridge = np.clip(1 + field(q - n * .4) / .4, 0, 1)
     val += edge * ridge * wide * np.clip(.25 + up + .6 * east, -.4, 1)
-    val += noise * grain * wide * (.6 * value_noise(q, (1.6, 1.6, .55), seed) + .55 * value_noise(q, (.45, .45, .3), seed + 7))
 
     # Reduce: majority ramp, then the mean value of that ramp's samples.
     pix = (idx // (w * ss) // ss) * w + (idx % (w * ss)) // ss
@@ -285,12 +311,8 @@ def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, noise=0.6, speckle=0.
     mask = (count.sum(1) >= ss * ss / 2)
     best = count.argmax(1)
     v = total[np.arange(w * h), best] / np.maximum(count[np.arange(w * h), best], 1)
-    # Pixel grain, as in upstream's sheets: neighbouring pixels differ by a step here and there.
     samples = np.maximum(count.sum(1), 1)
     rough = np.bincount(pix, grain, w * h) / samples
-    rng = np.random.default_rng(seed)
-    fine, wide2 = rng.uniform(-1, 1, w * h), np.kron(rng.uniform(-1, 1, (h // 2 + 1, w // 2 + 1)), np.ones((2, 2)))[:h, :w].ravel()
-    v += speckle * rough * (.75 * fine + .6 * wide2)
     mask2 = mask.reshape(h, w)
     if guide is not None:
         v = v + follow * np.bincount(pix, keep, w * h) / samples * guide_shift(guide, best.reshape(h, w), v.reshape(h, w), mask2, zoom).ravel()
@@ -298,6 +320,34 @@ def render(parts, view, zoom=4, ss=4, seed=1, matrix=None, noise=0.6, speckle=0.
     # Outline: darker where the sprite ends to the left, right or below.
     border = (~pad[1:-1, :-2] * .7 + ~pad[1:-1, 2:] * .5 + ~pad[2:, 1:-1] * 1.0).clip(0, 1).ravel()
     v -= outline * border * np.clip(rough * 2, .3, 1) * np.array([len(RAMPS[r]) for r in RAMP_IDS])[best] / 8
+    size = np.array([len(RAMPS[r]) for r in RAMP_IDS])[best] / 8
+    v += lift * (best == RAMP_IDS.index("cc"))
+    # Along the vehicle on its sides, across it on roof, front and back.
+    flank = np.bincount(pix, np.abs(n[:, 1]) > .6, w * h) / samples > .5
+    calm = np.where(best == RAMP_IDS.index("glass"), 0, np.where(~flank & (view in (2, 6)), .6, 1))
+    v += strokes * calm * rough * size * np.where(flank, stroke_field(h, w, a[:, 0], seed).ravel(), stroke_field(h, w, a[:, 1], seed + 50).ravel())
+    v = np.rint(v)
+    # Lines: a pixel belongs to one if enough of it is covered, and then takes it at full strength.
+    drawn = np.bincount(pix, line != 0, w * h) / samples
+    strength = np.bincount(pix, line, w * h) / np.maximum(np.bincount(pix, line != 0, w * h), 1)
+    v += np.where(drawn >= .45, np.rint(strength), 0)
+    inked = ink[:, 0] >= 0
+    share = np.bincount(pix[inked], minlength=w * h) / samples
+    if inked.any():
+        votes = np.zeros((w * h, len(RAMP_IDS)))
+        level = np.zeros((w * h, len(RAMP_IDS)))
+        kind = ink[inked, 0].astype(int)
+        np.add.at(votes, (pix[inked], kind), 1)
+        np.add.at(level, (pix[inked], kind), ink[inked, 1])
+        top = votes.argmax(1)
+        on = share >= .4
+        best = np.where(on, top, best)
+        v = np.where(on, np.rint(level[np.arange(w * h), top] / np.maximum(votes[np.arange(w * h), top], 1)), v)
+    # Glass: broken diagonal lines of reflected light, stronger where the pane is light.
+    gy, gx = np.mgrid[0:h, 0:w]
+    spark = ((gx - gy) % 7 == 0) & (gx % 4 < 2)
+    pane = (best == RAMP_IDS.index("glass")) & (share < .4)
+    v += np.where(pane & spark.ravel(), np.where(v >= 5, 2, 1), 0)
     rgb = np.zeros((h * w, 3), np.uint8)
     rgb[:] = BACKGROUND
     for k, name in enumerate(RAMP_IDS):

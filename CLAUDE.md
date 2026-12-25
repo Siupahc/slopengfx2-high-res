@@ -91,7 +91,10 @@ See `slop/docs/refs/lorries-gen1-1x-gen1-4x-gen2-1x.png`: rows 1-3 are first gen
 
 So a perfect match is not the goal: similar numbers are. These cover whole sheets, some of which may be partly empty at 4x.
 
-**Method (chosen by the calibration, style not yet approved by the owner):** `slop/tools/spritekit.py`, a small
+**State:** the owner likes the first coal lorry and is ready to go on, but found its cab "noisy" (colours changing for no
+reason) and slightly too dark. The cab was redrawn for that; the redrawn one is not approved yet.
+
+**Method (chosen by the calibration):** `slop/tools/spritekit.py`, a small
 renderer in numpy, no Blender. Simple 3D shapes are painted straight into palette ramps, and three things keep it faithful:
 
 - Every view has its own projection (`view_matrix`), fitted to the 1x silhouettes. Upstream's vehicles follow no single
@@ -101,8 +104,20 @@ renderer in numpy, no Blender. Simple 3D shapes are painted straight into palett
 - Upstream's own pixels are reused wherever the 1x sprites agree. A cab is cut out of upstream's 4x sheet by comparing
   rows: pixels that are equal in most rows belong to the cab.
 
+How Zephyris draws, seen at 10x zoom. Every colour change has a reason; keep it that way:
+
+- **No random grain, ever.** Flat bands of colour, broken by short strokes (2 to 6 pixels) that follow the panel
+  (`stroke_field`).
+- A crease is a continuous light line, one pixel wide, with a dark line under it. Windows have a thin dark frame and a
+  light sill. Seams, sills and rims are drawn with `Canvas.mark` (lighter or darker) and `Canvas.draw` (own colour).
+- Glass is dark on the left and light on the right, with a few dashed diagonal reflections.
+- Do not invent parts that the 1x does not show: mirrors and wipers were tried and removed.
+- Check brightness against the 1x: the mean position on the blue ramp, over the cab, per view. `LIFT` corrects it.
+- `compare_zoom.py` hardly moved between the noisy cab and the redrawn one. It cannot judge drawing; the boards can.
+
 `slop/tools/calibrate.py OUTDIR` redraws the first generation coal, mail and oil lorries this way, next to upstream's.
 `slop/tools/make_lorries_second.py [--preview DIR]` makes the second generation sheet (only rows listed in `ROWS`).
+`slop/tools/board.py ROW OUT_PREFIX [OLD_SHEET]` makes the boards to show the owner, with cabs alone at 7x.
 Shapes live in `slop/models/road_lorries.py`. These run on Windows Python too (Pillow and numpy).
 
 Learned on the second generation coal lorry:
@@ -112,6 +127,11 @@ Learned on the second generation coal lorry:
 - The front wheel sits 1 pixel (4 at 4x) further back in views E and W.
 - The windscreen is one pane; the bumper is dark with white headlights at the corners.
 - Pixels outside a 1x sprite's cell are cut off: wheels already touch the lower edge in the diagonal views.
+
+Remaining lorries: 37 rows of 8 sprites per generation (23 temperate, 5 arctic, 9 tropical), second and third generation.
+The first block of columns (empty lorries) was compared with the first generation at 1x, outside the cab: views N and S
+are mostly identical, the others differ in up to a third of the pixels, in both generations alike. That fits "same body,
+other mudguards", but was only counted, not looked at. Temperate rows 7 and 8 also differ in view N: look closer there.
 
 ## Before any release
 

@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "slop/tools"), str(ROOT / "slop/models")]
-from spritekit import CELLS, RAMPS, RAMP_IDS, blur, ramp_values, render, view_matrix  # noqa: E402
+from spritekit import CELLS, RAMPS, RAMP_IDS, blur, ramp_values, render, stroke_field, view_matrix  # noqa: E402
 import road_lorries as lorries  # noqa: E402
 
 V = ROOT / "graphics/vehicles"
@@ -23,10 +23,12 @@ OUT = V / "256/road_lorries_secondgeneration_32bpp.png"
 ROWS = {0: "coal"}
 # Rows that share the cab but not the body: pixels equal in most of them belong to the cab.
 TWINS = (0, 1, 2, 4, 5, 10)
+# Steps lighter, so that the cab is on average as light as at 1x.
+LIFT = {0: .4, 1: .4, 2: .25, 3: .45, 4: .2, 5: .8, 6: .25, 7: .25}
 AWAY = (0, 1, 7)  # views where the body hides part of the cab
 
 CAB_FIT = {  # started from --fit, then set by hand: keep the slopes near the 2:1 lines of the body
-    0: {"oy": 1.5},
+    0: {"oy": -1.1, "ky": .08},  # flatter, so that a strip of the back wall shows
     1: {"kz": -.12, "kx": .06, "ox": -1.66, "ky": -.03, "oy": .75, "wx": -.04},
     2: {"ox": -.3, "wy": -.08},
     3: {"kz": -.15, "kx": .05, "ox": -1.35, "ky": .025, "oy": -.6},
@@ -96,13 +98,14 @@ def smooth_guide(one, ramp_name, z=4):
     return (blur(v, s) + 1e-3 * blur(v, 4 * s)) / (blur(ok, s) + 1e-3 * blur(ok, 4 * s) + 1e-9)
 
 
-def mudguards(img, blue, new1, view, rng):
+def mudguards(img, blue, new1, view):
     """Repaint the rounded blue mudguards of the older lorry: one flat panel, the rest is bare metal."""
     h, w = blue.shape
     x = np.mgrid[0:h, 0:w][1] / 4
     lo, hi = PANEL[view]
     panel = blue & (x >= lo) & (x < hi)
-    grain = rng.uniform(-.75, .75, blue.shape)
+    along = view_matrix(view)[:, 0]
+    grain = .7 * stroke_field(h, w, along, 5)
     around = np.pad(panel, 1)
     edge = panel & ~(around[1:-1, :-2] & around[1:-1, 2:])
     for where, name, top in ((panel, "cc", 7), (blue & ~panel, "grey", 6)):
@@ -125,6 +128,11 @@ def extrude(img, gap, body, view):
 
 
 def drop_specks(img, least=8):
+    solid = np.pad(filled(img), 1).astype(int)
+    near = solid[1:-1, :-2] + solid[1:-1, 2:] + solid[:-2, 1:-1] + solid[2:, 1:-1]
+    spike = filled(img) & (near <= 1)
+    spike[24:] = False  # only on top of the roof
+    img[spike] = (0, 0, 255)
     left = filled(img)
     while left.any():
         seed = np.zeros_like(left)
@@ -152,20 +160,19 @@ def draw(args):
     body = filled(old4) & ~cab4
     # Model of the body: only for what the older cab used to hide.
     model, in_model = render(lorries.second_body(ROWS[row], view), view, seed=3, guide=np.where(cab1[..., None], [0, 0, 255], new1))
-    rng = np.random.default_rng(row * 8 + min(view, 8 - view))
     img = np.full_like(old4, 0)
     img[...] = (0, 0, 255)
     img[body] = old4[body]
     ramp, _ = ramp_values(old4)
     if view in PANEL:
-        mudguards(img, body & (ramp == RAMP_IDS.index("cc")), new1, view, rng)
+        mudguards(img, body & (ramp == RAMP_IDS.index("cc")), new1, view)
     if view in (3, 5):
         extrude(img, cab4 & in_model, body, view)
     if view == 4:  # the front rim of the box, one row of it shows now
         gap = cab4 & in_model
         img[gap] = np.where((model > 216) & (model[..., :1] == model[..., 2:]), 216, model)[gap]
     guide = np.where(cab1[..., None], new1, [0, 0, 255])
-    cab, in_cab = cab_layer(view, CAB_FIT[view], view in (0, 4), seed=20 + min(view, 8 - view), guide=guide)
+    cab, in_cab = cab_layer(view, CAB_FIT[view], view in (0, 4), seed=20 + min(view, 8 - view), guide=guide, follow=.55, lift=LIFT[view])
     top = in_cab & ~body if view in AWAY else in_cab
     img[top] = cab[top]
     if view not in (0, 4):

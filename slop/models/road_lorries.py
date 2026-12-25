@@ -15,6 +15,8 @@ class Canvas:
     def __init__(self, p, ramp, value):
         self.ramp = np.full(len(p), R[ramp])
         self.value = np.zeros(len(p)) + value
+        self.lines = np.zeros(len(p))
+        self.ink = np.full((len(p), 2), -1.0)
 
     def put(self, where, ramp, value):
         self.ramp = np.where(where, R[ramp], self.ramp)
@@ -23,8 +25,16 @@ class Canvas:
     def add(self, where, delta):
         self.value = self.value + np.where(where, delta, 0)
 
+    def mark(self, where, delta):
+        """A crisp line, this many steps lighter or darker than the surface under it."""
+        self.lines = np.where(where, delta, self.lines)
+
+    def draw(self, where, ramp, value):
+        """A crisp line in a colour of its own."""
+        self.ink[where] = (R[ramp], value)
+
     def out(self):
-        return self.ramp, self.value
+        return self.ramp, self.value, self.lines, self.ink
 
 
 def between(a, lo, hi):
@@ -210,70 +220,78 @@ def cab_first():
 
 def cab_second(view=2, wheels=True):
     """1960s cab over the engine: flat front, big raked windscreen, white headlights in a dark bumper."""
-    side = prism(1, [(21.4, 1.7), (21.4, 8.2), (22.0, 8.6), (25.1, 8.6), (25.8, 8.1), (27.0, 4.9), (27.1, 1.7)], -3.95, 3.95, .4)
+    side = prism(1, [(21.4, 1.7), (21.4, 8.1), (22.0, 8.55), (25.1, 8.6), (25.8, 8.1), (27.0, 4.9), (27.1, 1.7)], -3.95, 3.95, .4)
     plan = prism(2, [(21.4, -3.95), (26.4, -3.95), (27.15, -3.0), (27.15, 3.0), (26.4, 3.95), (21.4, 3.95)], 1, 12, .2)
-    arch = mirror_y(cyl(1, (23.5, 3.6, 1.75), 2.12, 1.1))
-    shape = cut(intersect(side, plan), arch)
-    visor = prism(1, [(25.1, 8.2), (25.1, 8.75), (26.2, 8.15), (26.1, 7.85)], -3.4, 3.4, .12)
+    camber = cyl(0, (24, 0, -8.6), 17.35, 9)  # slightly domed roof
+    ax = 23.8 if view in (2, 6) else 23.5  # wheel centre
+    arch = mirror_y(cyl(1, (ax, 3.6, 1.75), 2.05, 1.1))
+    shape = cut(intersect(side, plan, camber), arch)
 
     def paint(p, n, view):
         x, y, z = p.T
-        c = Canvas(p, "cc", 2.9)
-        flank = np.abs(n[:, 1]) > .6
-        low = z < 3.55
-        c.add(low, -1.0)
-        c.add(line(z, 3.62, .13), 1.4)
-        # Door: seam, window with frame, handle.
-        door = flank & between(x, 21.9, 25.4) & between(z, 2.3, 8.0)
-        c.add(door & (line(x, 21.95, .12) | line(x, 25.3, .12) | line(z, 7.95, .1)), -1.1)
-        right = 25.05 - np.clip(z - 6.4, 0, 9) * .28
-        fr = flank & between(x, 22.2, right + .28) & between(z, 4.85, 7.75)
-        win = flank & between(x, 22.5, right) & between(z, 5.15, 7.5)
-        glass(c, win, x, z, fr & ~win, 2.2, .8)
-        c.add(flank & between(x, 22.3, 23.2) & line(z, 4.55, .16), 2.2)
-        # Windscreen: wraps round the corners, dark rubber seal, reflection brighter to the right.
-        front = (n[:, 0] > .3) & (x > 24.9)
-        fr = front & (np.abs(y) < 3.85) & between(z, 4.7, 8.0)
-        win = front & (np.abs(y) < 3.7) & between(z, 5.0, 7.8)
-        glass(c, win, y, z, fr & ~win, 2.9, .7)
-        for y0 in (-2.4, .6):  # wipers
-            c.put(win & line(y - y0, (z - 5.0) * 1.5, .17) & (z < 6.2), "grey", .8)
-        c.put(front & line(z, 4.8, .13) & (np.abs(y) < 3.5), "grey", 1)
-        # Air intake below the badge.
-        slot = front & (np.abs(y) < 2.15) & between(z, 3.35, 4.45)
-        c.put(slot, "grey", 1.2 + 2.0 * (np.cos(z * 2 * np.pi / .5) > .2))
-        # Rain gutter over the doors, inside of the wheel arch.
-        c.add(flank & line(z, 7.98, .14), 1.7)
-        c.add(flank & line(z, 7.7, .12), -.8)
-        c.put((np.hypot(x - 23.5, z - 1.75) < 2.2) & ~(np.abs(y) > 3.9), "grey", .6)
-        # Two small windows in the back wall.
-        back = n[:, 0] < -.6
-        fr = back & between(np.abs(y), 1.0, 3.0) & between(z, 6.7, 8.15)
-        win = back & between(np.abs(y), 1.3, 2.7) & between(z, 6.95, 7.95)
-        glass(c, win, y, z, fr & ~win, 3.6, .7)
-        # Seams across the roof.
-        c.add((n[:, 2] > .8) & (line(x, 22.1, .13) | line(x, 24.9, .13)), 1.2)
+        ay = np.abs(y)
+        flank, front, back = np.abs(n[:, 1]) > .6, (n[:, 0] > .3) & (x > 24.9), n[:, 0] < -.6
+        roof = n[:, 2] > .75
+        c = Canvas(p, "cc", 3.1)
+        c.add(~roof & (z < 4.3), -.9)
+        # Sides: gutter with its shadow, door, window, belt line all round.
+        c.mark(flank & line(z, 7.95, .13), 2)
+        c.mark(flank & line(z, 7.7, .12), -1)
+        c.mark(flank & (line(x, 22.0, .12) | line(x, 25.6, .12)) & between(z, 2.4, 7.6), -1)
+        c.mark(flank & line(x, 21.6, .14) & (z < 7.7), 1)
+        right = 25.0 - np.clip(z - 6.4, 0, 9) * .3
+        fr = flank & between(x, 22.42, right + .18) & between(z, 5.06, 7.42)
+        win = flank & between(x, 22.6, right) & between(z, 5.25, 7.25)
+        c.put(win, "glass", 2.0 + (x - 22.6) * .5)
+        c.draw(fr & ~win, "cc", 1)
+        c.mark(flank & between(x, 22.35, 25.2) & line(z, 4.87, .13), 2)
+        if view in (2, 6):
+            c.draw(flank & between(x, 22.4, 23.2) & line(z, 4.56, .1), "grey", 9)
+        c.mark((flank | front) & ~line(z, 4.87, .13) & line(z, 4.4, .13), 1)
+        c.mark(flank & (np.abs(np.hypot(x - ax, z - 1.75) - 2.25) < .14), 1)
+        c.put((np.hypot(x - ax, z - 1.75) < 2.12) & (ay < 3.9), "grey", .6)
+        # Front: light brow, one wide pane darker on the left of the screen, rubber seal, air intake.
+        c.mark(front & line(z, 8.02, .16), 1)
+        win = front & (ay < 3.72) & between(z, 5.0, 7.85)
+        shine = y * {3: -1, 4: -1, 5: -1}.get(view, 0)  # to the right of the screen
+        band = shine + (z - 6.4) * .7
+        c.put(win, "glass", (3.1 if view == 5 else 2.6) + .42 * band + 1.0 * (between(band, .2, 1.5) | between(band, 2.3, 2.9)))
+        c.draw(front & (ay < 3.72) & line(z, 7.86, .1), "cc", 1)
+        if view in (3, 4, 5):
+            c.draw(front & (ay < 3.75) & line(z, 4.9, .1), "grey", 1)
+        slot = front & (ay < 2.1) & between(z, 3.25, 4.1)
+        c.put(slot, "grey", 1)
+        c.draw(slot & line(z, 3.68, .12), "grey", 5)
+        c.mark(front & (ay < 2.1) & line(z, 3.12, .12), 1)
+        # Back wall: shadow under the roof edge, two windows, two pressed seams.
+        c.mark(back & line(z, 7.95, .13), -1)
+        fr = back & between(ay, 1.0, 2.95) & between(z, 6.7, 7.75)
+        win = back & between(ay, 1.25, 2.7) & between(z, 6.9, 7.6)
+        c.put(win, "glass", 3.4)
+        c.draw(fr & ~win, "cc", 2)
+        c.mark(back & line(ay, .45, .12), -1)
+        # Roof: a light rim round a flat panel.
+        rim = (line(x, 22.05, .16) | line(x, 25.0, .16)) & (ay < 3.55) | line(ay, 3.5, .13) & between(x, 22, 25)
+        c.mark(roof & rim, 1)
         return c.out()
 
     def bumper(p, n, view):
         x, y, z = p.T
-        c = Canvas(p, "grey", 1.4)
-        c.add(z > 1.75, 1.2)
-        c.put((n[:, 0] > .5) & (np.abs(y) < 1.1) & between(z, .95, 1.55), "grey", 7.5)
+        c = Canvas(p, "grey", 1.6)
+        c.draw((n[:, 0] > .4) & (np.abs(y) < 1.1) & between(z, 1.05, 1.5), "grey", 6)
+        c.mark(line(z, 2.05, .13), 3)
         return c.out()
 
     def lamp(p, n, view):
-        c = Canvas(p, "grey", 5)
+        c = Canvas(p, "grey", 4)
         r = np.hypot(np.abs(p[:, 1]) - 3.1, p[:, 2] - 1.75)
-        c.put((n[:, 0] > .3) & (r < .62), "grey", 13)
+        c.put((n[:, 0] > .3) & (r < .62), "grey", 12.6)
+        c.draw((n[:, 0] > .3) & (r < .25), "grey", 14)
         return c.out()
 
-    def mirror(p, n, view):
-        return Canvas(p, "grey", 2.2).out()
-    return [Part(shape, paint), Part(visor, solid("cc", 3.6)),
-            Part(union(box(26.6, 27.5, -3.95, 3.95, .85, 2.15, .15), mirror_y(box(25.6, 27.4, 3.3, 4.0, .85, 2.15, .15))), bumper, .4),
-            Part(mirror_y(box(27.1, 27.65, 2.4, 3.8, 1.15, 2.35, .12)), lamp, .2),
-            Part(mirror_y(box(25.75, 26.1, 4.0, 4.3, 5.7, 7.2, .1)), mirror, .2)] + ([wheel(23.5, view)] if wheels else [])
+    return [Part(shape, paint),
+            Part(union(box(26.6, 27.5, -3.95, 3.95, .85, 2.15, .15), mirror_y(box(25.6, 27.4, 3.3, 4.0, .85, 2.15, .15))), bumper, .3),
+            Part(mirror_y(box(27.1, 27.65, 2.4, 3.8, 1.15, 2.35, .12)), lamp, 0, .3)] + ([wheel(23.5, view)] if wheels else [])
 
 
 def first(kind, view):
