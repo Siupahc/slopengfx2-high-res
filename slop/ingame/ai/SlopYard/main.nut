@@ -65,8 +65,10 @@ function SlopYard::Trains(at, fleet)
 		if (AIEngine.IsWagon(e)) wagons.append(e); else engines.append(e);
 	}
 	foreach (e in engines) AILog.Info(AIEngine.GetName(e));
+	engines.reverse();  // more than 7 trains jam the ring, so only the newest ones
 	AILog.Info("wagons: " + wagons.len());
 	foreach (i, e in engines) {
+		if (i >= 7) break;
 		local v = AIVehicle.BuildVehicle(depot, e);
 		if (!AIVehicle.IsValidVehicle(v)) { AILog.Error("train: " + AIError.GetLastErrorString()); continue; }
 		if (wagons.len() > 0 && AIEngine.GetCapacity(e) <= 0) {

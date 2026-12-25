@@ -359,53 +359,102 @@ def nose_hull(points, top=8.0, floor=1.25, rise=.95, plan=None):
 PLAN = [(-3, -4), (-3, 4), (21, 4), (24.5, 3.75), (26.6, 3.2), (27, 2.2), (27, -2.2), (26.6, -3.2), (24.5, -3.75), (21, -4)]
 
 
-def asia_star(view):
-    """Asia Star: black roof, orange round a sloping windscreen, orange stripe low on the side."""
-    nose = [(20.2, 11), (20.4, 9.1), (23, 7.8), (25.2, 5.9), (26.5, 4.8), (27, 3.9), (27, 1.8), (26.2, 1.0)]
-    p = Pen([nose_hull(nose, plan=PLAN)], view)
-    ay = np.abs(p.y)
+SWEEP = .17  # how far the nose falls back towards the sides: x at the edge is 16 times this behind the tip
+
+
+def swept_hull(profile, view, reach=1.0, floor=1.25):
+    """Coach hull with a pointed nose, round from above and from the front. profile: middle line, from the roof to the tip
+    and back under it. The same profile is pushed back towards the sides, so nothing on the nose is flat.
+    reach stretches it: some diagonal 1x noses stick out further than the side view says.
+    Returns the shape and a function that gives, for a Pen, the position along the middle line."""
+    def along(x, y):
+        x = x + SWEEP * np.minimum(np.abs(y), W + .3) ** 2  # rays start far outside the train
+        return np.where(x > 18, 18 + (x - 18) / reach, x)
+    body = prism(1, [(-1, .3), (-1, 11)] + list(profile), -99, 99, .4)
+
+    def nose(p):
+        q = p.copy()
+        q[:, 0] = np.where(p[:, 0] > 10, along(p[:, 0], p[:, 1]), p[:, 0])
+        return body(q) * .62
+    long = intersect(box(0, 30, -W, W, .2, 12, .3), coach_hull(8.0, .2, .95, 32))
+    under = cut(long, box(-9, 22.3, -9, 9, -9, floor))
+    return intersect(under, nose), lambda p: along(p.x, p.y)
+
+
+def nose_masks(p, u, profile, start):
+    """What belongs to the nose (the swept surface) and what is still flank or roof."""
     roof, flank, end = surfaces(p)
-    edge = np.interp(p.x, [17, 20.4, 23, 25.2, 26.6, 27], [8.2, 8.1, 7.0, 5.6, 4.6, 4.0])  # upper edge of the sides
-    front = p.on & (p.x > 20.2) & (p.nx > .2) & ~(flank & (np.abs(p.ny) > .75))
-    flank = flank & ~front
-    roof = roof & ~front
+    top = np.interp(u, [q[0] for q in profile[:-2]], [q[1] for q in profile[:-2]])
+    swept = p.on & (u > start) & ((np.abs(p.z - top) < .45) | (p.nx > .33))
+    rear = end & (p.x < 1)
+    return roof & ~swept, p.on & ~swept & ~(roof & ~swept) & ~rear, swept, rear
+
+
+def ring(where, front):
+    """The pixels just outside a region: a frame that is one pixel wide everywhere."""
+    out = np.zeros_like(where)
+    for step, axis in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
+        out |= np.roll(where, step, axis)
+    return out & front & ~where
+
+
+def windscreen(p, front, z0, z1, wide, narrow, shift=0):
+    """One wide pane with cut corners that follows the curve of the nose, narrower at the top."""
+    half = wide + (narrow - wide) * (p.z - z0) / (z1 - z0) - np.abs(p.y)
+    glass = front & between(p.z, z0, z1) & (half > 0) & (np.minimum(p.z - z0, z1 - p.z) + half > .5)
+    p.put(ring(glass, front), "grey", 0)
+    p.pane(glass, shift)
+
+
+def headlight(p, front, y, z, wide=.72, high=.42):
+    """Lamp in a dark frame."""
+    lamp_ = front & (np.abs(np.abs(p.y) - y) < wide) & (np.abs(p.z - z) < high)
+    p.put(ring(lamp_, front), "grey", 1)
+    p.put(lamp_, "grey", 14)
+
+
+def asia_star(view):
+    """Asia Star, after the Eurostar: black roof, orange nose with a small windscreen, blue below, orange stripe low."""
+    nose = [(19.6, 11), (19.9, 9.0), (21.2, 8.5), (22.6, 7.6), (24.0, 6.3), (25.4, 5.2), (26.5, 4.3), (27.1, 3.4), (27.2, 2.6), (26.8, 1.5), (25.8, .3)]
+    shape, along = swept_hull(nose, view, {1: 1.2, 7: 1.2, 3: 1.05, 5: 1.05}.get(view, 1.0))
+    p = Pen([shape], view)
+    u = along(p)
+    roof, flank, front, end = nose_masks(p, u, nose, 20.4)
     roof_bands(p, roof)
     for at in (11, 15.5):
         hatch(p, roof, at, at + 3)
     insulators(p, roof, 6.4, 1.9)
     s = p.side_tone("cc")
     blue_side(p, flank, 0)
-    slots = flank & between(p.x, 4, 17) & between(p.z, 7.1, 7.9)
+    slots = flank & between(p.x, 4, 16) & between(p.z, 7.1, 7.9)
     p.put(slots, "grey", 0)
     p.put(slots & (np.floor((p.x - 4) / .5) % 4 == 3), "cc", s)
     p.put(flank & (p.x < 4) & (p.z > 7), "cc", s + 1)
-    panel = flank & between(p.x, 1.2, 15.6) & between(p.z, 3.7, 6.3)
+    panel = flank & between(p.x, 1.2, 14.6) & between(p.z, 3.7, 6.3)
     p.put(panel, "cc", max(s - 1, 0))
     p.put(p.border(panel, "tl"), "cc", max(s - 2, 0))
     p.put(p.border(panel, "br"), "cc", s + 1)
-    stripe = flank & between(p.x, 0, 15.2) & between(p.z, 2.1, 3.05)
+    stripe = flank & between(p.x, 0, 14.6) & between(p.z, 2.1, 3.05)
     p.put(stripe, "yellow", p.side_tone("yellow"))
     p.add(p.border(stripe, "b"), -2)
-    door(p, flank, 17.4, 19.0, 1.8, 7.0)
-    side_window(p, flank, 17.9, 18.7, 5.0, 6.4)
-    side_window(p, flank, 20.4, 22.4, 4.9, 6.0, None)
-    # Nose.
+    door(p, flank, 15.6, 17.2, 1.8, 7.0)
+    side_window(p, flank, 16.1, 16.9, 5.0, 6.4)
+    # Nose: orange above a line that sweeps down from the roof edge to the lamps, blue below it.
     y0 = p.side_tone("yellow")
-    rim = flank & (p.x > 16.4) & (p.z > edge - 1.0)
+    line = np.interp(u, [17.5, 20.5, 23.5, 25.6, 27], [7.3, 6.6, 4.9, 3.5, 3.1])
+    p.shade(front, "cc", 2.6, 2.4, .8)
+    rim = flank & (u > 17.5) & (p.z > line)
     p.put(rim, "yellow", y0 + 1)
-    p.put(p.border(rim, "b"), "yellow", y0 - 1)
-    p.shade(front, "yellow", 4.4, 2.6, 1.0)
-    low = p.on & (p.x > 20) & (p.z < 3.0) & (p.nx > .2)
-    p.shade(low, "cc", 2.4, 2.2, .8)
-    pane = front & (ay < 3.0) & between(p.z, 5.35, 8.5) & (p.x > 20.6)
-    ring = front & (ay < 3.25) & between(p.z, 5.1, 8.7) & (p.x > 20.45)
-    p.put(ring, "grey", 0)
-    p.pane(pane, {5: 4, 6: 4}.get(view, -4))
-    p.put(front & (ay < 2.2) & between(p.z, 4.45, 5.0), "grey", 1)
-    lamp(p, front, 2.0, 3.75)
-    p.put(front & (ay < .8) & (p.z < 1.9), "grey", 0)
+    p.put(p.border(rim, "b") & (p.z - line < .5), "yellow", y0 - 1)
+    hood = front & (p.z > line)
+    p.shade(hood, "yellow", 4.0, 3.6, 2.0)
+    if view == 0:  # from behind, 1x shows no orange over the roof
+        roof_bands(p, front)
+    windscreen(p, front, 5.7, 8.2, 2.95, 2.4, shift={5: 4, 6: 4}.get(view, -4))
+    headlight(p, front, 1.75, 3.85)
+    p.put((front | flank) & (p.z < 1.25), "grey", 1)
     if p.end < 0:
-        upstream.gangway(p, end & (p.x < 1))
+        upstream.gangway(p, end)
     p.ends = ("gangway", None)
     pantograph(p, 8.6, 6.4, 9.0, 12.0)
     return p
@@ -413,14 +462,12 @@ def asia_star(view):
 
 def tim(view):
     """T.I.M.: grey roof, ribbed grey panel, light blue nose."""
-    nose = [(19.6, 11), (19.8, 9.2), (22.6, 7.9), (24.6, 6.3), (26.3, 5.2), (27, 4.2), (27, 1.8), (26.2, 1.0)]
-    p = Pen([nose_hull(nose, plan=PLAN)], view)
-    ay = np.abs(p.y)
-    roof, flank, end = surfaces(p)
-    front = p.on & (p.x > 19.6) & (p.nx > .2) & ~(flank & (np.abs(p.ny) > .75))
-    flank, roof = flank & ~front, roof & ~front
+    nose = [(19.2, 11), (19.5, 9.0), (21.0, 8.5), (22.3, 7.7), (23.4, 6.6), (24.9, 5.7), (26.2, 4.8), (27.0, 3.8), (27.2, 2.8), (26.9, 1.5), (26.0, .3)]
+    shape, along = swept_hull(nose, view, 1.2 if view % 2 else 1.0)
+    p = Pen([shape], view)
+    u = along(p)
+    roof, flank, front, end = nose_masks(p, u, nose, 20.2)
     roof_bands(p, roof, 3)
-    p.add(roof, np.where(p.val > 6, 0, 0))
     dark = roof & (p.x < 8.6)
     roof_bands(p, dark)
     p.put(p.seam(8.6, roof), "grey", 1)
@@ -435,7 +482,7 @@ def tim(view):
     p.put(p.border(top, "b"), "grey", g)
     p.put(flank & between(p.z, 6.1, 7.0), "cc", s)
     p.put(p.level(p.z, 6.1, flank), "cc", max(s - 1, 0))
-    slant = 13.6 + (6.0 - p.z) * .8
+    slant = 13.0 + (6.0 - p.z) * .8
     ribs = flank & between(p.z, 2.9, 6.1) & (p.x < slant)
     pitch = 1.0
     k = np.floor(p.x / (pitch / 4 if view in (2, 6) else pitch / 2)).astype(int) % (4 if view in (2, 6) else 2)
@@ -444,23 +491,19 @@ def tim(view):
     p.put(white, "grey", g + 5)
     nose_side = flank & between(p.z, 2.0, 7.0) & (p.x >= slant + .75)
     p.add(nose_side, 1)
-    skirt = p.on & (p.z < 1.95) & ~roof
-    p.put(skirt & flank, "grey", g - 1)
-    # Cab: grey surround with one wide windscreen, blue below it.
-    glass_side = flank & between(p.x, 18.6, 21.0) & between(p.z, 6.0, 7.5)
-    p.put(flank & between(p.x, 17.6, 23.5) & (p.z > 5.7), "grey", g + 2)
-    p.pane(glass_side & (p.x < 21.3))
-    p.shade(front, "cc", 4.0, 2.6, .8)
-    hood = front & (p.z > 5.75)
-    p.shade(hood, "grey", 5.0, 4.0, 1.5)
-    ring = front & (ay < 3.2) & between(p.z, 6.0, 8.1)
-    p.put(ring, "grey", 1)
-    p.pane(front & (ay < 3.0) & between(p.z, 6.2, 7.95), {5: 3, 6: 3}.get(view, -3))
-    p.put(front & (ay < .6) & between(p.z, 8.3, 8.75) & (view in (2, 3, 4, 5, 6)), "grey", 14)
-    p.put(front & (p.z < 1.95), "grey", 3)
-    lamp(p, front, 2.2, 3.55)
+    p.put(flank & (p.z < 1.95), "grey", g - 1)
+    # Cab: grey hood that ends in a line falling to the nose, blue below it.
+    line = np.interp(u, [16.2, 18.5, 23.0, 24.5, 26], [7.0, 5.7, 5.7, 5.9, 6.2])
+    p.put(flank & (u > 16.2) & (p.z > line), "grey", g + 2)
+    side_window(p, flank, 17.0, 19.2, 6.0, 7.2, None)
+    p.shade(front, "cc", 3.6, 3.0, .9)
+    p.shade(front & (p.z > line), "grey", 5.0, 3.6, 1.8)
+    windscreen(p, front, 6.15, 8.05, 3.0, 2.5, shift={5: 3, 6: 3}.get(view, -3))
+    p.put(front & (np.abs(p.y) < .6) & between(p.z, 8.42, 8.75), "grey", 14)
+    headlight(p, front, 1.95, 3.9)
+    p.put(front & (p.z < 1.8), "grey", 2)
     if p.end < 0:
-        upstream.gangway(p, end & (p.x < 1))
+        upstream.gangway(p, end)
     p.ends = ("gangway", None)
     pantograph(p, 2.2, 4.0, 9.0, 12.0)
     return p

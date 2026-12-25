@@ -2,7 +2,7 @@
 """The temperate engines that upstream has not drawn at 4x: steam, diesel, electric, monorail and maglev.
 
 Usage: python slop/tools/make_trains.py                      writes the sheets in graphics/vehicles/256
-       python slop/tools/make_trains.py --board OUT.png      also draws 1x and 4x of everything, under upstream's Dash
+       python slop/tools/make_trains.py --board OUT.png      also draws 1x and 4x of everything, labelled
 Upstream's own 4x sheet rail_engines_temperate stays as it is, so our rail engines go to rail_engines_temperate_slop.
 """
 import sys
@@ -13,6 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "slop/tools"), str(ROOT / "slop/models")]
+from PIL import ImageDraw, ImageFont  # noqa: E402
 import engines  # noqa: E402
 import steam  # noqa: E402
 import upstream  # noqa: E402
@@ -49,17 +50,43 @@ def strip(cells):
     return np.hstack(out)
 
 
+NAMES = {("rail", 0): "Jubilee", ("rail", 1): "A4", ("rail", 2): "Tank engine", ("rail", 3): "Hendry 25", ("rail", 4): "UU 37",
+         ("rail", 5): "SH 30 / 40", ("rail", 7): "Manley-Morel", ("rail", 9): "Asia Star", ("rail", 10): "T.I.M.",
+         ("mono", 0): "X2001", ("mono", 1): "Millennium Z1", ("maglev", 0): "Lev1 Leviathan", ("maglev", 1): "Lev2 Cyclops",
+         ("maglev", 2): "Lev3 Pegasus", ("maglev", 3): "Lev4 Chimaera"}
+WHO = {"1x": ((60, 60, 60), "1x, original"), "up": ((150, 95, 0), "4x, Zephyris"), "ours": ((20, 90, 160), "4x, ours")}
+
+
 def board(done, out, zoom=3):
-    rows = [strip([upstream.cell(upstream.DASH, v) for v in range(8)])]
-    for kind, row in sorted(MODELS, key=lambda k: (list(SHEETS).index(k[0]), k[1])):
-        views = range(4) if (kind, row) in FOUR_VIEWS else range(8)
-        small = strip([np.kron(cell(one(kind), row, v, 1), np.ones((4, 4, 1), int)) for v in views])
-        big = strip([done[kind, row, v] for v in views])
-        rows += [np.hstack([small, big])] if len(views) == 4 else [small, big]
-    wide = max(r.shape[1] for r in rows)
-    img = np.vstack([np.hstack([r, np.tile(BLANK, (94, wide - r.shape[1], 1))]) for r in rows])
-    img = np.where((img == BLANK).all(2)[..., None], (90, 140, 70), img)
-    Image.fromarray(np.kron(img, np.ones((zoom, zoom, 1))).astype(np.uint8)).save(out)
+    """Always 8 views a row, one kind of picture a row, with a coloured label that says whose it is."""
+    rows = [("SH 125", "up", [upstream.cell(upstream.SH125, v) for v in range(8)], []),
+            ("Dash", "up", [upstream.cell(upstream.DASH, v) for v in range(8)], [])]
+    for key in sorted(MODELS, key=lambda k: (list(SHEETS).index(k[0]), k[1])):
+        kind, row = key
+        of = [v % 4 if key in FOUR_VIEWS else v for v in range(8)]
+        rows += [(NAMES[key], "1x", [np.kron(cell(one(kind), row, v, 1), np.ones((4, 4, 1), int)) for v in of], []),
+                 (NAMES[key], "ours", [done[kind, row, v] for v in of], [2, 6] if key == ("rail", upstream.A4) else [])]
+    left, h = 190, 94 * zoom
+    strips = [strip(r[2]) for r in rows]
+    img = Image.new("RGB", (left * zoom // 2 + strips[0].shape[1] * zoom, h * len(rows)), (90, 140, 70))
+    pen = ImageDraw.Draw(img)
+    big, small = ImageFont.load_default(30), ImageFont.load_default(26)
+    for n, (name, who, cells, theirs) in enumerate(rows):
+        a = np.where((strips[n] == BLANK).all(2)[..., None], (90, 140, 70), strips[n])
+        x0 = left * zoom // 2
+        img.paste(Image.fromarray(np.kron(a, np.ones((zoom, zoom, 1))).astype(np.uint8)), (x0, n * h))
+        colour, text = WHO[who]
+        pen.rectangle((0, n * h + 4, x0 - 12, (n + 1) * h - 5), fill=colour)
+        pen.text((14, n * h + 90), name, fill="white", font=big)
+        pen.text((14, n * h + 135), text, fill="white", font=small)
+        at = x0
+        for v, c in enumerate(cells):
+            wide = (c.shape[1] + 6) * zoom
+            if v in theirs:
+                pen.rectangle((at, n * h + 6, at + wide - 4, (n + 1) * h - 6), outline=(255, 170, 0), width=4)
+                pen.text((at + 10, n * h + 10), "Zephyris", fill="white", font=small)
+            at += wide
+    img.save(out)
 
 
 if __name__ == "__main__":

@@ -140,7 +140,7 @@ and third generation have exactly the same bodies as the first, minus the rounde
 - in the arctic and tropical second generation sheets, upstream's 1x views N, NE and NW still show the *first* generation
   cab. At 4x we use the second generation cab there, like in the other directions and in the temperate sheet.
 
-Third generation cab (reviewed: first version looked "far too thin", fixed with a deep blue roof, a flatter windscreen and a
+Third generation cab (approved after a fix: first version looked "far too thin", fixed with a deep blue roof, a flatter windscreen and a
 door under the side window in the diagonal views): glass from a blue roof to a blue bumper, with yellow headlights at its
 corners and a thin dark post at the side window. Same bodies as the second.
 Upstream redrew the older cab behind some loads (rubber, for instance), so comparing rows misses it there: in front of the
@@ -171,15 +171,19 @@ randomness, no 1x guide. A `Pen` holds the canvas of one view; masks plus `put`,
   Wide windscreens get a few long strokes, not a carpet of dots.
 - Lines across the vehicle must go through `Pen.seam`, or stray dots appear in some views.
 
-Trains (drawn 2026-12-25, method follows the owner's feedback, **result not reviewed yet**): `slop/tools/make_trains.py [--board OUT]`, shapes in
+Trains (reviewed 2026-12-25: diesels approved; Asia Star and T.I.M. were "too square at the tip" and got new noses, those **not reviewed yet**): `slop/tools/make_trains.py [--board OUT]`, shapes in
 `slop/models/engines.py` and `steam.py`, pieces of upstream's Dash, A4 and monorail wagons in `upstream.py`.
 
 - All temperate wagons already exist at 4x upstream. Only engines were missing.
 - `graphics/vehicles/256/rail_engines_temperate_32bpp.png` is upstream's and holds enlarged 1x sprites in its unfinished
   rows. Never write into it: ours are in `rail_engines_temperate_slop_32bpp.png`, added with `add_ez.py SHEET=4X_NAME`.
+- High-speed noses are swept (`swept_hull`): one profile pushed back towards the sides, so the nose is round from above and
+  from the front, with a small windscreen with cut corners (`windscreen`). A sloped flat face with a full-width pane looks square.
+  Upstream's SH 125 is the model to compare with.
+- `--board` labels every row: original 1x, upstream's 4x, ours. The owner could not read the unlabelled one.
 - Details that 1x cannot show (headcode box, louvres, handrails) are guesses from the real British engines.
 
-Ships and aircraft (drawn 2026-12-25, **not reviewed yet**): `make_ships.py` and `make_aircraft.py`, shapes in `ships.py` and `aircraft.py`,
+Ships and aircraft (drawn 2026-12-25; ships approved, aircraft accepted as a first version): `make_ships.py` and `make_aircraft.py`, shapes in `ships.py` and `aircraft.py`,
 `cellboard.py` for the square cells. `--look OUT ...` draws a few sprites enlarged in seconds and writes no sheet.
 
 - Both use a true 2:1 projection (`dimetric`). `place` moves each drawing to where it overlaps the 1x sprite best.
@@ -237,7 +241,7 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
   part of it in parallel. After that, a changed sheet takes a minute or two. For a new clone, `cp -a` an existing one.
 - A background command here is killed after 2 hours; `make` simply carries on when started again.
 - The md5 values in the `.obg` differ from `md5sum`: OpenTTD hashes only the data part of a GRF. Compare with `grfid -m`.
-- `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains, 6 monorail,
+- `FLEET=2` (1 to 3) shows one lorry of every kind of a generation, `FLEET=4` the buses, 5 trains (the 7 newest, more jam the ring), 6 monorail,
   7 maglev, 8 ships (in a basin of canals), 9 aircraft, `CLIMATE=arctic|tropic` the others.
   Years that work: 1990 for the second generation, 2010 for the third and for trains, 2060 for 6 to 9.
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
