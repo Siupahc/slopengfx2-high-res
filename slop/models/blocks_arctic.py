@@ -283,15 +283,15 @@ def on_columns(stage):
         c.floor(1, 23, 1, 23, 16, "metal", L)
         c.rim_(-.25, 24.25, -.25, 24.25, 16.5, 20, 1, "main")
         return c
-    for a in (2, 6.5, 13, 18, 22.5):
-        c.b(a, a + 1, .25, 1.25, 12, 18, "alt")
-        c.b(.25, 1.25, a, a + 1, 12, 18, "alt")
+    for a in (2, 6.5, 13, 18, 22.5):  # posts that stand outside the slab
+        c.b(a, a + 1, -1.25, -.5, 6.5, 16, "alt")
+        c.b(-1.25, -.5, a, a + 1, 6.5, 16, "alt")
 
     def curtain(piers):
         f = Wall("wood")
         for z in np.arange(18, 66, 4):
             f.r(0, 99, z, z + 1, "metal").r(0, 99, z + .75, z + 1, "metal", T).r(0, 99, z + 1, z + 1.5, "wood", T).r(0, 99, z + 2, z + 4, "glass").r(0, 99, z + 3.75, z + 4, "wood", L)
-        f.e(2, 26, 2, .25, 17, 66, "wood")
+        f.e(2, 26, 2, .25, 17, 66, "wood").r(0, 99, 17, 20, "main").r(0, 99, 19.75, 20, "main", T)
         for u in piers:
             f.r(u, u + 1, 0, 67, "alt").r(u + 1, u + 1.75, 0, 67, "alt", "other").r(u, u + .25, 0, 67, "alt", T)
         return f.r(0, 99, 65.75, 67, "metal").r(0, 99, 67, 70, "wood").r(0, 99, 69.5, 70, "wood", T).r(0, 99, 67, 67.25, "wood", L)
@@ -463,10 +463,10 @@ def village_hall(stage):
     nothing = Wall(None), Wall(None)
     if stage:
         c.floor(0, 27, 0, 20.5)
-        for p, q in ((26, 0), (26, 19.5), (12, 19.5), (0, 19.5)):
+        for p, q in ((26, 9), (26, 19.5), (18, 19.5)):
             c.b(p, p + 1, q, q + 1, 0, 6, "alt")
-        c.shell(0, 6.5, 0, 20.5, 8, left, right, inner=nothing, floor=False)
-        c.shell(6.5, 20.5, -8.5, 0, 8, wl, wr, inner=nothing)
+        c.shell(0, 6.5, 0, 20.5, 10.5, left, right, inner=nothing, floor=False)
+        c.shell(6.5, 20.5, -8.5, 0, 10.5, wl, wr, gl=6.5, inner=nothing)
         return c
     c.shell(0, 29, 0, 20.5, 11.5, left, right, gl=[(0, 0), (16.5, 13.25), (29, 3)], floor=False)
     c.pitched(-2, 35.25, -1, 21.5, 10, 15, "q", trim="roof", where=lambda p, q: p < 29.25)
@@ -496,14 +496,17 @@ def tea_house(stage):
     right.r(0, 99, 9.5, 13.5, "wood").r(0, 99, 13, 13.5, "wood", T).r(0, 99, 9.5, 9.75, "wood", L).r(0, 99, 11.25, 11.5, "wood", L)
     right.r(5.5, 10.75, 1.5, 9, "alt", L).r(6, 10.25, 1.5, 8.5, "wood", L).glass(6.25, 8, 3, 8, 1, 2).glass(8.25, 10, 3, 8, 1, 2).r(5.5, 10.75, 1.5, 2.25, "alt", T)
     if stage:
-        right.r(6.25, 10, 2.25, 8.5, None)
+        right.r(6.25, 10, 2.25, 8.5, "base")
     for u in (0, 22.5):
         right.r(u, u + 1, 0, 45, "wood").r(u + .75, u + 1, 0, 45, "wood", T)
     for z0, z1, tone in ((45, 49, None), (48.5, 49, T), (45, 45.25, L), (46.5, 46.75, L)):
         right.r(0, 99, z0, z1, "main", tone)
     left = Wall("alt").r(0, 1, 0, 50, "wood").r(23, 24, 0, 50, "wood").r(1, 19, 1.5, 9, "wood").r(1, 24, 1.5, 2, "wood", R)
     for u in (2, 8, 14):
-        left.glass(u, u + 4.25, 2.5, 8.5, 2, 1)
+        if stage:
+            left.r(u, u + 4.25, 2.5, 8.5, "base")
+        else:
+            left.glass(u, u + 4.25, 2.5, 8.5, 2, 1)
     left.r(19.5, 23, 1.5, 9, "alt", "other").r(20, 22.5, 1.5, 8.5, "wood")
 
     def far():

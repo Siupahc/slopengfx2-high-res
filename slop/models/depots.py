@@ -270,6 +270,13 @@ def gate(face, n, wide, high, posts):
     return warning(f, (a - w, b + w, high, high + w), "u")
 
 
+def far_post(c, W, wide=4, high=9):
+    """The post at the far side of the gate stands behind the train, like the inside of the hall."""
+    u = c.px + .5 - c.fx
+    z = (2 * (c.fy - c.py - .5) - u) / 8
+    c.marks[(c.code > 0) & (u >= (W - wide) * 4) & (z < high)] = 2
+
+
 def oval(f, u, z):
     """The tall round window: 4 by 7 with its frame, a light sill."""
     arch(f, u - .25, u + 4.25, z - .5, z + 7.25, "main", "other")
@@ -354,6 +361,8 @@ def monorail(front):
             out[z > top + .3] = -1
             return out
         c.b(0, N, 0, .1, 13, 17, end, None, None)
+        if front:
+            far_post(c, W)
         return c
     return make
 
@@ -405,6 +414,8 @@ def maglev(front):
             p = .75 if front else 24.75
             c.b(p - .25, p + .75, q - .25, q + .75, 13, 13.5, "wood")
             c.b(p, p + .5, q, q + .5, 13.5, 13 + h, "wood")
+        if front:
+            far_post(c, W)
         return c
     return make
 

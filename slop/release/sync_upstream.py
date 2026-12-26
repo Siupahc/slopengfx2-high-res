@@ -56,6 +56,7 @@ def same(s):
 
 def reinsert(head, old, new):
     """Upstream's new file with our 4x statements and templates put back in: for files that git cannot merge."""
+    new = new if new.endswith("\n") else new + "\n"
     ours, before, now = by_block(head), by_block(old), by_block(new)
     known = {same(s) for some in (*before.values(), *now.values()) for s in some}
     # the end of every block: behind its last statement, whatever the zoom
@@ -79,6 +80,12 @@ def reinsert(head, old, new):
         if m[1] in mine:
             found += head[m.start():close(clean(head), m.end() - 1) + 1] + "\n"
     return found + new, lost
+
+
+def forgotten(head, old, result):
+    """Lines of ours that did not make it into the result: changes of ours that reinsert knows nothing about."""
+    have = {same(s) for s in (*old.split("\n"), *result.split("\n"))}
+    return [s.strip() for s in head.split("\n") if same(s) and same(s) not in have]
 
 
 def source(tree, path):
@@ -192,6 +199,9 @@ def main():
             (ROOT / path).write_text(text, encoding="utf-8", newline="\n")
             notes.append(f"`{path}` could not be merged by git: upstream's file, with our 4x lines put back in")
             help_wanted += [f"`{path}`: block {k} is gone upstream, our 4x line was dropped" for k in lost]
+            left = forgotten(head.text(path), show(was, path) or "", text)
+            if left:
+                help_wanted.append(f"`{path}`: {len(left)} lines of ours are missing after the merge, the first is `{left[0]}`")
         elif path == "CHANGELOG.md":
             take(new, path)
         else:
@@ -214,6 +224,8 @@ def main():
             to = ROOT / f.replace(stem(f), move[stem(f)], 1)
             to.write_bytes(head.sheet(f))
             notes.append(f"our `{f}` is now `{to.name}`, because upstream uses that name")
+            if f.endswith("_shape.png"):  # overlays, masks and the lists in generate_graphics.py go by the name of the sheet
+                help_wanted.append(f"`{to.name}` is a building: give it its overlays and masks, and its place in `generate_graphics.py`")
 
     # one 4x version per block
     gone = {b.key for b, _ in replaced}

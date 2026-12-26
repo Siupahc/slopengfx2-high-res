@@ -250,6 +250,7 @@ def stair_towers(stage, mat, low):
         for p, q in ((18, 0), (0, 18), (18, 18)):
             c.b(p, p + 1, q, q + 1, 0, 10, "alt")
             c.wire([(p + .5, q + .5, 10), (p + .5, q + .5, 11.5)])
+        c.b(1, 6.5, 1, 6.5, 5, 28, "alt", "same", "base")  # the shaft behind the stairs
         tower(31)
         return c
     c.body(0, 19, 0, 19, 0, low, front(low), front(low))

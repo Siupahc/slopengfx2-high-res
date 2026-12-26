@@ -637,7 +637,7 @@ def rig(stage):
     for x, y in legs:
         p, q = c.on(x, y, -26)
         f = Wall("metal").r(-99, 99, -14, -13.75, "metal", R).r(-99, 99, -7, -6.75, "metal", R)
-        c.round(p, q, 8, -26, 0, f, None, ramp=(2, None)).hole(p, q, 8, 0, "metal", L)
+        c.round(p, q, 8, -26, 0, f, None, ramp=(2, None)).hole(p, q, 8, 0, "metal", R)
         c.round(p, q, 8.75, -13, -10, "metal", None, ramp=(2, None)).ring(p, q, 8.75, -10, "metal", R, .75, back=False)
         # Rungs and the mark of the water line.
         x0 = x + 3
@@ -685,6 +685,10 @@ def rig(stage):
     # The hall in the middle with the drilling floor on top.
     hall = Wall("main").e(1, 60, 2, 1, 11, 23, "main", "other").r(0, 99, 22.5, 23, "main", L)
     c.b(7.5, 28, 1.5, 48, 10.5, 23, hall, hall, Wall("roof"))
+    # In the 1x its long wall runs on under the offices.
+    x0, y0 = c.at(30, 6)
+    sheets = (c.px < x0) & (c.z >= 42) & (c.py >= y0 - 92 + (x0 - c.px) / 2) & np.isin(c.code, MATS["main"])
+    c.code[sheets] = np.where(((c.px - x0) // 4 - 1) % 2 == 0, MATS["main"][L], MATS["main"][R])[sheets]
     floor = Wall("wood").r(0, 99, 26.25, 26.5, "wood", T)
     c.b(7, 30, 9, 37.5, 23, 26.5, floor, floor, Wall("roof"))
     c.b(12.5, 17, 20, 24.5, 26.5, 26.5, None, None, Wall("metal", L))
@@ -704,8 +708,8 @@ def rig(stage):
     c.rim_(9, 34, 45, 57, 35.25, 36, .6, "wood")
     c.aircon(14, 48, 35.5, 3).b(26, 30, 48, 53, 35.5, 38, Wall("alt").r(1, 2, 35.5, 37.5, "wood"), "alt", "roof")
     c.mast(28, 50, 38, 46)
-    # Offices under the helicopter deck.
-    c.b(22, 55, 2, 17, 10.5, 32, None, None, None)
+    # Offices under the helicopter deck. Their side wall is seen in full: hall and drilling floor end at it.
+    c.layer()
     front, side = Wall("glass"), Wall("main")
     for z in (11.5, 18.5, 25.5):
         front.e(0, 40, 4, 1, z, z + 6.5, "wood").e(1, 40, 4, .75, z, z + 6.5, "wood", "other").r(0, 99, z + 2, z + 2.25, "wood")
@@ -713,7 +717,8 @@ def rig(stage):
             side.r(u, u + 4.5, z + 1, z + 6, "wood", L).glass(u + .75, u + 4, z + 1, z + 5.75, 2, 1, "wood", border=False).r(u - .25, u + 4.75, z + .5, z + 1, "main", T)
         front.r(0, 1.5, z, z + 7, "wood")
         side.r(0, 1.5, z, z + 7, "wood")
-    c.b(22, 55, 2, 17, 10.5, 32, front, side, None)
+    side.r(15.5, 20, 8, 33, "wood").r(16.5, 19, 18, 32, "base")
+    c.b(22, 55, 2, 21, 8.75, 32, front, side, None)
     for z in (17, 24):
         c.b(21, 56, 1, 20, z, z + 1.5, Wall("main").r(0, 99, z + 1.25, z + 1.5, "main", T), "same", Wall("main", T))
         guard(c, [(56, 1), (21, 1), (21, 20)], z + 1.5, 1.75, 4)
@@ -731,9 +736,9 @@ def rig(stage):
         c.wire([(p0, q0, z1 + 1.5), (p1, q1, z1 + 1.5)], "wood", R)
     for p, q in [(22.5, q) for q in range(2, 23, 4)] + [(p, 22) for p in range(24, 52, 4)] + [(52, q) for q in (4, 8, 12, 16, 20)] + square[3:-1] + [((p0 + p1) / 2, (q0 + q1) / 2) for (p0, q0), (p1, q1) in zip(square[2:6], square[3:7])]:
         c.b(p - .2, p + .2, q - .2, q + .2, z1 - 1, z1 + 2, "wood")
-    helipad(c, z1)
     if stage:
         return foam(c, stage)
+    helipad(c, z1)
 
     def mast(p, q, s, z0, z1, step=5, w=1):
         """Four posts with rungs and crosses."""

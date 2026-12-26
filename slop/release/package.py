@@ -36,6 +36,7 @@ def main():
     pack = out / f"{top}.tar"
     files = {out / "slopengfx2.obg": "slopengfx2.obg", root / "README.md": "readme.txt", root / "LICENSE": "license.txt",
              root / "slop/CHANGELOG.md": "changelog.txt", root / "credits.md": "credits.txt",
+             root / "slop/CHANGES.md": "changes.txt",
              **{built / f"{name}_{zoom}.grf": f"slop2_{kind}.grf" for kind, name in PARTS.items()}}
     with tarfile.open(pack, "w", format=tarfile.USTAR_FORMAT) as tar:
         for source, name in files.items():

@@ -168,9 +168,8 @@ def enlarge(name, look=None):
         x0, y0 = 1, 1 + (h + 1) * r
         a = source[y0:y0 + h, x0:x0 + w].copy()
         a[(a[..., :3] == (0, 0, 255)).all(2)] = 0
-        a[(a[..., :3] == 255).all(2) & (a[..., 3] == 255) & (np.arange(h)[:, None] > h)] = 0
         if a.tobytes() not in done:
-            done[a.tobytes()] = one(name, a, ground[y0 * 4:(y0 + h) * 4, x0 * 4:(x0 + w) * 4])
+            done[a.tobytes()] = one(a, PIPES.get(name, ()) if r < 2 else (), ground[y0 * 4:(y0 + h) * 4, x0 * 4:(x0 + w) * 4])
         out[y0 * 4:(y0 + h) * 4, x0 * 4:(x0 + w) * 4] = done[a.tobytes()]
         if look and not r:
             b = Image.new("RGBA", (w * 4, h * 4), (120, 140, 80, 255))
@@ -185,9 +184,10 @@ def enlarge(name, look=None):
     Image.fromarray(out).save(folder / f"256/{name}_base_overlayalpha.png")
 
 
-def one(name, a, ground):
+def one(a, paths, ground):
+    """paths: the pipes in this cell. The first stage of building has none yet."""
     h, w = a.shape[:2]
-    posts, paths = pickets(a), PIPES.get(name, ())
+    posts = pickets(a)
     v = a[..., :3].astype(int)
     away = np.zeros((h, w), bool)
     for x, y, tones in posts:

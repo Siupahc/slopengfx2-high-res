@@ -495,7 +495,7 @@ def water_tower(stage):
     c.layer().round(p, q, r, 19.5, top, face, None, ramp=(-2, None))
     cx, cy = (c.px + .5) / 4 - x, (c.py + .5) / 4 - (y - top)
     d = np.hypot(cx, cy * 2)
-    lid, side = d < r - 1, (d >= r) & (c.code > 0) & (cy > 0) & (c.py / 4 < y - 19.5 + r / 2)
+    lid, side = d < r - 1, (d >= r) & (c.code > 0) & (cy > 0) & ((c.py + .5) / 4 < y - 19.5 + np.sqrt(np.clip(r ** 2 - cx ** 2, 0, None)) / 2)
     c.ring(p, q, r, top, "metal", T, 1)
     m = MATS["wood"]
     if stage:
@@ -520,8 +520,7 @@ def water_tower(stage):
     def out(a, b):
         return np.hypot(a - x, (b - rim) * 2) > r
     lips = np.isin(c.code, (MATS["metal"][T],))
-    if not stage:
-        soft(c, "industries/tropical/64/watertower", cell, lid & ~lips, lambda a, b: ~out(a, b))
+    soft(c, "industries/tropical/64/watertower", cell, lid & ((c.code == m[L]) if stage else ~lips), lambda a, b: ~out(a, b))
     return soft(c, "industries/tropical/64/watertower", cell, side & ~lips & (cy > 0), lambda a, b: out(a, b) & (b > rim))
 
 

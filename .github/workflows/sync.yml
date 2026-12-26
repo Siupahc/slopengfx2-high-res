@@ -55,6 +55,8 @@ jobs:
     - name: Take it in
       if: steps.news.outputs.go
       id: sync
+      env:
+        BRANCH: ${{ steps.news.outputs.branch }}
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,7 +65,7 @@ jobs:
         echo "code=$code" >> "$GITHUB_OUTPUT"
         cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
         git lfs checkout > /dev/null
-        git push origin "HEAD:refs/heads/${{ steps.news.outputs.branch }}"
+        git push origin "HEAD:refs/heads/$BRANCH"
     - name: Build
       if: steps.news.outputs.go
       id: build
@@ -76,12 +78,14 @@ jobs:
         python slop/tools/check_frames.py .
     - name: Pictures and counts
       if: steps.build.outcome == 'success'
+      env:
+        BRANCH: ${{ steps.news.outputs.branch }}
       run: |
         python slop/release/gallery.py . > /dev/null
         python slop/release/poster.py .
         git add README.md slop/gallery
         git diff --cached --quiet || git commit -q -m "Gallery and counts"
-        git push origin "HEAD:refs/heads/${{ steps.news.outputs.branch }}"
+        git push origin "HEAD:refs/heads/$BRANCH"
         gh release view preview > /dev/null 2>&1 || gh release create preview --draft --title "Preview" --notes "The set as the newest pull request would make it, to try out before merging."
         for old in $(gh release view preview --json assets --jq '.assets[].name'); do gh release delete-asset preview "$old" --yes; done
         gh release upload preview dist/*.tar

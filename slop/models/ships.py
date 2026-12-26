@@ -169,14 +169,14 @@ def oil_tanker(view):
 
 def crane(p, x):
     """Deck crane: post with a jib towards the stern."""
-    for shift, d in ((0, 0), (1, -1)):
+    for shift, d in ((0, 0), (1, 0), (2, -1)):
         p.wire([(x, 0, 4.6), (x, 0, 8.4)], "boat", 6 + 2 * d, shift=shift)
         p.wire([(x, 0, 8.4), (x, 0, 13.4)], "crane", 4 + 2 * d, shift=shift)
-    p.wire([(x, 0, 12.4), (x - 6.4, 0, 11.8)], "crane", 4, 2)
+    p.wire([(x, 0, 12.4), (x - 6.4, 0, 11.8)], "crane", 4, 3)
     p.wire([(x, 0, 12.0), (x - 6.4, 0, 11.4)], "crane", 2)
-    p.wire([(x, 0, 13.6), (x - 5.4, 0, 12.4)], "crane", 5)
+    p.wire([(x, 0, 13.6), (x - 5.4, 0, 12.4)], "crane", 5, 2)
     for k in (.3, .62):
-        p.wire([(x - 6.4 * k, 0, 13.6 - 1.3 * k), (x - 6.4 * k, 0, 12.4)], "crane", 3)
+        p.wire([(x - 6.4 * k, 0, 13.6 - 1.3 * k), (x - 6.4 * k, 0, 12.4)], "crane", 3, 2)
     p.wire([(x - 6.4, 0, 11.9), (x - 7.4, 0, 11.8)], "boat", 6, 2)
     p.wire([(x - 6.4, 0, 11.4), (x - 6.4, 0, 9.4)], "grey", 5)
     p.wire([(x + .6, 0, 12.6), (x + 1.4, 0, 12.6)], "boat", 6, 2)
@@ -340,10 +340,11 @@ def hovercraft(view):
             tone = 2 if near else 1
             for a in (.785, 2.356):
                 u = np.array([0, np.cos(a), np.sin(a)]) * 3.9
-                p.wire([c - u, c + u], "cc", tone, 2 if p.view in (2, 6) else 1)
-                p.wire([c - u * 1.0, c - u * .82], "cc", 6)
-                p.wire([c + u * .82, c + u * 1.0], "cc", 6)
-            p.wire([c, c + np.array([1.6, 0, -.2])], "cc", 1, 2)
+                for shift in (0, 1):
+                    p.wire([c - u, c + u], "cc", tone, 3, shift=shift)
+                p.wire([c - u * 1.0, c - u * .82], "cc", 6, 3)
+                p.wire([c + u * .82, c + u * 1.0], "cc", 6, 3)
+            p.wire([c, c + np.array([1.6, 0, -.2])], "cc", 1, 3)
     mast(p, -5.6, -6.4, 7.9, 12.4, 0, 8)
     return p
 

@@ -294,6 +294,20 @@ The only trees upstream has not at 4x: 9 shapes, 7 stages, in three sheets (comp
 - Fighter, Skyranger and helicopter overlap the 1x by only 0.68: these 1x sprites are hard to read, so their shapes are partly guesses.
 - All seen in the running game on 2026-12-26, but the jet that attacks the big UFO.
 
+### Review by a second model (2026-12-26)
+
+Gemini reviewed everything at the owner's request; its remarks were checked one by one and the real faults fixed. What it taught:
+
+- **Compare every building stage with the 1x, not only the finished building.** Most faults sat in the unfinished ones.
+- `compare_tones.py BUILD_DIR OUT.png [FROM]` lists areas that are lighter or darker than the 1x, worst first. It found what both of us had missed
+  (offices of the oil rig, open tank of the water tower, shops being built). Its first 80 places have been looked at; the rest are smaller.
+- Toyland's modern airport has faces, in `*_toylandoverlaynormal.png`: `make_faces.py` draws them. Look for overlays with a climate in their name.
+- Region 2 of a depot also covers the far doorpost (`far_post`), or a train drives in front of it.
+- The radar does not turn in even steps (`TURNS`), and its curve only shows from the side.
+- `make_airports.py` now writes slightly other tones in the building stages of `modernairport` and `modernairdepots` than the approved sheets have:
+  restore those two with `git checkout` after a run.
+- Kept as they are: smoke and sparks of single pixels, the octagonal big UFO (it is one at 1x too).
+
 ## Releases
 
 Everything is in `slop/release/`:
@@ -320,6 +334,8 @@ private). `sync.yml` runs on Mondays and opens a pull request here. To release: 
 - Two builds of the same building differ a little: upstream's `shapeproc.py` draws its grain at random. And the version in `slop2_extra.grf` counts days.
 - `build.yml` moves a draft release to the newest commit with each build; publishing makes the tag there.
 - The robot does not look at the game. A person should, before merging: the draft release "Preview" has the set to try.
+- On the day the owner says "go public": close pull request 1 (a rehearsal) and delete its branch, delete the draft release "Preview", switch the
+  repository, then publish the draft v0.1.0 at once, or the releases page is empty. From then on every new `VERSION` on `slop` is public right away.
 
 ## Lessons from SovietGFX
 

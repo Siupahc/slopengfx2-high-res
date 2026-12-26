@@ -54,8 +54,12 @@ def windsock(frame):
     return c
 
 
+# Where the aerial points in every frame. Not even steps: the 1x draws the slanting frames along the 2:1 lines.
+TURNS = [0, 26, 45, 90, 135, 154, 180, 206, 225, 270, 315, 334]
+
+
 def radar(frame):
-    """A curved lattice of red and white bars, 104 wide and 44 high, on a post. It turns by 30 degrees per frame."""
+    """A slightly curved lattice of red and white bars, 104 wide and 44 high, on a post."""
     c = np.zeros((160, 160, 3), np.uint8)
     c[:] = (0, 0, 255)
     depth = np.full((160, 160), -1e9)
@@ -66,11 +70,12 @@ def radar(frame):
             for b in range(j, j + w):
                 if 0 <= a < 160 and 0 <= b < 160 and d >= depth[a, b]:
                     c[a, b], depth[a, b] = colour, d
-    t = np.radians(30 * frame)
+    t = np.radians(TURNS[frame])
     axis, out = (np.sin(t), -np.cos(t)), (-np.cos(t), -np.sin(t))  # on the ground; y points at us
 
     def place(s, z):
-        bulge = 13 * (1 - (s / 52) ** 2) - 2
+        deep = 5 + 11 * np.cos(t) ** 8  # the 1x shows the curve only when it is seen from the side
+        bulge = deep * (1 - (s / 52) ** 2) - deep / 4
         gx, gy = axis[0] * s + out[0] * bulge, axis[1] * s + out[1] * bulge
         return 80 + gx, 128 + gy / 2 - z, gy
     # Post.

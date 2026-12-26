@@ -46,7 +46,7 @@ jobs:
       env:
         PRIVATE: ${{ github.event.repository.private }}
       run: |
-        version=$(cat slop/release/VERSION)
+        version=$(tr -d '\r\n' < slop/release/VERSION)
         state=$(gh release view "v$version" --json isDraft --jq .isDraft || echo none)
         awk -v v="## $version" 'index($0, "## ") == 1 { on = ($0 == v || index($0, v " ") == 1); next } on' slop/CHANGELOG.md > notes.md
         if [ "$state" = false ]; then
