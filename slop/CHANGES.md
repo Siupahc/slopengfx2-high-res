@@ -9,6 +9,8 @@ The exact differences: `git diff $(cat slop/release/UPSTREAM) -- . ':!slop'`.
   Thirty blocks of Toyland also got the `#32` line for their 1x sprite that the other climates have: upstream's own image, in 32bpp instead of 8bpp.
 - `baseset/nml/extra/extra-param-terrain.pnml`: seven `alternative_sprites` of the other Toyland terrain named the wrong block, so their 4x sprites
   were never used.
+- `baseset/nml/extra/extra-openttd-gui.pnml`: the title screen says SLOPenGFX2 instead of OpenGFX2, with an image of our own
+  (`title_letters_slop`, the only one that also changes what 1x shows).
 - `templates/zoom-sensitive.pnml`: templates that passed a fixed zoom now pass on the real one.
 - `graphics/generate_graphics.py`: our sheets, and the Toyland versions of the depots, in the lists for scale 4.
 - `baseset/nml/extra/extra-header.pnml`, `baseset/lang/english.lng`: own identifier, name and description of the set.

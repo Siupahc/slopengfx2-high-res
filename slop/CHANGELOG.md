@@ -9,3 +9,4 @@ Versions of this fork. The changes of OpenGFX2 itself are in [CHANGELOG.md](../C
   aircraft, airports, houses, industries, headquarters, signals, depots, docks, locks, road works, disasters
 - Toyland: its trees, and its stations, depots, docks, roads, airports and signals, which are repainted versions of the other climates (airport faces included). Its vehicles,
   houses and industries are still 1x
+- The title screen says SLOPenGFX2, so that one can see which set is in use

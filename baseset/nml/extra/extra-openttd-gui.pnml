@@ -12,6 +12,14 @@ replacenew ottd_gui12(OTTD_GUI, "../graphics/icons/1/title_letters_alt_8bpp.png"
 alternative_sprites (ottd_gui12, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/title_letters_alt_8bpp.png") { template_ottd_gui12(2) }
 alternative_sprites (ottd_gui12, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/title_letters_alt_8bpp.png") { template_ottd_gui12(4) }
 
+// OTTD_GUI 13 again: the same D, with the name of this fork under it (slop/tools/make_logo.py)
+template template_slop_title(z) {
+    [   1*z,   1*z,  52*z,  49*z, -16*z,  -3*z]
+}
+replacenew slop_title(OTTD_GUI, "../graphics/icons/1/title_letters_slop_8bpp.png", 13) { template_slop_title(1) }
+alternative_sprites (slop_title, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP, "../graphics/icons/2/title_letters_slop_8bpp.png") { template_slop_title(2) }
+alternative_sprites (slop_title, ZOOM_LEVEL_IN_4X, BIT_DEPTH_8BPP, "../graphics/icons/4/title_letters_slop_8bpp.png") { template_slop_title(4) }
+
 // TODO: Aligned correctly? Where are these used?
 // OTTD_GUI 14-37 ottd bridge piers
 replacenew ottd_gui14(OTTD_GUI, "../graphics/bridges/64/extra_legs_8bpp.png", 14) {

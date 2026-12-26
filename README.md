@@ -60,8 +60,8 @@ Sprites at 4x zoom, counted once each:
 4. To see the difference, zoom in all the way. If the game stops before 4x, change *Maximum zoom in level* and *Highest resolution
    sprites to use* in the settings.
 
-It lives next to OpenGFX2 without conflict, can be changed at any time from the main menu, and works with every savegame and server. It needs about
-450 MB on disk. Made and tested with OpenTTD 16.
+It is a complete set: you do not need OpenGFX2 as well. If you have both, they do not get in each other's way, and you can switch between
+them in the main menu. It works with every savegame and server, needs about 450 MB on disk, and was made and tested with OpenTTD 16.
 
 ## How the sprites are made
 

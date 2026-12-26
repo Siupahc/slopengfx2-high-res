@@ -206,7 +206,7 @@ def author(block, before, added):
 def everything():
     now, before = blocks(Tree()), {b.key: b for b in blocks(Tree(UPSTREAM))}
     added = added_sheets()
-    return [(b, author(b, before, added)) for b in now]
+    return [(b, author(b, before, added)) for b in now if b.name != "slop_title"]  # our name on the logo fills no gap
 
 
 if __name__ == "__main__":

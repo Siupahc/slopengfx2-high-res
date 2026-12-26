@@ -11,7 +11,8 @@ The owner speaks French: reply in French, casually, using "tu". Repository text 
 ## Hard rules
 
 - **Never replace a 4x sprite that upstream already has.** Only fill gaps. If upstream later ships one, theirs wins.
-- **Never change 1x sprites.** They are the reference.
+- **Never change 1x sprites.** They are the reference. One exception, asked for by the owner: the name on the title screen (`make_logo.py`),
+  in a sheet of its own and under its own block `slop_title`, so that upstream's stays as it is.
 - **Nothing goes upstream:** no issues, no pull requests, no pushes. OpenTTD's `CONTRIBUTING.md` refuses AI-generated
   submissions. The push URL of `upstream` is disabled on purpose.
 - **Nothing public without the owner's explicit OK:** our repository `Siupahc/slopengfx2-high-res` (remote `origin`) is private until the
@@ -392,6 +393,7 @@ this repository: paths, ids and tools in it are theirs. The most useful parts:
   `DESERT=0..100` for the tropical climate (0 for rainforest), `ONLY=1` builds just industry number `INDUSTRY`.
 - `DISASTERS=3 FLEET=13` shows a disaster: `disasters.py` sets the countdown in the save to one day and moves the view to the vehicle. `DICE=n` for others. Years:
   1935 zeppelin, 1945 small UFO, 1985 fighter (`INDUSTRY=8`), 1995 helicopter (`INDUSTRY=6`), 2020 big UFO (`FLEET=5`), 1950 and 1990 submarines (`SEA=1`).
+- `title.sh OUTDIR [GUI_SCALE]` takes a picture of the title screen. It shows 1x, or 2x and 4x with an interface size of 200 and 400.
 - `COLOUR` is an OpenTTD colour number (0 dark blue, 4 red). Shoot once in red: it shows pixels off the company ramp.
 
 Results so far are in `slop/docs/results/`.
