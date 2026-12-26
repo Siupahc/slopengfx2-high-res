@@ -15,8 +15,9 @@ The owner speaks French: reply in French, casually, using "tu". Repository text 
   in a sheet of its own and under its own block `slop_title`, so that upstream's stays as it is.
 - **Nothing goes upstream:** no issues, no pull requests, no pushes. OpenTTD's `CONTRIBUTING.md` refuses AI-generated
   submissions. The push URL of `upstream` is disabled on purpose.
-- **Nothing public without the owner's explicit OK:** our repository `Siupahc/slopengfx2-high-res` (remote `origin`) is private until the
-  owner says otherwise. No GitHub fork, no BaNaNaS upload for now. Releases are published by the owner.
+- **Our repository `Siupahc/slopengfx2-high-res` (remote `origin`) is public since 2026-12-26**, with v0.1.0. Every push to `slop` is seen at once,
+  and a new number in `slop/release/VERSION` publishes a release by itself: raise it only with the owner's explicit OK.
+  No GitHub fork, no BaNaNaS upload for now.
 - License is GPL v2 or later, as upstream states. Keep `LICENSE` and `credits.md`, and be open about AI use.
 - Do not touch the owner's OpenTTD install, saves or config. Test with a separate config and data folder.
 - `*_8bpp.png`, `*_bt32bpp.png`, `*_rm32bpp.png` and `pygen/` are generated. Edit the sources only.
@@ -335,8 +336,13 @@ private). `sync.yml` runs on Mondays and opens a pull request here. To release: 
 - Two builds of the same building differ a little: upstream's `shapeproc.py` draws its grain at random. And the version in `slop2_extra.grf` counts days.
 - `build.yml` moves a draft release to the newest commit with each build; publishing makes the tag there.
 - The robot does not look at the game. A person should, before merging: the draft release "Preview" has the set to try.
-- On the day the owner says "go public": close pull request 1 (a rehearsal) and delete its branch, delete the draft release "Preview", switch the
-  repository, then publish the draft v0.1.0 at once, or the releases page is empty. From then on every new `VERSION` on `slop` is public right away.
+- Right after a change of visibility GitHub answers 404 for a few seconds, also for releases.
+
+### Planned: trams
+
+The base game has no trams, so no base set can hold any. Upstream's `newgrf/ogfx2_trams.pnml` ("OpenGFX2+ Trams") adds four generations, only at 1x: 9 parts of 8
+views, and as many for Toyland. The idea, for a later version and not started: our own NewGRF from it with 4x sprites, own GRF id, same prices and speeds, as a
+second file in the release. `spritelist.py` and `sync_upstream.py` only read `baseset/` so far and would have to learn about `newgrf/`.
 
 ## Lessons from SovietGFX
 
