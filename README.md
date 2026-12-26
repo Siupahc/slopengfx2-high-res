@@ -12,7 +12,7 @@ game looks even at 4x **until the real team gets there**.
 - This is not a redesign, and it is not endorsed by the OpenGFX2 team or by OpenTTD. The name says what it is.
 
 **If you like what you see, the credit belongs to [OpenGFX2](https://github.com/OpenTTD/OpenGFX2).** Go there for the real thing,
-and please do not report problems with our sprites to them.
+and please do not report problems with our sprites to them, open an issue on [this repository](https://github.com/Siupahc/slopengfx2-high-res/issues) instead.
 
 ![1x sprites of OpenGFX2 next to the 4x sprites of this fork](slop/gallery/poster.webp)
 
